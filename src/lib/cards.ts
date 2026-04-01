@@ -1,6 +1,6 @@
 export type CardFormat = 'square' | 'story';
 export type CardCategory = 'weapon' | 'campaign' | 'doge' | 'daily';
-export type CardStyle = 'default' | 'scoreboard' | 'receipt' | 'invoice' | 'maralago';
+export type CardStyle = 'default' | 'scoreboard' | 'receipt' | 'invoice' | 'maralago' | 'quote';
 
 export interface Card {
   id: string;
@@ -1507,6 +1507,95 @@ export const ALL_CARDS: Card[] = [
     sources: [
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── QUOTE CARDS — shareable sentences, no numbers ──────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'quote-tomahawks-meals-on-wheels',
+    category: 'campaign',
+    cardStyle: 'quote',
+    favorite: true,
+    warEmoji: '🚀',
+    warLabel: 'Quote',
+    warCost: TOMAHAWK * 850,
+    domesticEmoji: '👵',
+    domesticLabel: 'We fired 850 Tomahawk missiles at Iran and then told 2.4 million seniors they can\'t have Meals on Wheels.',
+    domesticCount: '',
+    sources: [
+      { label: 'Stars & Stripes Mar 2026', url: 'https://www.stripes.com/' },
+      { label: 'Meals on Wheels America 2025', url: 'https://www.mealsonwheelsamerica.org/' },
+    ],
+  },
+
+  {
+    id: 'quote-salary-seconds',
+    category: 'daily',
+    cardStyle: 'quote',
+    favorite: true,
+    warEmoji: '💣',
+    warLabel: 'Quote',
+    warCost: EPIC_FURY_PER_DAY,
+    domesticEmoji: '💰',
+    domesticLabel: 'The US spent your entire annual salary every 3.5 seconds bombing Iran. Were you asked?',
+    domesticCount: '',
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'Census Median Household Income 2024', url: 'https://www.census.gov/library/publications/2024/demo/p60-282.html' },
+    ],
+  },
+
+  {
+    id: 'quote-fema-canceled',
+    category: 'doge',
+    cardStyle: 'quote',
+    favorite: true,
+    warEmoji: '🌀',
+    warLabel: 'Quote',
+    warCost: FEMA_CANCELED,
+    domesticEmoji: '💣',
+    domesticLabel: 'FEMA disaster payments to 45 states: canceled. Tomahawk missiles to Iran: 850. Priorities.',
+    domesticCount: '',
+    sources: [
+      { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
+      { label: 'Stars & Stripes Mar 2026', url: 'https://www.stripes.com/' },
+    ],
+  },
+
+  {
+    id: 'quote-veterans-war-then-cut',
+    category: 'doge',
+    cardStyle: 'quote',
+    favorite: true,
+    warEmoji: '🎖️',
+    warLabel: 'Quote',
+    warCost: VA_CUT,
+    domesticEmoji: '💣',
+    domesticLabel: 'We sent them to war. Then we cut their healthcare by $22 billion to pay for more war.',
+    domesticCount: '',
+    sources: [
+      { label: 'VFW VA Budget Statement 2025', url: 'https://www.vfw.org/' },
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+    ],
+  },
+
+  {
+    id: 'quote-school-lunch-tomahawk',
+    category: 'doge',
+    cardStyle: 'quote',
+    favorite: true,
+    warEmoji: '🍎',
+    warLabel: 'Quote',
+    warCost: SCHOOL_LUNCH_PROG,
+    domesticEmoji: '🚀',
+    domesticLabel: 'Your kid\'s school lunch program was cut. The same money bought 7,545 Tomahawk missiles. Which one did your family need?',
+    domesticCount: '',
+    sources: [
+      { label: 'USDA FNS School Lunch FY2024', url: 'https://www.fns.usda.gov/nslp' },
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
     ],
   },
 ];

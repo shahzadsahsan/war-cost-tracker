@@ -3,6 +3,46 @@
 import { useRef, useCallback, useState } from 'react';
 import type { Card, CardFormat, CardStyle } from '@/lib/cards';
 
+// ── Native share with pre-composed captions ──────────────────
+function buildCaption(card: Card): string {
+  const count = typeof card.domesticCount === 'string' ? card.domesticCount : formatCount(card.domesticCount);
+  const cost = formatDollars(card.warCost);
+  // Build a punchy one-liner
+  if (card.cardStyle === 'quote') {
+    return `${card.domesticLabel}\n\nthisdayinmissiles.com/card/${card.id}`;
+  }
+  return `${card.warLabel}: ${cost}. That's ${count} ${card.domesticLabel}.\n\nSource: thisdayinmissiles.com/card/${card.id}`;
+}
+
+async function nativeShare(card: Card, setCopied: (v: boolean) => void) {
+  const url = `${window.location.origin}/card/${card.id}`;
+  const text = buildCaption(card);
+
+  // Try native share first (mobile)
+  if (typeof navigator.share === 'function') {
+    try {
+      await navigator.share({ text, url });
+      return;
+    } catch {
+      // User cancelled or not supported — fall through to clipboard
+    }
+  }
+
+  // Fallback: copy caption + URL to clipboard
+  try {
+    await navigator.clipboard.writeText(`${text}\n${url}`);
+  } catch {
+    const input = document.createElement('textarea');
+    input.value = `${text}\n${url}`;
+    document.body.appendChild(input);
+    input.select();
+    document.execCommand('copy');
+    document.body.removeChild(input);
+  }
+  setCopied(true);
+  setTimeout(() => setCopied(false), 2000);
+}
+
 function formatCount(n: number | string): string {
   if (typeof n === 'string') return n;
   if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}B`;
@@ -100,24 +140,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
     }
   }, [card.id]);
 
-  const shareLink = useCallback(async () => {
-    const url = `${window.location.origin}/card/${card.id}`;
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    } catch {
-      // Fallback
-      const input = document.createElement('input');
-      input.value = url;
-      document.body.appendChild(input);
-      input.select();
-      document.execCommand('copy');
-      document.body.removeChild(input);
-      setCopied(true);
-      setTimeout(() => setCopied(false), 2000);
-    }
-  }, [card.id]);
+  const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   // Card dimensions
   const cardStyle = { width: 400, height: 400, aspectRatio: '1/1' as const };
@@ -684,12 +707,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
     finally { setCopying(false); }
   }, [card.id]);
 
-  const shareLink = useCallback(async () => {
-    const url = `${window.location.origin}/card/${card.id}`;
-    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [card.id]);
+  const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   // Dynamic font size for domestic count
   const countStr = formatCount(card.domesticCount);
@@ -880,12 +898,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
     finally { setCopying(false); }
   }, [card.id]);
 
-  const shareLink = useCallback(async () => {
-    const url = `${window.location.origin}/card/${card.id}`;
-    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [card.id]);
+  const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   const totalCost = formatDollars(card.warCost);
 
@@ -1026,12 +1039,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
     finally { setCopying(false); }
   }, [card.id]);
 
-  const shareLink = useCallback(async () => {
-    const url = `${window.location.origin}/card/${card.id}`;
-    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [card.id]);
+  const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
@@ -1166,12 +1174,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
     finally { setCopying(false); }
   }, [card.id]);
 
-  const shareLink = useCallback(async () => {
-    const url = `${window.location.origin}/card/${card.id}`;
-    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
-  }, [card.id]);
+  const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
@@ -1297,6 +1300,125 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
   );
 }
 
+// ── Quote Card — shareable sentence, no numbers ────────────────
+export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [copying, setCopying] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const downloadCard = useCallback(async () => {
+    if (!cardRef.current) return;
+    setCopying(true);
+    try {
+      const html2canvas = (await import('html2canvas-pro')).default;
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
+      const link = document.createElement('a');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (e) { console.error(e); }
+    finally { setCopying(false); }
+  }, [card.id]);
+
+  const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div ref={cardRef} style={{
+        width: 400, height: 400,
+        background: '#FFFFFF',
+        borderRadius: 12,
+        display: 'flex',
+        flexDirection: 'column',
+        justifyContent: 'space-between',
+        padding: '40px 36px 28px',
+        boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+        position: 'relative',
+      }}>
+        {/* Big quotation mark */}
+        <div style={{
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 120,
+          color: '#F0EDE6',
+          lineHeight: 0.8,
+          position: 'absolute',
+          top: 16,
+          left: 24,
+          userSelect: 'none',
+        }}>
+          &ldquo;
+        </div>
+
+        {/* The quote */}
+        <div style={{ position: 'relative', zIndex: 1, flex: 1, display: 'flex', alignItems: 'center' }}>
+          <p style={{
+            fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: card.domesticLabel.length > 100 ? 20 : card.domesticLabel.length > 70 ? 24 : 28,
+            color: '#1A1A1A',
+            lineHeight: 1.35,
+            letterSpacing: '-0.01em',
+          }}>
+            {card.domesticLabel}
+          </p>
+        </div>
+
+        {/* Footer */}
+        <div style={{
+          display: 'flex',
+          justifyContent: 'space-between',
+          alignItems: 'flex-end',
+          position: 'relative',
+          zIndex: 1,
+        }}>
+          <p
+            onClick={onSourcesClick}
+            style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 8,
+              color: onSourcesClick ? '#999' : '#CCC',
+              cursor: onSourcesClick ? 'pointer' : 'default',
+              textDecoration: onSourcesClick ? 'underline' : 'none',
+              textDecorationColor: '#DDD',
+              textUnderlineOffset: '2px',
+            }}
+          >
+            {card.sources.slice(0, 2).map(s => s.label).join(' · ')}
+          </p>
+          <p style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+            letterSpacing: '0.1em',
+          }}>
+            thisdayinmissiles.com
+          </p>
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+        <button onClick={downloadCard} disabled={copying} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
+          border: 'none', borderRadius: 8, padding: '10px 16px',
+          cursor: copying ? 'wait' : 'pointer',
+        }}>
+          {copying ? 'Generating...' : '\u2193 Download'}
+        </button>
+        <button onClick={shareLink} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copied ? '#4ECDC4' : '#FFFFFF', color: copied ? '#FFF' : '#1A1A1A',
+          border: '1px solid #E5E5E5', borderRadius: 8, padding: '10px 16px', cursor: 'pointer',
+        }}>
+          {copied ? '\u2713 Copied' : '\u2197 Share'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
 // ── Card Router — renders the right component based on cardStyle ─
 export function StyledCard(props: CardProps) {
   switch (props.card.cardStyle) {
@@ -1304,6 +1426,7 @@ export function StyledCard(props: CardProps) {
     case 'receipt':    return <ReceiptCard {...props} />;
     case 'invoice':    return <InvoiceCard {...props} />;
     case 'maralago':   return <MarALagoCard {...props} />;
+    case 'quote':      return <QuoteCard {...props} />;
     default:           return <ComparisonCard {...props} />;
   }
 }

@@ -8,6 +8,12 @@ import { ComparisonCard, CTACard, PeekCard, StyledCard } from '@/components/Card
 const DIRECTORY_URL = 'https://www.congress.gov/members/find-your-member';
 const CTA_INTERVAL = 5;
 
+// War start date and daily cost for running counter
+const WAR_START = new Date('2026-03-26T00:00:00Z');
+const COST_PER_DAY = 1_880_000_000;
+const COST_PER_MS = COST_PER_DAY / 86_400_000;
+const US_HOUSEHOLDS = 131_000_000;
+
 // Shuffle array (Fisher-Yates)
 function shuffle<T>(arr: T[]): T[] {
   const a = [...arr];
@@ -56,12 +62,25 @@ const PREV_LABELS = [
 ];
 
 export default function Home() {
+  const [showHero, setShowHero] = useState(true);
+  const [totalCost, setTotalCost] = useState(0);
   const [deck, setDeck] = useState(() => buildDeck(ALL_CARDS));
   const [index, setIndex] = useState(0);
   const [direction, setDirection] = useState<1 | -1>(1);
   const [showSources, setShowSources] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const [cardScale, setCardScale] = useState(1);
+
+  // Running cost counter
+  useEffect(() => {
+    const update = () => {
+      const elapsed = Date.now() - WAR_START.getTime();
+      setTotalCost(Math.max(0, elapsed * COST_PER_MS));
+    };
+    update();
+    const interval = setInterval(update, 47); // ~21fps, smooth enough
+    return () => clearInterval(interval);
+  }, []);
 
   // Recalculate card scale
   useEffect(() => {
@@ -142,6 +161,136 @@ export default function Home() {
   const currentCard = item.type === 'card' ? item.card : null;
   const nextLabel = NEXT_LABELS[index % NEXT_LABELS.length];
   const prevLabel = PREV_LABELS[index % PREV_LABELS.length];
+
+  // Format counter for hero
+  const formatBillions = (n: number) => {
+    if (n >= 1_000_000_000) return `$${(n / 1_000_000_000).toFixed(2)}B`;
+    if (n >= 1_000_000) return `$${(n / 1_000_000).toFixed(1)}M`;
+    return '$0';
+  };
+  const perHousehold = totalCost / US_HOUSEHOLDS;
+  const formatHousehold = (n: number) => {
+    if (n >= 1000) return `$${n.toLocaleString('en-US', { maximumFractionDigits: 0 })}`;
+    if (n >= 1) return `$${n.toFixed(2)}`;
+    return '$0';
+  };
+
+  // ── HERO LANDING PAGE ──────────────────────────────────
+  if (showHero) {
+    return (
+      <div className="page-root" style={{
+        display: 'flex',
+        flexDirection: 'column',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '40px 24px',
+        textAlign: 'center',
+        gap: 0,
+      }}>
+        <p style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 10,
+          letterSpacing: '0.25em',
+          textTransform: 'uppercase',
+          color: '#999',
+          marginBottom: 32,
+        }}>
+          SINCE MARCH 26, 2026
+        </p>
+
+        <h1 style={{
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 'clamp(36px, 8vw, 72px)',
+          color: '#1A1A1A',
+          letterSpacing: '-0.03em',
+          lineHeight: 1,
+          marginBottom: 8,
+        }}>
+          {formatBillions(totalCost)}
+        </h1>
+
+        <p style={{
+          fontFamily: "'Newsreader', Georgia, serif",
+          fontSize: 'clamp(16px, 3vw, 22px)',
+          color: '#777',
+          fontStyle: 'italic',
+          marginBottom: 40,
+        }}>
+          spent bombing Iran
+        </p>
+
+        <div style={{
+          background: '#FFFFFF',
+          borderRadius: 12,
+          padding: '24px 32px',
+          boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+          marginBottom: 40,
+          maxWidth: 360,
+          width: '100%',
+        }}>
+          <p style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 9,
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            color: '#BBB',
+            marginBottom: 8,
+          }}>
+            YOUR HOUSEHOLD'S TAB
+          </p>
+          <p style={{
+            fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: 'clamp(28px, 6vw, 44px)',
+            color: '#1A1A1A',
+            letterSpacing: '-0.02em',
+            lineHeight: 1,
+            marginBottom: 6,
+          }}>
+            {formatHousehold(perHousehold)}
+          </p>
+          <p style={{
+            fontFamily: "'Newsreader', Georgia, serif",
+            fontSize: 13,
+            color: '#AAA',
+            fontStyle: 'italic',
+          }}>
+            and counting
+          </p>
+        </div>
+
+        <button
+          onClick={() => setShowHero(false)}
+          style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 12,
+            letterSpacing: '0.12em',
+            textTransform: 'uppercase',
+            background: '#1A1A1A',
+            color: '#F5F3EE',
+            border: 'none',
+            borderRadius: 8,
+            padding: '14px 28px',
+            cursor: 'pointer',
+            boxShadow: '0 2px 12px rgba(0,0,0,0.12)',
+            transition: 'all 0.2s',
+            marginBottom: 24,
+          }}
+        >
+          Want to see what that bought? →
+        </button>
+
+        <p style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#CCC',
+          letterSpacing: '0.1em',
+          maxWidth: 300,
+        }}>
+          All figures from public sources. CSIS estimate: ~$1.88B/day.
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="page-root">
