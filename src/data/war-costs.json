@@ -1,0 +1,114 @@
+{
+  "meta": {
+    "anchorDate": "2026-03-04T00:00:00Z",
+    "anchorAmount": 35730000000,
+    "dailyBurnRate": {
+      "low": 180000000,
+      "mid": 220000000,
+      "high": 280000000
+    },
+    "usTaxpayers": 150000000,
+    "trackerStart": "2024-04-20",
+    "lastUpdated": "2026-03-31T00:00:00Z",
+    "sources": [
+      "CSIS (csis.org)",
+      "Brown University Costs of War Project",
+      "Pentagon Briefings",
+      "Congressional Research Service",
+      "JINSA",
+      "IranWarCost.com (CC BY 4.0)"
+    ]
+  },
+  "costBreakdown": [
+    {
+      "component": "H.R.8034 Military Aid Package",
+      "amount": 17230000000,
+      "label": "$17.23B",
+      "source": "Congress.gov, CBO",
+      "date": "2024-04-20"
+    },
+    {
+      "component": "US Interceptors: True Promise II + Theater Ops",
+      "amount": 600000000,
+      "label": "~$600M",
+      "source": "DoD, USNI News",
+      "date": "2024-10-01"
+    },
+    {
+      "component": "FY2025 Foreign Military Financing (Israel)",
+      "amount": 3300000000,
+      "label": "$3.3B",
+      "source": "Congress.gov, CRS RL33222",
+      "date": "2025-03-15"
+    },
+    {
+      "component": "Twelve-Day War Air Defense (THAAD, SM-3, PAC-3)",
+      "amount": 3500000000,
+      "label": "~$3.5B",
+      "source": "JINSA July 2025",
+      "date": "2025-06-13"
+    },
+    {
+      "component": "Operation Midnight Hammer (B-2, GBU-57, Tomahawks)",
+      "amount": 400000000,
+      "label": "~$400M",
+      "source": "CSIS, USAF",
+      "date": "2025-06-22"
+    },
+    {
+      "component": "Operation Rough Rider: Houthi Strikes",
+      "amount": 1500000000,
+      "label": "~$1.5B",
+      "source": "DoD / Media",
+      "date": "2025-03-15"
+    },
+    {
+      "component": "FY2025 Weapons Drawdown to Israel",
+      "amount": 1000000000,
+      "label": "~$1B",
+      "source": "Pentagon DSCA",
+      "date": "2025-06-01"
+    },
+    {
+      "component": "Theater Force Presence (2 CSG Rotations)",
+      "amount": 2000000000,
+      "label": "~$2B",
+      "source": "USNI News, DoD",
+      "date": "2025-07-01"
+    },
+    {
+      "component": "Operation Epic Fury (First 3 Days)",
+      "amount": 4300000000,
+      "label": "~$4.3B",
+      "source": "DoD, Published Unit Costs",
+      "date": "2026-02-28"
+    },
+    {
+      "component": "US Equipment Destroyed by Iranian Strikes",
+      "amount": 1900000000,
+      "label": "~$1.9B",
+      "source": "NYT Satellite Imagery, Defence Security Asia",
+      "date": "2026-03-04"
+    }
+  ],
+  "weaponCosts": {
+    "tomahawk": { "cost": 2200000, "label": "Tomahawk Cruise Missile", "fired": 850 },
+    "thaadInterceptor": { "cost": 12700000, "label": "THAAD Interceptor", "fired": 92 },
+    "sm3": { "cost": 27900000, "label": "SM-3 Block IIA", "fired": 45 },
+    "patriot": { "cost": 4200000, "label": "Patriot PAC-3 MSE", "fired": 402 },
+    "jdam": { "cost": 25000, "label": "JDAM Guided Bomb", "fired": 3500 },
+    "f35Hour": { "cost": 36000, "label": "F-35 (per flight hour)" },
+    "b2Hour": { "cost": 150000, "label": "B-2 Spirit (per flight hour)" },
+    "carrierDay": { "cost": 6500000, "label": "Aircraft Carrier (per day)" }
+  },
+  "munitionsUsed": {
+    "totalFirst96Hours": 5197,
+    "tomahawksFired": 850,
+    "percentOfStockpile": 17,
+    "thaadFired": 92,
+    "thaadPercentStockpile": 14,
+    "patriotFired": 402,
+    "navalInterceptors": 180,
+    "source": "FPRI, CSIS, JINSA, Stars & Stripes"
+  }
+}

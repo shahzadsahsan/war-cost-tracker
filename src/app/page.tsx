@@ -1,65 +1,500 @@
-import Image from "next/image";
+'use client';
+
+import { useState, useCallback, useEffect, useRef } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { ALL_CARDS, type Card, type CardFormat } from '@/lib/cards';
+import { ComparisonCard, CTACard, PeekCard } from '@/components/Card';
+
+const DIRECTORY_URL = 'https://www.congress.gov/members/find-your-member';
+const CTA_INTERVAL = 5;
+
+// Shuffle array (Fisher-Yates)
+function shuffle<T>(arr: T[]): T[] {
+  const a = [...arr];
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+// Build deck: favorites first (shuffled), then rest (shuffled), CTA every 5
+type DeckItem = { type: 'card'; card: Card } | { type: 'cta' };
+
+function buildDeck(cards: Card[]): DeckItem[] {
+  const favorites = shuffle(cards.filter(c => c.favorite));
+  const rest = shuffle(cards.filter(c => !c.favorite));
+  const ordered = [...favorites, ...rest];
+
+  const deck: DeckItem[] = [];
+  for (let i = 0; i < ordered.length; i++) {
+    deck.push({ type: 'card', card: ordered[i] });
+    if ((i + 1) % CTA_INTERVAL === 0 && i < ordered.length - 1) {
+      deck.push({ type: 'cta' });
+    }
+  }
+  return deck;
+}
+
+// Rotating nav labels
+const NEXT_LABELS = [
+  'it gets worse →',
+  'keep going →',
+  'there\'s more →',
+  'not done yet →',
+  'still going →',
+  'one more →',
+  'guess what else →',
+  'wait for it →',
+];
+
+const PREV_LABELS = [
+  '← wait go back',
+  '← that last one',
+  '← hold on',
+  '← one sec',
+];
 
 export default function Home() {
+  const [deck, setDeck] = useState(() => buildDeck(ALL_CARDS));
+  const [index, setIndex] = useState(0);
+  const [direction, setDirection] = useState<1 | -1>(1);
+  const [showSources, setShowSources] = useState(false);
+  const stageRef = useRef<HTMLDivElement>(null);
+  const [cardScale, setCardScale] = useState(1);
+
+  // Recalculate card scale
+  useEffect(() => {
+    const recalc = () => {
+      if (!stageRef.current) return;
+      const stageH = stageRef.current.clientHeight;
+      const stageW = stageRef.current.clientWidth;
+      const availH = stageH - 32;
+      const availW = stageW - 120;
+      const scaleH = availH / 400;
+      const scaleW = availW / 400;
+      setCardScale(Math.min(1.6, scaleH, scaleW));
+    };
+    recalc();
+    window.addEventListener('resize', recalc);
+    return () => window.removeEventListener('resize', recalc);
+  }, []);
+
+  const total = deck.length;
+  const item = deck[index];
+
+  // Prev/next items for peek cards
+  const prevIndex = index === 0 ? total - 1 : index - 1;
+  const nextIndex = index === total - 1 ? 0 : index + 1;
+  const prevItem = deck[prevIndex];
+  const nextItem = deck[nextIndex];
+
+  const go = useCallback((dir: 1 | -1) => {
+    setDirection(dir);
+    setShowSources(false);
+    setIndex(i => {
+      const next = i + dir;
+      if (next < 0) return total - 1;
+      if (next >= total) return 0;
+      return next;
+    });
+  }, [total]);
+
+  const reshuffle = useCallback(() => {
+    setDeck(buildDeck(ALL_CARDS));
+    setIndex(0);
+    setShowSources(false);
+  }, []);
+
+  // Keyboard navigation
+  useEffect(() => {
+    const handler = (e: KeyboardEvent) => {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') go(1);
+      if (e.key === 'ArrowLeft'  || e.key === 'ArrowUp')   go(-1);
+      if (e.key === 'Escape') setShowSources(false);
+    };
+    window.addEventListener('keydown', handler);
+    return () => window.removeEventListener('keydown', handler);
+  }, [go]);
+
+  // Touch/swipe
+  useEffect(() => {
+    let startX = 0;
+    const onStart = (e: TouchEvent) => { startX = e.touches[0].clientX; };
+    const onEnd   = (e: TouchEvent) => {
+      const dx = e.changedTouches[0].clientX - startX;
+      if (Math.abs(dx) > 50) go(dx < 0 ? 1 : -1);
+    };
+    window.addEventListener('touchstart', onStart);
+    window.addEventListener('touchend', onEnd);
+    return () => {
+      window.removeEventListener('touchstart', onStart);
+      window.removeEventListener('touchend', onEnd);
+    };
+  }, [go]);
+
+  const variants = {
+    enter: (d: number) => ({ x: d > 0 ? 80 : -80, opacity: 0, scale: 0.95 }),
+    center: { x: 0, opacity: 1, scale: 1 },
+    exit:  (d: number) => ({ x: d > 0 ? -80 : 80, opacity: 0, scale: 0.95 }),
+  };
+
+  const currentCard = item.type === 'card' ? item.card : null;
+  const nextLabel = NEXT_LABELS[index % NEXT_LABELS.length];
+  const prevLabel = PREV_LABELS[index % PREV_LABELS.length];
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="page-root">
+      {/* ── Header ───────────────────────────────────── */}
+      <header style={{
+        padding: '16px 24px 12px',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        borderBottom: '1px solid rgba(0,0,0,0.06)',
+        flexShrink: 0,
+        position: 'relative',
+        zIndex: 2,
+      }}>
+        <div>
+          <h1 style={{
+            fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: 17,
+            color: '#1A1A1A',
+            letterSpacing: '-0.01em',
+            lineHeight: 1,
+          }}>
+            This Day in Missiles
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 9,
+            color: '#999',
+            letterSpacing: '0.2em',
+            textTransform: 'uppercase',
+            marginTop: 3,
+          }}>
+            What America chose not to fund
           </p>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+      </header>
+
+      {/* ── Card stage ───────────────────────────────── */}
+      <div ref={stageRef} style={{
+        flex: 1,
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'center',
+        padding: '16px 16px',
+        position: 'relative',
+        overflow: 'hidden',
+        minHeight: 0,
+      }}>
+        {/* Peek preview: previous card */}
+        <PeekCard
+          item={prevItem}
+          side="left"
+          onClick={() => go(-1)}
+          label={prevLabel}
+        />
+
+        {/* Main card */}
+        <AnimatePresence mode="wait" custom={direction}>
+          <motion.div
+            key={index + (item.type === 'card' ? item.card.id : 'cta')}
+            custom={direction}
+            variants={variants}
+            initial="enter"
+            animate="center"
+            exit="exit"
+            transition={{ duration: 0.28, ease: [0.25, 0.1, 0.25, 1] }}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              zIndex: 10,
+              position: 'relative',
+            }}
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+            <div style={{
+              transformOrigin: 'center center',
+              transform: `scale(${cardScale})`,
+            }}>
+              {item.type === 'card' ? (
+                <ComparisonCard
+                  card={item.card}
+                  format="square"
+                  index={index}
+                  total={total}
+                  onSourcesClick={() => setShowSources(true)}
+                />
+              ) : (
+                <CTACard
+                  index={index}
+                  total={total}
+                  directoryUrl={DIRECTORY_URL}
+                />
+              )}
+            </div>
+          </motion.div>
+        </AnimatePresence>
+
+        {/* Peek preview: next card */}
+        <PeekCard
+          item={nextItem}
+          side="right"
+          onClick={() => go(1)}
+          label={nextLabel}
+        />
+      </div>
+
+      {/* ── Human cost statement ─────────────────────── */}
+      <div style={{
+        padding: '14px 24px',
+        borderTop: '1px solid rgba(0,0,0,0.06)',
+        position: 'relative',
+        zIndex: 2,
+      }}>
+        <p style={{
+          fontFamily: "'Newsreader', Georgia, serif",
+          fontSize: 13,
+          color: '#888',
+          fontStyle: 'italic',
+          lineHeight: 1.6,
+          maxWidth: 600,
+          margin: '0 auto',
+          textAlign: 'center',
+        }}>
+          These numbers do not account for the lives lost, the families displaced,
+          or the children in Iran and across the Middle East who had no part in this
+          and never will. No spreadsheet can.
+        </p>
+      </div>
+
+      {/* ── Footer nav ───────────────────────────────── */}
+      <footer style={{
+        padding: '10px 24px 8px',
+        borderTop: '1px solid rgba(0,0,0,0.06)',
+        display: 'flex',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        flexShrink: 0,
+        position: 'relative',
+        zIndex: 2,
+      }}>
+        {/* Dot pagination */}
+        <div style={{ display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap', maxWidth: '60%' }}>
+          {deck.map((d, i) => (
+            <button
+              key={i}
+              onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); setShowSources(false); }}
+              style={{
+                width: i === index ? 14 : 4,
+                height: 4,
+                borderRadius: 2,
+                background: i === index ? '#1A1A1A' : d.type === 'cta' ? '#4ECDC4' : '#D5D3CE',
+                border: 'none',
+                cursor: 'pointer',
+                transition: 'all 0.2s',
+                padding: 0,
+              }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+          ))}
         </div>
-      </main>
+
+        {/* Counter + shuffle */}
+        <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 10,
+            color: '#999',
+          }}>
+            {index + 1} / {total}
+          </span>
+          <button
+            onClick={reshuffle}
+            style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 10,
+              letterSpacing: '0.15em',
+              textTransform: 'uppercase',
+              color: '#999',
+              background: 'transparent',
+              border: '1px solid rgba(0,0,0,0.08)',
+              borderRadius: 6,
+              padding: '4px 10px',
+              cursor: 'pointer',
+            }}
+          >
+            ↻ Shuffle
+          </button>
+        </div>
+      </footer>
+
+      {/* ── Legal footer ─────────────────────────────── */}
+      <div style={{
+        padding: '8px 24px 12px',
+        position: 'relative',
+        zIndex: 2,
+        display: 'flex',
+        justifyContent: 'center',
+        gap: 16,
+        flexWrap: 'wrap',
+      }}>
+        <span style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#BBB',
+          letterSpacing: '0.1em',
+        }}>
+          All figures are from public sources and represent opportunity-cost comparisons, not budget proposals.
+        </span>
+        <span style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#CCC',
+        }}>
+          ·
+        </span>
+        <a href="/privacy" style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#BBB',
+          textDecoration: 'underline',
+          textDecorationColor: '#DDD',
+          textUnderlineOffset: '2px',
+        }}>
+          Privacy
+        </a>
+        <span style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#CCC',
+        }}>
+          ·
+        </span>
+        <span style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#BBB',
+        }}>
+          thisdayinmissiles.com
+        </span>
+      </div>
+
+      {/* ── Sources drawer ───────────────────────────── */}
+      {showSources && currentCard && (
+        <div
+          onClick={() => setShowSources(false)}
+          style={{
+            position: 'fixed',
+            inset: 0,
+            background: 'rgba(0,0,0,0.3)',
+            zIndex: 100,
+            display: 'flex',
+            alignItems: 'flex-end',
+            justifyContent: 'center',
+          }}
+        >
+          <div
+            onClick={e => e.stopPropagation()}
+            style={{
+              background: '#FFFFFF',
+              borderRadius: '16px 16px 0 0',
+              padding: '24px 28px 32px',
+              maxWidth: 440,
+              width: '100%',
+              boxShadow: '0 -4px 24px rgba(0,0,0,0.1)',
+            }}
+          >
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
+              <p style={{
+                fontFamily: "'IBM Plex Mono', monospace",
+                fontSize: 10,
+                letterSpacing: '0.2em',
+                textTransform: 'uppercase',
+                color: '#999',
+              }}>
+                Sources
+              </p>
+              <button
+                onClick={() => setShowSources(false)}
+                style={{
+                  background: 'none',
+                  border: 'none',
+                  fontSize: 18,
+                  color: '#999',
+                  cursor: 'pointer',
+                  padding: '4px 8px',
+                }}
+              >
+                ×
+              </button>
+            </div>
+
+            <p style={{
+              fontFamily: "'DM Serif Display', Georgia, serif",
+              fontSize: 16,
+              color: '#1A1A1A',
+              marginBottom: 16,
+            }}>
+              {currentCard.warLabel} → {typeof currentCard.domesticCount === 'number' ? formatCount(currentCard.domesticCount) : currentCard.domesticCount} {currentCard.domesticLabel}
+            </p>
+
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {currentCard.sources.map((src, i) => (
+                <div key={i}>
+                  {src.url ? (
+                    <a
+                      href={src.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      style={{
+                        fontFamily: "'IBM Plex Mono', monospace",
+                        fontSize: 12,
+                        color: '#1A1A1A',
+                        textDecoration: 'underline',
+                        textDecorationColor: '#DDD',
+                        textUnderlineOffset: '3px',
+                      }}
+                    >
+                      {src.label} ↗
+                    </a>
+                  ) : (
+                    <span style={{
+                      fontFamily: "'IBM Plex Mono', monospace",
+                      fontSize: 12,
+                      color: '#999',
+                    }}>
+                      {src.label}
+                    </span>
+                  )}
+                </div>
+              ))}
+            </div>
+
+            <p style={{
+              fontFamily: "'Newsreader', Georgia, serif",
+              fontSize: 12,
+              color: '#AAA',
+              fontStyle: 'italic',
+              marginTop: 20,
+              lineHeight: 1.5,
+            }}>
+              These are opportunity-cost comparisons — they show what the same money could fund,
+              not how budgets are allocated. The math is simple division. The conclusions are yours.
+            </p>
+          </div>
+        </div>
+      )}
     </div>
   );
+}
+
+function formatCount(n: number | string): string {
+  if (typeof n === 'string') return n;
+  if (n >= 1_000_000_000) return `${(n / 1_000_000_000).toFixed(1)}B`;
+  if (n >= 1_000_000)     return `${(n / 1_000_000).toFixed(1)}M`;
+  if (n >= 1_000)         return n.toLocaleString();
+  return n.toString();
 }

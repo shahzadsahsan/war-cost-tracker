@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "lastUpdated": "2026-03-31T00:00:00Z",
+    "totalClaimedSavings": 215000000000,
+    "independentEstimate": -135000000000,
+    "note": "Independent analysis suggests DOGE cuts may actually COST $135B due to lost revenue (IRS), broken contracts, and litigation",
+    "sources": [
+      "CLASP DOGE Tracker (clasp.org/doge-tracker)",
+      "doge.gov/savings",
+      "KFF (kff.org)",
+      "Congressional Research Service",
+      "NPR, CBS News"
+    ]
+  },
+  "programs": [
+    {
+      "id": "usaid",
+      "name": "USAID",
+      "fullName": "U.S. Agency for International Development",
+      "previousBudget": 27000000000,
+      "currentBudget": 8000000000,
+      "cut": 19000000000,
+      "staffBefore": 10000,
+      "staffAfter": 15,
+      "impact": "Humanitarian aid to 120+ countries gutted. Staff reduced from 10,000 to 15.",
+      "source": "Donor Tracker, Wikipedia"
+    },
+    {
+      "id": "pepfar",
+      "name": "PEPFAR",
+      "fullName": "President's Emergency Plan for AIDS Relief",
+      "previousBudget": 7100000000,
+      "currentBudget": 2900000000,
+      "cut": 4200000000,
+      "impact": "HIV/AIDS treatment for 20M+ people at risk worldwide. 59% budget reduction.",
+      "source": "KFF"
+    },
+    {
+      "id": "headstart",
+      "name": "Head Start",
+      "fullName": "Head Start Early Childhood Program",
+      "previousBudget": 12000000000,
+      "currentBudget": 7200000000,
+      "cut": 4800000000,
+      "impact": "778,000 children served. Staff cut 40-50%. 5 regional offices eliminated.",
+      "source": "CLASP, Zero to Three"
+    },
+    {
+      "id": "cdc",
+      "name": "CDC",
+      "fullName": "Centers for Disease Control and Prevention",
+      "previousBudget": 17000000000,
+      "currentBudget": 11900000000,
+      "cut": 5100000000,
+      "staffCut": 2400,
+      "impact": "2,400 layoffs (18% of workforce). HIV prevention center cut 27%. NIOSH eliminated entirely (1,600 jobs).",
+      "source": "CLASP, NYT, STAT News"
+    },
+    {
+      "id": "education",
+      "name": "Education Grants",
+      "fullName": "Federal Education Funding (Title I, etc.)",
+      "previousBudget": 44000000000,
+      "currentBudget": 38000000000,
+      "cut": 6000000000,
+      "impact": "$6B+ in grants withheld. Title I cuts rejected by Congress but admin withholding funds.",
+      "source": "OMB, Education Week"
+    },
+    {
+      "id": "snap",
+      "name": "SNAP",
+      "fullName": "Supplemental Nutrition Assistance Program",
+      "previousBudget": 113000000000,
+      "currentBudget": 106000000000,
+      "cut": 7000000000,
+      "impact": "42M+ Americans rely on food assistance. Benefits reduced.",
+      "source": "USDA, CBPP"
+    },
+    {
+      "id": "medicaid",
+      "name": "Medicaid",
+      "fullName": "Medicaid Health Insurance",
+      "previousBudget": 616000000000,
+      "currentBudget": 616000000000,
+      "proposedCut": 911000000000,
+      "proposedCutPeriod": "over 10 years",
+      "impact": "70M+ enrollees. $911B in proposed cuts over 10 years.",
+      "source": "KFF"
+    },
+    {
+      "id": "irs",
+      "name": "IRS",
+      "fullName": "Internal Revenue Service",
+      "previousBudget": 14000000000,
+      "currentBudget": 10500000000,
+      "cut": 3500000000,
+      "impact": "Estimated $500B+ in lost tax revenue collection. 25% staff reduction.",
+      "source": "Treasury Inspector General, Wikipedia"
+    }
+  ],
+  "federalWorkforce": {
+    "totalCut": 271000,
+    "percentCut": 9,
+    "source": "Wikipedia, OPM"
+  }
+}

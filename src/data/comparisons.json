@@ -1,0 +1,153 @@
+{
+  "comparisons": [
+    {
+      "id": "missiles-vs-schools",
+      "warItem": "Tomahawk missiles fired",
+      "warQuantity": 850,
+      "warUnitCost": 2200000,
+      "warTotalCost": 1870000000,
+      "warIcon": "missile",
+      "domesticItem": "public schools",
+      "domesticUnitCost": 35000000,
+      "domesticUnit": "built",
+      "domesticIcon": "school",
+      "dogeCallout": {
+        "program": "Education Grants",
+        "cut": 6000000000,
+        "context": "Education grants withheld while 850 missiles launched"
+      },
+      "source": "NCES, DoD"
+    },
+    {
+      "id": "daily-cost-vs-teachers",
+      "warItem": "One day of war",
+      "warQuantity": 1,
+      "warUnitCost": 220000000,
+      "warTotalCost": 220000000,
+      "warIcon": "bomb",
+      "domesticItem": "teacher salaries",
+      "domesticUnitCost": 65000,
+      "domesticUnit": "funded for a year",
+      "domesticIcon": "teacher",
+      "dogeCallout": {
+        "program": "Education Grants",
+        "cut": 6000000000,
+        "context": "$6B in education grants withheld — 27 days of war spending"
+      },
+      "source": "BLS, CSIS"
+    },
+    {
+      "id": "weekly-cost-vs-pepfar",
+      "warItem": "One week of war",
+      "warQuantity": 1,
+      "warUnitCost": 1540000000,
+      "warTotalCost": 1540000000,
+      "warIcon": "calendar",
+      "domesticItem": "of the entire PEPFAR budget",
+      "domesticUnitCost": 7100000000,
+      "domesticUnit": "",
+      "domesticIcon": "health",
+      "displayAsMultiplier": true,
+      "dogeCallout": {
+        "program": "PEPFAR",
+        "cut": 4200000000,
+        "context": "PEPFAR cut $4.2B — less than 3 weeks of war"
+      },
+      "source": "KFF, CSIS"
+    },
+    {
+      "id": "thaad-vs-housing",
+      "warItem": "THAAD interceptors fired",
+      "warQuantity": 92,
+      "warUnitCost": 12700000,
+      "warTotalCost": 1168400000,
+      "warIcon": "shield",
+      "domesticItem": "affordable housing units",
+      "domesticUnitCost": 100000,
+      "domesticUnit": "built",
+      "domesticIcon": "home",
+      "dogeCallout": {
+        "program": "HUD Housing",
+        "cut": 3200000000,
+        "context": "Housing assistance cut while interceptors expended at $12.7M each"
+      },
+      "source": "NAHB, JINSA"
+    },
+    {
+      "id": "monthly-cost-vs-usaid",
+      "warItem": "One month of war",
+      "warQuantity": 1,
+      "warUnitCost": 6600000000,
+      "warTotalCost": 6600000000,
+      "warIcon": "explosion",
+      "domesticItem": "of the entire pre-cut USAID budget",
+      "domesticUnitCost": 27000000000,
+      "domesticUnit": "",
+      "domesticIcon": "globe",
+      "displayAsMultiplier": true,
+      "dogeCallout": {
+        "program": "USAID",
+        "cut": 19000000000,
+        "context": "USAID gutted from 10,000 to 15 staff. Budget slashed 70%."
+      },
+      "source": "Donor Tracker, CSIS"
+    },
+    {
+      "id": "total-vs-lunches",
+      "warItem": "Total war cost so far",
+      "warQuantity": 1,
+      "warUnitCost": 35730000000,
+      "warTotalCost": 35730000000,
+      "warIcon": "dollar",
+      "domesticItem": "school lunches",
+      "domesticUnitCost": 4.01,
+      "domesticUnit": "served",
+      "domesticIcon": "food",
+      "dogeCallout": {
+        "program": "SNAP",
+        "cut": 7000000000,
+        "context": "Food assistance cut $7B while war costs $35.7B+"
+      },
+      "source": "USDA FNS"
+    },
+    {
+      "id": "epicfury-vs-headstart",
+      "warItem": "Operation Epic Fury (first 3 days)",
+      "warQuantity": 1,
+      "warUnitCost": 4300000000,
+      "warTotalCost": 4300000000,
+      "warIcon": "fire",
+      "domesticItem": "years of Head Start",
+      "domesticUnitCost": 12000000000,
+      "domesticUnit": "",
+      "domesticIcon": "child",
+      "displayAsMultiplier": true,
+      "dogeCallout": {
+        "program": "Head Start",
+        "cut": 4800000000,
+        "context": "Head Start cut $4.8B — 778,000 children affected. Epic Fury cost $4.3B in 3 days."
+      },
+      "source": "CLASP, DoD"
+    }
+  ],
+  "domesticCosts": {
+    "school": { "cost": 35000000, "label": "Build a public school", "source": "K-12 Construction Report 2024" },
+    "teacher": { "cost": 65000, "label": "Teacher salary (1 year)", "source": "NCES/BLS 2024" },
+    "nurse": { "cost": 93600, "label": "Nurse salary (1 year)", "source": "BLS 2024" },
+    "firefighter": { "cost": 59530, "label": "Firefighter salary (1 year)", "source": "BLS 2024" },
+    "housing": { "cost": 100000, "label": "Affordable housing unit", "source": "NAHB 2024" },
+    "homelessHousing": { "cost": 16479, "label": "House a homeless person (1 year)", "source": "Natl Alliance End Homelessness" },
+    "schoolLunch": { "cost": 4.01, "label": "One school lunch", "source": "USDA FNS 2024" },
+    "schoolLunchYear": { "cost": 765, "label": "School lunches for 1 child (1 year)", "source": "USDA NSLP" },
+    "snap": { "cost": 2244, "label": "SNAP per person (1 year)", "source": "USDA ERS" },
+    "pellGrant": { "cost": 5300, "label": "Pell Grant (1 year)", "source": "Dept of Ed" },
+    "headStart": { "cost": 12000, "label": "Head Start per child (1 year)", "source": "HeadStart.gov" },
+    "chip": { "cost": 1700, "label": "CHIP child insurance (1 year)", "source": "CMS" },
+    "vaccine": { "cost": 65, "label": "Full childhood vaccination", "source": "CDC VFC" },
+    "cleanWater": { "cost": 16, "label": "Clean water per person (1 year)", "source": "World Bank" },
+    "wfpMeal": { "cost": 0.50, "label": "One WFP meal", "source": "WFP USA" },
+    "healthcare": { "cost": 14570, "label": "Healthcare per person (1 year)", "source": "CMS 2023" },
+    "collegeTuition": { "cost": 11610, "label": "In-state college tuition (1 year)", "source": "College Board" },
+    "socialSecurity": { "cost": 23712, "label": "Social Security (1 year avg)", "source": "SSA 2025" }
+  }
+}
