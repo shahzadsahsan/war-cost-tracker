@@ -1194,80 +1194,88 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
         }} />
 
         {/* Header */}
-        <div style={{ textAlign: 'center', marginBottom: 16, position: 'relative' }}>
+        <div style={{ textAlign: 'center', marginBottom: 12, position: 'relative' }}>
           <div style={{
             fontFamily: "'DM Serif Display', Georgia, serif",
-            fontSize: 22, color: '#8B7332', letterSpacing: '0.03em',
+            fontSize: 26, color: '#8B7332', letterSpacing: '0.03em',
           }}>
             Miss-ile-Lago
           </div>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 7, color: '#C9A84C', letterSpacing: '0.3em',
+            fontSize: 8, color: '#C9A84C', letterSpacing: '0.25em',
             textTransform: 'uppercase', marginTop: 3,
           }}>
             Palm Beach · Private Dining Room
           </div>
-          <div style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 7, color: '#DDD', position: 'absolute', top: 0, right: 0,
-          }}>
-            {index + 1}/{total}
-          </div>
         </div>
 
-        <div style={{ borderTop: '1px solid #E8D998', margin: '8px 0 12px' }} />
+        <div style={{ borderTop: '1px solid #E8D998', margin: '6px 0 10px' }} />
 
         {/* Menu items */}
         {card.lineItems?.map((item, i) => (
           <div key={i} style={{
             display: 'flex', justifyContent: 'space-between',
             fontFamily: "'Newsreader', Georgia, serif",
-            fontSize: 13, color: '#555', margin: '5px 0',
+            fontSize: 16, color: '#555', margin: '6px 0',
           }}>
             <span>{item.name}</span>
             <span style={{ fontWeight: 500 }}>{item.cost}</span>
           </div>
         ))}
 
-        {/* Total */}
+        <div style={{ borderTop: '2px solid #C9A84C', margin: '10px 0 4px' }} />
+
+        {/* Subtotal */}
         <div style={{
           display: 'flex', justifyContent: 'space-between',
           fontFamily: "'DM Serif Display', Georgia, serif",
-          fontSize: 18, color: '#8B7332',
-          paddingTop: 6, borderTop: '2px solid #C9A84C',
-          marginTop: 6,
+          fontSize: 22, color: '#8B7332',
+          margin: '4px 0',
         }}>
-          <span>Total</span>
+          <span>Subtotal</span>
           <span>{formatDollars(card.warCost)}</span>
         </div>
 
-        <div style={{ borderTop: '1px solid #E8D998', margin: '10px 0 8px' }} />
-
-        {/* Comped section — equal visual weight */}
+        {/* COMP'D — the punchline */}
         <div style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 9, color: '#999',
-          letterSpacing: '0.12em', textTransform: 'uppercase',
-          marginBottom: 6, textAlign: 'center',
+          display: 'flex', justifyContent: 'space-between',
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 22, color: '#C0392B',
+          margin: '2px 0',
         }}>
-          PAID FOR BY CUTTING
+          <span>Comp'd</span>
+          <span>−{formatDollars(card.warCost)}</span>
         </div>
-        {card.footerNote?.split('\n').map((line, i) => (
-          <div key={i} style={{
-            display: 'flex', justifyContent: 'space-between',
-            fontFamily: "'Newsreader', Georgia, serif",
-            fontSize: 13, color: '#C0392B', margin: '4px 0',
-          }}>
-            <span>{line.split(':')[0]?.trim()}</span>
-            <span style={{ fontWeight: 600 }}>{line.split(':')[1]?.trim()}</span>
-          </div>
-        ))}
+
+        <div style={{ borderTop: '2px solid #C9A84C', margin: '6px 0 4px' }} />
+
+        {/* Balance due: $0.00 */}
+        <div style={{
+          display: 'flex', justifyContent: 'space-between',
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 26, color: '#1A1A1A',
+          margin: '2px 0 8px',
+        }}>
+          <span>Balance</span>
+          <span>$0.00</span>
+        </div>
+
+        {/* What was cut to pay for it */}
+        <div style={{
+          fontFamily: "'Newsreader', Georgia, serif",
+          fontSize: 12, color: '#999',
+          textAlign: 'center',
+          lineHeight: 1.5,
+          fontStyle: 'italic',
+        }}>
+          {card.footerNote}
+        </div>
 
         <div style={{
           textAlign: 'center',
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 7, color: '#C9A84C', marginTop: 10, letterSpacing: '0.15em',
+          fontSize: 7, color: '#C9A84C', marginTop: 8, letterSpacing: '0.15em',
         }}>
           thisdayinmissiles.com
         </div>

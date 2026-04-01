@@ -1497,11 +1497,11 @@ export const ALL_CARDS: Card[] = [
     domesticLabel: 'Bill comped',
     domesticCount: '$0.00',
     lineItems: [
-      { name: 'Tomahawk missiles (×850)', cost: '$1.87B' },
-      { name: 'Interceptors (THAAD + PAC-3)', cost: '$2.86B' },
-      { name: 'Carrier group + sorties', cost: '$43.5M' },
+      { name: 'Tomahawk missiles ×850', cost: '$1.87B' },
+      { name: 'Interceptors ×494', cost: '$2.86B' },
+      { name: 'Carrier group + sorties', cost: '$43M' },
     ],
-    footerNote: 'FEMA disaster relief: −$11B\nVeterans healthcare: −$22B\nSchool lunches (30M kids): −$16.6B\nMeals on Wheels (2.4M seniors): −$1.4B\nSNAP food stamps: −$230B',
+    footerNote: 'Comp\'d by gutting FEMA, VA healthcare, school lunches, Meals on Wheels, and SNAP',
     sources: [
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
