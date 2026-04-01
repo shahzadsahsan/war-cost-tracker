@@ -201,28 +201,28 @@ export default function Home() {
       }}>
         <p style={{
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 10,
-          letterSpacing: '0.25em',
+          fontSize: 12,
+          fontWeight: 600,
+          letterSpacing: '0.2em',
           textTransform: 'uppercase',
-          color: '#999',
-          marginBottom: 32,
+          color: '#666',
+          marginBottom: 12,
         }}>
           SINCE FEBRUARY 28, 2026
         </p>
 
         <p style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 9,
-          letterSpacing: '0.12em',
-          color: '#BBB',
-          marginBottom: 8,
+          fontFamily: "'Newsreader', Georgia, serif",
+          fontSize: 16,
+          color: '#555',
+          marginBottom: 14,
         }}>
-          ESTIMATED U.S. SPENDING ON OPERATION EPIC FURY
+          Estimated U.S. spending on Operation Epic Fury
         </p>
 
         <h1 style={{
           fontFamily: "'DM Serif Display', Georgia, serif",
-          fontSize: 'clamp(36px, 8vw, 72px)',
+          fontSize: 'clamp(44px, 10vw, 80px)',
           color: '#1A1A1A',
           letterSpacing: '-0.03em',
           lineHeight: 1,
@@ -233,20 +233,19 @@ export default function Home() {
 
         <p style={{
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 9,
-          color: '#BBB',
-          letterSpacing: '0.08em',
-          marginBottom: 8,
+          fontSize: 11,
+          color: '#888',
+          letterSpacing: '0.06em',
+          marginBottom: 6,
         }}>
           range: {formatBillions(costLow)} – {formatBillions(costHigh)}
         </p>
 
         <p style={{
-          fontFamily: "'Newsreader', Georgia, serif",
-          fontSize: 'clamp(16px, 3vw, 22px)',
-          color: '#777',
-          fontStyle: 'italic',
-          marginBottom: 36,
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 'clamp(18px, 4vw, 26px)',
+          color: '#444',
+          marginBottom: 32,
         }}>
           spent bombing Iran
         </p>
@@ -256,23 +255,24 @@ export default function Home() {
           borderRadius: 12,
           padding: '24px 32px',
           boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
-          marginBottom: 36,
+          marginBottom: 32,
           maxWidth: 360,
           width: '100%',
         }}>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 9,
-            letterSpacing: '0.2em',
+            fontSize: 11,
+            fontWeight: 600,
+            letterSpacing: '0.15em',
             textTransform: 'uppercase',
-            color: '#BBB',
+            color: '#888',
             marginBottom: 8,
           }}>
             YOUR HOUSEHOLD'S TAB
           </p>
           <p style={{
             fontFamily: "'DM Serif Display', Georgia, serif",
-            fontSize: 'clamp(28px, 6vw, 44px)',
+            fontSize: 'clamp(32px, 7vw, 48px)',
             color: '#1A1A1A',
             letterSpacing: '-0.02em',
             lineHeight: 1,
@@ -282,8 +282,8 @@ export default function Home() {
           </p>
           <p style={{
             fontFamily: "'Newsreader', Georgia, serif",
-            fontSize: 13,
-            color: '#AAA',
+            fontSize: 15,
+            color: '#777',
             fontStyle: 'italic',
           }}>
             and counting
@@ -324,42 +324,45 @@ export default function Home() {
 
         <button
           onClick={() => setShowHero(false)}
+          className="hero-cta-btn"
           style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 14,
-            letterSpacing: '0.1em',
+            fontSize: 15,
+            fontWeight: 700,
+            letterSpacing: '0.08em',
             textTransform: 'uppercase',
             background: '#1A1A1A',
             color: '#F5F3EE',
             border: 'none',
             borderRadius: 10,
-            padding: '18px 40px',
+            padding: '20px 40px',
             cursor: 'pointer',
             boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
-            transition: 'all 0.2s',
-            marginBottom: 28,
             width: '100%',
-            maxWidth: 380,
+            maxWidth: 400,
+            marginBottom: 24,
+            position: 'relative',
+            overflow: 'hidden',
           }}
         >
-          See what that money could have bought →
+          💵 See what your {formatHousehold(perHousehold)} bought 💵
         </button>
 
         {/* Sources */}
         <div style={{
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
-          color: '#BBB',
-          letterSpacing: '0.06em',
-          maxWidth: 360,
-          lineHeight: 1.6,
+          fontSize: 10,
+          color: '#999',
+          letterSpacing: '0.04em',
+          maxWidth: 380,
+          lineHeight: 1.7,
           textAlign: 'center',
         }}>
-          <span style={{ color: '#999' }}>Sources:</span>{' '}
-          Pentagon briefing to Congress ($11.3B/first 6 days,{' '}
-          <a href="https://www.militarytimes.com/news/pentagon-congress/2026/03/12/price-tag-for-epic-fury-tops-11-billion-in-first-six-days-pentagon-tells-congress/" target="_blank" rel="noopener noreferrer" style={{ color: '#AAA', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Military Times</a>
+          <span style={{ fontWeight: 600, color: '#777' }}>Sources:</span>{' '}
+          Pentagon briefing to Congress, $11.3B/first 6 days ({' '}
+          <a href="https://www.militarytimes.com/news/pentagon-congress/2026/03/12/price-tag-for-epic-fury-tops-11-billion-in-first-six-days-pentagon-tells-congress/" target="_blank" rel="noopener noreferrer" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Military Times</a>
           ) · CSIS $3.7B/first 100hrs ({' '}
-          <a href="https://www.csis.org/analysis/37-billion-estimated-cost-epic-furys-first-100-hours" target="_blank" rel="noopener noreferrer" style={{ color: '#AAA', textDecoration: 'underline', textUnderlineOffset: '2px' }}>CSIS</a>
+          <a href="https://www.csis.org/analysis/37-billion-estimated-cost-epic-furys-first-100-hours" target="_blank" rel="noopener noreferrer" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '2px' }}>CSIS</a>
           ) · Counter uses midpoint of analyst range.
         </div>
       </div>
