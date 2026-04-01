@@ -733,35 +733,37 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '20px 16px',
+            padding: '16px 14px',
             borderRight: '1px solid #E5E2DC',
           }}>
-            <div style={{ fontSize: 32, marginBottom: 8 }}>{card.warEmoji}</div>
+            <div style={{ fontSize: 48, marginBottom: 6 }}>{card.warEmoji}</div>
             <div style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 8,
-              letterSpacing: '0.15em',
+              fontSize: 9,
+              letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: '#999',
-              marginBottom: 10,
+              color: '#888',
+              marginBottom: 8,
               textAlign: 'center',
               lineHeight: 1.4,
+              fontWeight: 600,
             }}>
               {card.warLabel.toUpperCase()}
             </div>
             <div style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
-              fontSize: 30,
+              fontSize: 40,
               color: '#1A1A1A',
               marginBottom: 4,
+              letterSpacing: '-0.02em',
             }}>
               {formatDollars(card.warCost)}
             </div>
             {card.kicker && (
               <div style={{
                 fontFamily: "'Newsreader', Georgia, serif",
-                fontSize: 11,
-                color: '#AAA',
+                fontSize: 12,
+                color: '#999',
                 textAlign: 'center',
                 lineHeight: 1.4,
                 fontStyle: 'italic',
@@ -780,35 +782,39 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: '20px 16px',
+            padding: '16px 14px',
           }}>
-            <div style={{ fontSize: 32, marginBottom: 8 }}>{card.domesticEmoji}</div>
+            <div style={{ fontSize: 48, marginBottom: 6 }}>{card.domesticEmoji}</div>
             <div style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 8,
-              letterSpacing: '0.15em',
+              fontSize: 9,
+              letterSpacing: '0.12em',
               textTransform: 'uppercase',
-              color: '#999',
-              marginBottom: 10,
+              color: '#888',
+              marginBottom: 8,
               textAlign: 'center',
+              fontWeight: 600,
             }}>
               OR THIS
             </div>
             <div style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
-              fontSize: countFontSize,
+              fontSize: countFontSize + 8,
               color: '#1A1A1A',
               marginBottom: 4,
               textAlign: 'center',
+              letterSpacing: '-0.02em',
+              fontWeight: 400,
             }}>
               {countStr}
             </div>
             <div style={{
               fontFamily: "'Newsreader', Georgia, serif",
-              fontSize: 11,
-              color: '#666',
+              fontSize: 13,
+              color: '#555',
               textAlign: 'center',
               lineHeight: 1.4,
+              fontWeight: 500,
             }}>
               {card.domesticLabel}
             </div>
