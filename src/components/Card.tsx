@@ -356,7 +356,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
 
 // ── Peek Card — mini preview shown on edges ──────────────────
 interface PeekCardProps {
-  item: { type: 'card'; card: Card } | { type: 'cta' };
+  item: { type: 'card'; card: Card } | { type: 'cta' } | { type: 'hero' };
   side: 'left' | 'right';
   onClick: () => void;
   label: string;

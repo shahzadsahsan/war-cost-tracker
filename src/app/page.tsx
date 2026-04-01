@@ -29,18 +29,20 @@ function shuffle<T>(arr: T[]): T[] {
   return a;
 }
 
-// Build deck: favorites first (shuffled), then rest (shuffled), CTA every 5
-type DeckItem = { type: 'card'; card: Card } | { type: 'cta' };
+// Build deck: hero first, favorites, rest, CTA at positions 5 and 20
+type DeckItem = { type: 'card'; card: Card } | { type: 'cta' } | { type: 'hero' };
 
 function buildDeck(cards: Card[]): DeckItem[] {
   const favorites = shuffle(cards.filter(c => c.favorite));
   const rest = shuffle(cards.filter(c => !c.favorite));
   const ordered = [...favorites, ...rest];
 
-  const deck: DeckItem[] = [];
+  const deck: DeckItem[] = [{ type: 'hero' }]; // hero is card 0
+  let cardCount = 0;
   for (let i = 0; i < ordered.length; i++) {
     deck.push({ type: 'card', card: ordered[i] });
-    if ((i + 1) % CTA_INTERVAL === 0 && i < ordered.length - 1) {
+    cardCount++;
+    if (cardCount === 5 || cardCount === 20) {
       deck.push({ type: 'cta' });
     }
   }
@@ -67,7 +69,6 @@ const PREV_LABELS = [
 ];
 
 export default function Home() {
-  const [showHero, setShowHero] = useState(true);
   const [totalCost, setTotalCost] = useState(0);
   const [deck, setDeck] = useState(() => buildDeck(ALL_CARDS));
   const [index, setIndex] = useState(0);
@@ -163,7 +164,7 @@ export default function Home() {
     exit:  (d: number) => ({ x: d > 0 ? -80 : 80, opacity: 0, scale: 0.95 }),
   };
 
-  const currentCard = item.type === 'card' ? item.card : null;
+  const currentCard = (item.type === 'card') ? item.card : null;
   const nextLabel = NEXT_LABELS[index % NEXT_LABELS.length];
   const prevLabel = PREV_LABELS[index % PREV_LABELS.length];
 
@@ -185,189 +186,6 @@ export default function Home() {
   const elapsedDays = elapsedMs / 86_400_000;
   const costLow = elapsedDays * COST_PER_DAY_LOW;
   const costHigh = elapsedDays * COST_PER_DAY_HIGH;
-
-  // ── HERO LANDING PAGE ──────────────────────────────────
-  if (showHero) {
-    return (
-      <div className="page-root" style={{
-        display: 'flex',
-        flexDirection: 'column',
-        alignItems: 'center',
-        justifyContent: 'center',
-        padding: '40px 24px',
-        textAlign: 'center',
-        gap: 0,
-        minHeight: '100dvh',
-      }}>
-        <p style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 12,
-          fontWeight: 600,
-          letterSpacing: '0.2em',
-          textTransform: 'uppercase',
-          color: '#666',
-          marginBottom: 12,
-        }}>
-          SINCE FEBRUARY 28, 2026
-        </p>
-
-        <p style={{
-          fontFamily: "'Newsreader', Georgia, serif",
-          fontSize: 16,
-          color: '#555',
-          marginBottom: 14,
-        }}>
-          Estimated U.S. spending on Operation Epic Fury
-        </p>
-
-        <h1 style={{
-          fontFamily: "'DM Serif Display', Georgia, serif",
-          fontSize: 'clamp(44px, 10vw, 80px)',
-          color: '#1A1A1A',
-          letterSpacing: '-0.03em',
-          lineHeight: 1,
-          marginBottom: 6,
-        }}>
-          {formatBillions(totalCost)}
-        </h1>
-
-        <p style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 11,
-          color: '#888',
-          letterSpacing: '0.06em',
-          marginBottom: 6,
-        }}>
-          range: {formatBillions(costLow)} – {formatBillions(costHigh)}
-        </p>
-
-        <p style={{
-          fontFamily: "'DM Serif Display', Georgia, serif",
-          fontSize: 'clamp(18px, 4vw, 26px)',
-          color: '#444',
-          marginBottom: 32,
-        }}>
-          spent bombing Iran
-        </p>
-
-        <div style={{
-          background: '#FFFFFF',
-          borderRadius: 12,
-          padding: '24px 32px',
-          boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
-          marginBottom: 32,
-          maxWidth: 360,
-          width: '100%',
-        }}>
-          <p style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 11,
-            fontWeight: 600,
-            letterSpacing: '0.15em',
-            textTransform: 'uppercase',
-            color: '#888',
-            marginBottom: 8,
-          }}>
-            YOUR HOUSEHOLD'S TAB
-          </p>
-          <p style={{
-            fontFamily: "'DM Serif Display', Georgia, serif",
-            fontSize: 'clamp(32px, 7vw, 48px)',
-            color: '#1A1A1A',
-            letterSpacing: '-0.02em',
-            lineHeight: 1,
-            marginBottom: 6,
-          }}>
-            {formatHousehold(perHousehold)}
-          </p>
-          <p style={{
-            fontFamily: "'Newsreader', Georgia, serif",
-            fontSize: 15,
-            color: '#777',
-            fontStyle: 'italic',
-          }}>
-            and counting
-          </p>
-        </div>
-
-        {/* Fanned card preview */}
-        <div style={{
-          position: 'relative',
-          width: 280,
-          height: 80,
-          marginBottom: 20,
-        }}>
-          {[-18, -9, 0, 9, 18].map((angle, i) => (
-            <div key={i} style={{
-              position: 'absolute',
-              left: '50%',
-              bottom: 0,
-              width: 60,
-              height: 72,
-              marginLeft: -30,
-              background: '#fff',
-              borderRadius: 6,
-              boxShadow: '0 1px 8px rgba(0,0,0,0.08)',
-              transform: `rotate(${angle}deg) translateY(${Math.abs(angle) * 0.3}px)`,
-              transformOrigin: 'bottom center',
-              border: '1px solid #E8E5DE',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              fontSize: 20,
-              zIndex: 5 - Math.abs(i - 2),
-            }}>
-              {['🚀', '🎖️', '🍎', '💣', '🧒'][i]}
-            </div>
-          ))}
-        </div>
-
-        <button
-          onClick={() => setShowHero(false)}
-          className="hero-cta-btn"
-          style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 15,
-            fontWeight: 700,
-            letterSpacing: '0.08em',
-            textTransform: 'uppercase',
-            background: '#1A1A1A',
-            color: '#F5F3EE',
-            border: 'none',
-            borderRadius: 10,
-            padding: '20px 40px',
-            cursor: 'pointer',
-            boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
-            width: '100%',
-            maxWidth: 400,
-            marginBottom: 24,
-            position: 'relative',
-            overflow: 'hidden',
-          }}
-        >
-          💵 See what your {formatHousehold(perHousehold)} bought 💵
-        </button>
-
-        {/* Sources */}
-        <div style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 10,
-          color: '#999',
-          letterSpacing: '0.04em',
-          maxWidth: 380,
-          lineHeight: 1.7,
-          textAlign: 'center',
-        }}>
-          <span style={{ fontWeight: 600, color: '#777' }}>Sources:</span>{' '}
-          Pentagon briefing to Congress, $11.3B/first 6 days ({' '}
-          <a href="https://www.militarytimes.com/news/pentagon-congress/2026/03/12/price-tag-for-epic-fury-tops-11-billion-in-first-six-days-pentagon-tells-congress/" target="_blank" rel="noopener noreferrer" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Military Times</a>
-          ) · CSIS $3.7B/first 100hrs ({' '}
-          <a href="https://www.csis.org/analysis/37-billion-estimated-cost-epic-furys-first-100-hours" target="_blank" rel="noopener noreferrer" style={{ color: '#777', textDecoration: 'underline', textUnderlineOffset: '2px' }}>CSIS</a>
-          ) · Counter uses midpoint of analyst range.
-        </div>
-      </div>
-    );
-  }
 
   return (
     <div className="page-root">
@@ -428,7 +246,7 @@ export default function Home() {
         {/* Main card */}
         <AnimatePresence mode="wait" custom={direction}>
           <motion.div
-            key={index + (item.type === 'card' ? item.card.id : 'cta')}
+            key={index + (item.type === 'card' ? item.card.id : item.type)}
             custom={direction}
             variants={variants}
             initial="enter"
@@ -447,7 +265,93 @@ export default function Home() {
               transformOrigin: 'center center',
               transform: `scale(${cardScale})`,
             }}>
-              {item.type === 'card' ? (
+              {item.type === 'hero' ? (
+                <div style={{
+                  width: 400, height: 400,
+                  background: '#FFFFFF',
+                  borderRadius: 12,
+                  padding: '28px 32px',
+                  display: 'flex',
+                  flexDirection: 'column',
+                  justifyContent: 'center',
+                  alignItems: 'center',
+                  textAlign: 'center',
+                  boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+                  gap: 4,
+                }}>
+                  <p style={{
+                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: 10, fontWeight: 600,
+                    letterSpacing: '0.18em', textTransform: 'uppercase',
+                    color: '#888',
+                  }}>
+                    Since February 28, 2026
+                  </p>
+                  <p style={{
+                    fontFamily: "'DM Serif Display', Georgia, serif",
+                    fontSize: 52, color: '#1A1A1A',
+                    letterSpacing: '-0.03em', lineHeight: 1,
+                    marginTop: 4,
+                  }}>
+                    {formatBillions(totalCost)}
+                  </p>
+                  <p style={{
+                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: 9, color: '#999',
+                    letterSpacing: '0.06em',
+                  }}>
+                    range: {formatBillions(costLow)} – {formatBillions(costHigh)}
+                  </p>
+                  <p style={{
+                    fontFamily: "'DM Serif Display', Georgia, serif",
+                    fontSize: 20, color: '#444',
+                    marginBottom: 12,
+                  }}>
+                    spent bombing Iran
+                  </p>
+                  <div style={{
+                    background: '#F8F5F0', borderRadius: 8,
+                    padding: '12px 20px', width: '100%',
+                    marginBottom: 8,
+                  }}>
+                    <p style={{
+                      fontFamily: "'IBM Plex Mono', monospace",
+                      fontSize: 9, fontWeight: 600,
+                      letterSpacing: '0.15em', textTransform: 'uppercase',
+                      color: '#999', marginBottom: 4,
+                    }}>
+                      Your household's tab
+                    </p>
+                    <p style={{
+                      fontFamily: "'DM Serif Display', Georgia, serif",
+                      fontSize: 36, color: '#1A1A1A',
+                      letterSpacing: '-0.02em', lineHeight: 1,
+                    }}>
+                      {formatHousehold(perHousehold)}
+                    </p>
+                    <p style={{
+                      fontFamily: "'Newsreader', Georgia, serif",
+                      fontSize: 12, color: '#999', fontStyle: 'italic',
+                    }}>
+                      and counting
+                    </p>
+                  </div>
+                  <p style={{
+                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: 7, color: '#BBB',
+                    lineHeight: 1.5,
+                  }}>
+                    Pentagon $11.3B/6 days · CSIS $3.7B/100hrs · midpoint estimate
+                  </p>
+                  <p style={{
+                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: 8, color: '#CCC',
+                    letterSpacing: '0.1em',
+                  }}>
+                    thisdayinmissiles.com
+                  </p>
+                </div>
+              ) : item.type === 'card' ? (
                 <StyledCard
                   card={item.card}
                   format="square"
@@ -455,13 +359,13 @@ export default function Home() {
                   total={total}
                   onSourcesClick={() => setShowSources(true)}
                 />
-              ) : (
+              ) : item.type === 'cta' ? (
                 <CTACard
                   index={index}
                   total={total}
                   directoryUrl={DIRECTORY_URL}
                 />
-              )}
+              ) : null}
             </div>
           </motion.div>
         </AnimatePresence>
