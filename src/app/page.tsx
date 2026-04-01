@@ -410,7 +410,8 @@ export default function Home() {
         justifyContent: 'center',
         padding: '16px 16px',
         position: 'relative',
-        overflow: 'hidden',
+        overflowX: 'clip',
+        overflowY: 'visible',
         minHeight: 0,
       }}>
         {/* Peek preview: previous card */}
@@ -469,6 +470,14 @@ export default function Home() {
           onClick={() => go(1)}
           label={nextLabel}
         />
+
+        {/* Mobile edge arrows — visible only on small screens */}
+        <button className="edge-arrow edge-arrow-left" onClick={() => go(-1)} aria-label="Previous card">
+          ‹
+        </button>
+        <button className="edge-arrow edge-arrow-right" onClick={() => go(1)} aria-label="Next card">
+          ›
+        </button>
       </div>
 
       {/* ── Human cost statement ─────────────────────── */}

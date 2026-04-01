@@ -145,6 +145,39 @@ body {
   .peek-card { display: none; }
 }
 
+/* ── Mobile edge arrows — always visible on small screens ────── */
+.edge-arrow {
+  display: none !important; /* hidden on desktop where peek cards exist */
+}
+@media (max-width: 900px) {
+  .edge-arrow {
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 20;
+    width: 36px;
+    height: 72px;
+    border: none;
+    cursor: pointer;
+    background: rgba(26,26,26,0.05);
+    border-radius: 8px;
+    font-size: 22px;
+    color: #888;
+    transition: all 0.15s ease;
+    -webkit-tap-highlight-color: transparent;
+    padding: 0;
+  }
+  .edge-arrow:active {
+    background: rgba(26,26,26,0.14);
+    color: #444;
+  }
+  .edge-arrow-left  { left: 2px; }
+  .edge-arrow-right { right: 2px; }
+}
+
 /* ── Responsive card scale ──────────────────────────────────── */
 @media (max-width: 520px) {
   :root { --card-scale: 0.82; }
