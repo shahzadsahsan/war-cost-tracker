@@ -651,18 +651,31 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
   );
 }
 
-// ── Scoreboard Card — ESPN-style split screen ──────────────────
+// ── Scoreboard Card — split screen comparison ──────────────────
+const SCOREBOARD_HEADERS = [
+  'WHAT WOULD YOU RATHER DO?',
+  'PICK ONE',
+  'YOU CAN\'T HAVE BOTH',
+  'CHOOSE',
+  'PRIORITIES',
+  'WHICH ONE MATTERS MORE?',
+  'THIS OR THAT',
+  'ONE OF THESE IS REAL',
+];
+
 export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps) {
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
+
+  const header = SCOREBOARD_HEADERS[index % SCOREBOARD_HEADERS.length];
 
   const downloadCard = useCallback(async () => {
     if (!cardRef.current) return;
     setCopying(true);
     try {
       const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#111111', scale: 4, useCORS: true, logging: false });
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#1E1E1E', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
       link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
       link.href = canvas.toDataURL('image/png');
@@ -678,112 +691,122 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
     setTimeout(() => setCopied(false), 2000);
   }, [card.id]);
 
+  // Dynamic font size for domestic count
+  const countStr = formatCount(card.domesticCount);
+  const countFontSize = countStr.length <= 4 ? 32 : countStr.length <= 6 ? 28 : countStr.length <= 8 ? 24 : 20;
+
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
         width: 400, height: 400,
-        background: '#111',
+        background: '#1E1E1E',
         borderRadius: 12,
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
         boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
       }}>
-        {/* Red header bar */}
+        {/* Header bar */}
         <div style={{
-          background: '#C0392B',
+          background: '#8B2E2E',
           padding: '10px 16px',
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 10,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
-          color: '#fff',
+          color: '#F0E6E6',
           textAlign: 'center',
           display: 'flex',
           justifyContent: 'space-between',
         }}>
-          <span>🔴 LIVE · {card.kicker || 'OPERATION EPIC FURY'}</span>
-          <span style={{ color: 'rgba(255,255,255,0.5)' }}>{index + 1}/{total}</span>
+          <span>{header}</span>
+          <span style={{ color: 'rgba(240,230,230,0.4)' }}>{index + 1}/{total}</span>
         </div>
 
         {/* Split body */}
         <div style={{ flex: 1, display: 'flex' }}>
-          {/* War side */}
+          {/* Left: what we spent / what was cut */}
           <div style={{
             flex: 1,
-            background: '#1A1A1A',
+            background: '#242424',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 20,
-            borderRight: '2px solid #333',
+            padding: '20px 16px',
+            borderRight: '1px solid #333',
           }}>
-            <div style={{ fontSize: 36, marginBottom: 8 }}>{card.warEmoji}</div>
+            <div style={{ fontSize: 32, marginBottom: 8 }}>{card.warEmoji}</div>
             <div style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
-              letterSpacing: '0.2em',
+              fontSize: 8,
+              letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#666',
-              marginBottom: 12,
-              textAlign: 'center',
-            }}>
-              MILITARY SPENDING
-            </div>
-            <div style={{
-              fontFamily: "'DM Serif Display', Georgia, serif",
-              fontSize: 32,
-              color: '#fff',
-              marginBottom: 6,
-            }}>
-              {formatDollars(card.warCost)}
-            </div>
-            <div style={{
-              fontFamily: "'Newsreader', Georgia, serif",
-              fontSize: 12,
-              color: '#777',
+              color: '#888',
+              marginBottom: 10,
               textAlign: 'center',
               lineHeight: 1.4,
             }}>
-              per day on<br/>bombing Iran
+              {card.warLabel.length > 30 ? card.warLabel.toUpperCase() : card.warLabel.toUpperCase()}
             </div>
+            <div style={{
+              fontFamily: "'DM Serif Display', Georgia, serif",
+              fontSize: 30,
+              color: '#E8E0E0',
+              marginBottom: 4,
+            }}>
+              {formatDollars(card.warCost)}
+            </div>
+            {card.kicker && (
+              <div style={{
+                fontFamily: "'Newsreader', Georgia, serif",
+                fontSize: 11,
+                color: '#777',
+                textAlign: 'center',
+                lineHeight: 1.4,
+                fontStyle: 'italic',
+                marginTop: 4,
+              }}>
+                {card.kicker}
+              </div>
+            )}
           </div>
 
-          {/* Domestic side */}
+          {/* Right: what it could have been */}
           <div style={{
             flex: 1,
-            background: '#0A0A0A',
+            background: '#2A2A2A',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
-            padding: 20,
+            padding: '20px 16px',
           }}>
-            <div style={{ fontSize: 36, marginBottom: 8 }}>{card.domesticEmoji}</div>
+            <div style={{ fontSize: 32, marginBottom: 8 }}>{card.domesticEmoji}</div>
             <div style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
-              letterSpacing: '0.2em',
+              fontSize: 8,
+              letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#666',
-              marginBottom: 12,
+              color: '#888',
+              marginBottom: 10,
               textAlign: 'center',
             }}>
-              WHAT IT COULD BUY
+              OR THIS
             </div>
             <div style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
-              fontSize: 32,
-              color: '#fff',
-              marginBottom: 6,
+              fontSize: countFontSize,
+              color: '#E8E0E0',
+              marginBottom: 4,
+              textAlign: 'center',
             }}>
-              {formatCount(card.domesticCount)}
+              {countStr}
             </div>
             <div style={{
               fontFamily: "'Newsreader', Georgia, serif",
-              fontSize: 12,
-              color: '#777',
+              fontSize: 11,
+              color: '#999',
               textAlign: 'center',
               lineHeight: 1.4,
             }}>
@@ -794,16 +817,19 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
 
         {/* Footer bar */}
         <div style={{
-          background: '#0A0A0A',
+          background: '#1A1A1A',
           padding: '8px 16px',
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 8,
-          color: '#555',
+          color: '#666',
           textAlign: 'center',
-          letterSpacing: '0.1em',
-          borderTop: '1px solid #222',
+          letterSpacing: '0.08em',
+          borderTop: '1px solid #333',
+          lineHeight: 1.5,
         }}>
-          thisdayinmissiles.com · {card.sources.slice(0, 2).map(s => s.label).join(' · ')}
+          <span style={{ color: '#8B2E2E' }}>(this is what we chose)</span>
+          <span style={{ color: '#444' }}> · </span>
+          thisdayinmissiles.com
         </div>
       </div>
 
