@@ -470,7 +470,7 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '🎗️',
     warLabel: 'PEPFAR Cut ($4.2B)',
     warCost: 4_200_000_000,
-    kicker: 'saved 25 million lives since 2003',
+    kicker: 'saved 25 million lives since 2003 — now canceled',
     domesticEmoji: '🚀',
     domesticLabel: 'Tomahawk missiles — that\'s where the money went',
     domesticCount: n(4_200_000_000 / TOMAHAWK),
@@ -605,7 +605,7 @@ export const ALL_CARDS: Card[] = [
     warCost: 1_500_000_000,
     kicker: 'one thousand targets in 24 hours',
     domesticEmoji: '🎗️',
-    domesticLabel: "of PEPFAR's annual budget — 25M lives saved, now gutted",
+    domesticLabel: "of PEPFAR's annual budget — saved 25M lives since 2003, now canceled",
     domesticCount: `${(1_500_000_000 / PEPFAR_TOTAL * 100).toFixed(0)}%`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate Mar 2026', url: CSIS_EPIC_FURY },

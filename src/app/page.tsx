@@ -8,10 +8,15 @@ import { ComparisonCard, CTACard, PeekCard, StyledCard } from '@/components/Card
 const DIRECTORY_URL = 'https://www.congress.gov/members/find-your-member';
 const CTA_INTERVAL = 5;
 
-// War start date and daily cost for running counter
-const WAR_START = new Date('2026-03-26T00:00:00Z');
-const COST_PER_DAY = 1_880_000_000;
-const COST_PER_MS = COST_PER_DAY / 86_400_000;
+// War start: Feb 28 2026 01:15 ET (CENTCOM press release)
+// Cost estimates vary: CSIS $3.7B/first 100hrs (~$890M/day early phase),
+// Pentagon told Congress $11.3B/first 6 days (~$1.88B/day sustained).
+// We use the Pentagon's sustained rate as the midpoint.
+const WAR_START = new Date('2026-02-28T06:15:00Z'); // 1:15am ET = 6:15 UTC
+const COST_PER_DAY_LOW  = 890_000_000;  // CSIS early phase estimate
+const COST_PER_DAY_HIGH = 1_880_000_000; // Pentagon sustained estimate
+const COST_PER_DAY_MID  = 1_400_000_000; // midpoint for counter
+const COST_PER_MS = COST_PER_DAY_MID / 86_400_000;
 const US_HOUSEHOLDS = 131_000_000;
 
 // Shuffle array (Fisher-Yates)
@@ -175,6 +180,12 @@ export default function Home() {
     return '$0';
   };
 
+  // Low/high range for display
+  const elapsedMs = Math.max(0, Date.now() - WAR_START.getTime());
+  const elapsedDays = elapsedMs / 86_400_000;
+  const costLow = elapsedDays * COST_PER_DAY_LOW;
+  const costHigh = elapsedDays * COST_PER_DAY_HIGH;
+
   // ── HERO LANDING PAGE ──────────────────────────────────
   if (showHero) {
     return (
@@ -186,6 +197,7 @@ export default function Home() {
         padding: '40px 24px',
         textAlign: 'center',
         gap: 0,
+        minHeight: '100dvh',
       }}>
         <p style={{
           fontFamily: "'IBM Plex Mono', monospace",
@@ -195,7 +207,17 @@ export default function Home() {
           color: '#999',
           marginBottom: 32,
         }}>
-          SINCE MARCH 26, 2026
+          SINCE FEBRUARY 28, 2026
+        </p>
+
+        <p style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 9,
+          letterSpacing: '0.12em',
+          color: '#BBB',
+          marginBottom: 8,
+        }}>
+          ESTIMATED U.S. SPENDING ON OPERATION EPIC FURY
         </p>
 
         <h1 style={{
@@ -204,17 +226,27 @@ export default function Home() {
           color: '#1A1A1A',
           letterSpacing: '-0.03em',
           lineHeight: 1,
-          marginBottom: 8,
+          marginBottom: 6,
         }}>
           {formatBillions(totalCost)}
         </h1>
+
+        <p style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 9,
+          color: '#BBB',
+          letterSpacing: '0.08em',
+          marginBottom: 8,
+        }}>
+          range: {formatBillions(costLow)} – {formatBillions(costHigh)}
+        </p>
 
         <p style={{
           fontFamily: "'Newsreader', Georgia, serif",
           fontSize: 'clamp(16px, 3vw, 22px)',
           color: '#777',
           fontStyle: 'italic',
-          marginBottom: 40,
+          marginBottom: 36,
         }}>
           spent bombing Iran
         </p>
@@ -224,7 +256,7 @@ export default function Home() {
           borderRadius: 12,
           padding: '24px 32px',
           boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
-          marginBottom: 40,
+          marginBottom: 36,
           maxWidth: 360,
           width: '100%',
         }}>
@@ -258,36 +290,78 @@ export default function Home() {
           </p>
         </div>
 
+        {/* Fanned card preview */}
+        <div style={{
+          position: 'relative',
+          width: 280,
+          height: 80,
+          marginBottom: 20,
+        }}>
+          {[-18, -9, 0, 9, 18].map((angle, i) => (
+            <div key={i} style={{
+              position: 'absolute',
+              left: '50%',
+              bottom: 0,
+              width: 60,
+              height: 72,
+              marginLeft: -30,
+              background: '#fff',
+              borderRadius: 6,
+              boxShadow: '0 1px 8px rgba(0,0,0,0.08)',
+              transform: `rotate(${angle}deg) translateY(${Math.abs(angle) * 0.3}px)`,
+              transformOrigin: 'bottom center',
+              border: '1px solid #E8E5DE',
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              fontSize: 20,
+              zIndex: 5 - Math.abs(i - 2),
+            }}>
+              {['🚀', '🎖️', '🍎', '💣', '🧒'][i]}
+            </div>
+          ))}
+        </div>
+
         <button
           onClick={() => setShowHero(false)}
           style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 12,
-            letterSpacing: '0.12em',
+            fontSize: 14,
+            letterSpacing: '0.1em',
             textTransform: 'uppercase',
             background: '#1A1A1A',
             color: '#F5F3EE',
             border: 'none',
-            borderRadius: 8,
-            padding: '14px 28px',
+            borderRadius: 10,
+            padding: '18px 40px',
             cursor: 'pointer',
-            boxShadow: '0 2px 12px rgba(0,0,0,0.12)',
+            boxShadow: '0 4px 20px rgba(0,0,0,0.15)',
             transition: 'all 0.2s',
-            marginBottom: 24,
+            marginBottom: 28,
+            width: '100%',
+            maxWidth: 380,
           }}
         >
-          Want to see what that bought? →
+          See what that money could have bought →
         </button>
 
-        <p style={{
+        {/* Sources */}
+        <div style={{
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 8,
-          color: '#CCC',
-          letterSpacing: '0.1em',
-          maxWidth: 300,
+          color: '#BBB',
+          letterSpacing: '0.06em',
+          maxWidth: 360,
+          lineHeight: 1.6,
+          textAlign: 'center',
         }}>
-          All figures from public sources. CSIS estimate: ~$1.88B/day.
-        </p>
+          <span style={{ color: '#999' }}>Sources:</span>{' '}
+          Pentagon briefing to Congress ($11.3B/first 6 days,{' '}
+          <a href="https://www.militarytimes.com/news/pentagon-congress/2026/03/12/price-tag-for-epic-fury-tops-11-billion-in-first-six-days-pentagon-tells-congress/" target="_blank" rel="noopener noreferrer" style={{ color: '#AAA', textDecoration: 'underline', textUnderlineOffset: '2px' }}>Military Times</a>
+          ) · CSIS $3.7B/first 100hrs ({' '}
+          <a href="https://www.csis.org/analysis/37-billion-estimated-cost-epic-furys-first-100-hours" target="_blank" rel="noopener noreferrer" style={{ color: '#AAA', textDecoration: 'underline', textUnderlineOffset: '2px' }}>CSIS</a>
+          ) · Counter uses midpoint of analyst range.
+        </div>
       </div>
     );
   }
