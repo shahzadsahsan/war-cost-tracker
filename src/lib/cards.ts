@@ -64,32 +64,23 @@ const CDC_CUT          = 4_300_000_000;
 const NOAA_CUT         = 1_700_000_000;
 const CPB_RESCINDED    = 535_000_000;   // annual CPB appropriation
 const CLINICAL_TRIALS  = 383;
-const SNAP_CUT         = 230_000_000_000;  // proposed 10yr SNAP cut
-const MEDICAID_CUT     = 880_000_000_000;  // proposed 10yr Medicaid cut
-const MEALS_ON_WHEELS  = 1_400_000_000;    // annual Meals on Wheels funding
-const TITLE_I_SCHOOLS  = 18_400_000_000;   // annual Title I funding
+const SNAP_CUT         = 187_000_000_000;  // CBO-scored 10yr SNAP cut (enacted Jul 4 2025)
+const MEDICAID_CUT     = 911_000_000_000;  // CBO-scored 10yr Medicaid cut (enacted Jul 4 2025)
 const EPA_BUDGET       = 6_100_000_000;    // EPA annual budget before cuts
-const EPA_CUT          = 2_700_000_000;    // proposed EPA cut
-const SECTION_8_CUT    = 26_700_000_000;   // proposed Section 8 cut
-const VA_HEALTHCARE    = 118_000_000_000;  // VA healthcare budget
-const WIC_PROGRAM      = 6_000_000_000;    // WIC annual budget
-const SCHOOL_LUNCH_PROG= 16_600_000_000;   // National School Lunch Program annual
-const FEMA_CUT         = 4_200_000_000;    // proposed FEMA cut
-const NEA_NEH_BUDGET   = 360_000_000;      // NEA + NEH combined annual budget
-const IRS_CUT          = 20_000_000_000;   // IRS enforcement funding cut (from IRA clawback)
-const SSA_STAFF_CUT    = 7_000;            // SSA employees laid off
-const SSA_OFFICES_CUT  = 47;              // SSA field offices closed
-const HEAD_START_CUT   = 1_400_000_000;    // proposed Head Start funding cut
-const VA_CUT           = 22_000_000_000;   // proposed VA budget cut
-const FOREIGN_AID_CUT  = 27_000_000_000;   // USAID + State Dept foreign aid frozen/cut
+const EPA_CUT          = 5_000_000_000;    // proposed EPA cut (~$9.1B to ~$4.2B, rejected by Congress)
+const SECTION_8_CUT    = 26_700_000_000;   // proposed Section 8 cut (rejected by Congress)
+const NEA_NEH_BUDGET   = 414_000_000;      // NEA ($207M) + NEH ($207M) combined annual budget
+// SSA: 7,000 workers fired, 10→4 regional offices (executive action)
+const HEAD_START_CUT   = 943_000_000;      // documented Head Start funding withheld (exec action)
+const FOREIGN_AID_CUT  = 12_700_000_000;   // documented USAID/State Dept rescissions ($3.9B FY24 + $8.8B FY25)
 const CLEAN_ENERGY_CUT = 540_000_000_000;  // IRA clean energy credits repealed (10yr, signed law)
 const CFPB_CUT         = 339_000_000;      // CFPB funding cut + 90% staff fired
-const LIHEAP_BUDGET    = 4_100_000_000;    // LIHEAP proposed elimination
-const NPS_CUT          = 1_200_000_000;    // National Park Service proposed cut
+const LIHEAP_BUDGET    = 4_100_000_000;    // LIHEAP proposed elimination (rejected by Congress)
+const NPS_CUT          = 1_200_000_000;    // National Park Service proposed cut (rejected by Congress)
 const USDA_LOCAL_FOOD  = 1_160_000_000;    // USDA local food programs canceled
-const LSC_CUT          = 539_000_000;      // Legal Services Corp proposed elimination
-const NSF_CUT          = 5_100_000_000;    // NSF proposed 57% cut
-const FEMA_CANCELED    = 11_000_000_000;   // FEMA disaster payments canceled to 45 states
+const LSC_CUT          = 539_000_000;      // Legal Services Corp proposed elimination (rejected by Congress)
+const NSF_CUT          = 5_100_000_000;    // NSF proposed 57% cut (rejected by Congress)
+const FEMA_WITHHELD    = 10_900_000_000;   // FEMA disaster reimbursements withheld from 45 states (exec action)
 
 // ─── Firing Rates (Operation Epic Fury averages) ─────────────
 // 850 Tomahawks in ~96 hours = ~212/day = ~9/hour
@@ -468,12 +459,12 @@ export const ALL_CARDS: Card[] = [
     category: 'doge',
     favorite: true,
     warEmoji: '🎗️',
-    warLabel: 'PEPFAR Cut ($4.2B)',
-    warCost: 4_200_000_000,
-    kicker: 'saved 25 million lives since 2003 — now canceled',
+    warLabel: 'PEPFAR Gutted (~$1.9B proposed cut)',
+    warCost: 1_900_000_000,
+    kicker: 'saved 25 million lives since 2003 — 71% of HIV grants terminated',
     domesticEmoji: '🚀',
     domesticLabel: 'Tomahawk missiles — that\'s where the money went',
-    domesticCount: n(4_200_000_000 / TOMAHAWK),
+    domesticCount: n(1_900_000_000 / TOMAHAWK),
     domesticCostPer: TOMAHAWK,
     sources: [
       { label: 'KFF PEPFAR Status Report 2025', url: 'https://www.kff.org/global-health-policy/fact-sheet/the-u-s-presidents-emergency-plan-for-aids-relief-pepfar/' },
@@ -489,10 +480,10 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '22 Hours of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * (22 / 24)),
-    kicker: 'not even a full day',
+    kicker: 'proposed 27% cut — Congress rejected it',
     domesticEmoji: '🌊',
-    domesticLabel: 'the entire NOAA cut — weather forecasts, hurricane warnings, gone',
-    domesticCount: `$${(NOAA_CUT / 1_000_000_000).toFixed(1)}B`,
+    domesticLabel: 'the proposed NOAA cut — weather forecasts, hurricane warnings',
+    domesticCount: `$${(NOAA_CUT / 1_000_000_000).toFixed(1)}B proposed`,
     sources: [
       { label: 'Military Times Mar 2026', url: MILITARY_TIMES },
       { label: 'Columbia Sabin Center 2025', url: 'https://climate.law.columbia.edu/' },
@@ -505,9 +496,9 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '7 Hours of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * (7 / 24)),
-    kicker: 'less than a work day',
+    kicker: 'enacted — then ruled unconstitutional March 2026',
     domesticEmoji: '📺',
-    domesticLabel: "the entire annual budget of PBS and NPR — combined, eliminated",
+    domesticLabel: "CPB funding rescinded — PBS and NPR combined, court challenge pending",
     domesticCount: `$${(CPB_RESCINDED / 1_000_000).toFixed(0)}M`,
     sources: [
       { label: 'Military Times Mar 2026', url: MILITARY_TIMES },
@@ -522,10 +513,10 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '6 Days of Epic Fury',
     warCost: EPIC_FURY_6_DAYS,
-    kicker: 'barely a business week',
+    kicker: 'proposed 53% cut — Congress rejected it',
     domesticEmoji: '🏥',
-    domesticLabel: 'the entire CDC cut — disease tracking, outbreak response, gone',
-    domesticCount: `$${(CDC_CUT / 1_000_000_000).toFixed(1)}B`,
+    domesticLabel: 'the proposed CDC cut — disease tracking, outbreak response',
+    domesticCount: `$${(CDC_CUT / 1_000_000_000).toFixed(1)}B proposed`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate Mar 2026', url: CSIS_EPIC_FURY },
       { label: 'Science Magazine May 2025', url: 'https://www.science.org/content/article/trump-budget-proposes-deep-cuts-science-agencies' },
@@ -538,9 +529,9 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '6 Days of Epic Fury',
     warCost: EPIC_FURY_6_DAYS,
-    kicker: 'less than a week',
+    kicker: 'proposed 43% cut — Congress rejected it',
     domesticEmoji: '🏘️',
-    domesticLabel: 'of the Section 8 housing cut',
+    domesticLabel: 'of the proposed Section 8 housing cut',
     domesticCount: `${(EPIC_FURY_6_DAYS / SECTION_8_CUT * 100).toFixed(0)}%`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate Mar 2026', url: CSIS_EPIC_FURY },
@@ -605,7 +596,7 @@ export const ALL_CARDS: Card[] = [
     warCost: 1_500_000_000,
     kicker: 'one thousand targets in 24 hours',
     domesticEmoji: '🎗️',
-    domesticLabel: "of PEPFAR's annual budget — saved 25M lives since 2003, now canceled",
+    domesticLabel: "of PEPFAR — saved 25M lives since 2003, 71% of grants now terminated",
     domesticCount: `${(1_500_000_000 / PEPFAR_TOTAL * 100).toFixed(0)}%`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate Mar 2026', url: CSIS_EPIC_FURY },
@@ -668,93 +659,33 @@ export const ALL_CARDS: Card[] = [
     id: 'epic-fury-vs-epa',
     category: 'campaign',
     warEmoji: '💥',
-    warLabel: '34 Hours of Epic Fury',
+    warLabel: '2.5 Days of Epic Fury',
     warCost: EPA_CUT,
-    kicker: 'about a day and a half',
+    kicker: 'proposed 55% cut — Congress funded EPA at $8.8B',
     domesticEmoji: '🏭',
-    domesticLabel: 'the entire EPA cut — clean air and water enforcement, gone',
-    domesticCount: `$${(EPA_CUT / 1_000_000_000).toFixed(1)}B`,
+    domesticLabel: 'the proposed EPA cut — clean air and water enforcement',
+    domesticCount: `$${(EPA_CUT / 1_000_000_000).toFixed(1)}B proposed`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'EPA Budget Overview FY2025', url: 'https://www.epa.gov/planandbudget/budget' },
     ],
   },
 
-  {
-    id: 'epic-fury-vs-meals-on-wheels',
-    category: 'campaign',
-    favorite: true,
-    warEmoji: '💥',
-    warLabel: '18 Hours of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * (18 / 24)),
-    kicker: 'overnight, basically',
-    domesticEmoji: '👵',
-    domesticLabel: "all of Meals on Wheels — 2.4M seniors fed daily, defunded",
-    domesticCount: `$${(MEALS_ON_WHEELS / 1_000_000_000).toFixed(1)}B`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'Meals on Wheels America 2025', url: 'https://www.mealsonwheelsamerica.org/' },
-    ],
-  },
-
-  {
-    id: 'epic-fury-6days-vs-title-i',
-    category: 'campaign',
-    warEmoji: '💥',
-    warLabel: '6 Days of Epic Fury',
-    warCost: EPIC_FURY_6_DAYS,
-    kicker: 'less than a week of bombing',
-    domesticEmoji: '📚',
-    domesticLabel: "of Title I — funding for schools in low-income neighborhoods",
-    domesticCount: `${(EPIC_FURY_6_DAYS / TITLE_I_SCHOOLS * 100).toFixed(0)}%`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'Dept of Ed Title I Allocations FY2024', url: 'https://www2.ed.gov/programs/titleiparta/index.html' },
-    ],
-  },
-
-  {
-    id: 'epic-fury-vs-wic',
-    category: 'campaign',
-    warEmoji: '💥',
-    warLabel: '3 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 3),
-    kicker: 'a long weekend',
-    domesticEmoji: '🍼',
-    domesticLabel: "all of WIC — nutrition for 6.3M mothers and infants",
-    domesticCount: `$${(WIC_PROGRAM / 1_000_000_000).toFixed(0)}B`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'USDA WIC Program Data FY2024', url: 'https://www.fns.usda.gov/wic' },
-    ],
-  },
-
-  {
-    id: 'epic-fury-vs-school-lunch',
-    category: 'campaign',
-    warEmoji: '💥',
-    warLabel: '9 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 9),
-    kicker: 'a week and two days',
-    domesticEmoji: '🍎',
-    domesticLabel: "the entire National School Lunch Program — 30M kids fed daily",
-    domesticCount: `$${(SCHOOL_LUNCH_PROG / 1_000_000_000).toFixed(1)}B`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'USDA FNS School Lunch Data FY2024', url: 'https://www.fns.usda.gov/nslp' },
-    ],
-  },
+  // [REMOVED: Meals on Wheels $1.4B — unverified amount, no documented cut at this figure]
+  // [REMOVED: Title I $18.4B — total budget, not a cut; Title I funding preserved by Congress]
+  // [REMOVED: WIC $6B — proposed cut is ~$300M, not $6B; misleading]
+  // [REMOVED: School Lunch $16.6B — total budget, not a cut; no direct cut enacted]
 
   {
     id: 'medicaid-cut-in-tomahawks',
     category: 'doge',
     favorite: true,
     warEmoji: '🏥',
-    warLabel: 'Proposed Medicaid Cut ($880B)',
+    warLabel: 'Medicaid Cut — signed into law ($911B)',
     warCost: MEDICAID_CUT,
-    kicker: 'healthcare for 90 million Americans',
+    kicker: 'signed July 4, 2025 — 10M more uninsured by 2034',
     domesticEmoji: '🚀',
-    domesticLabel: 'Tomahawk missiles — that\'s what $880 billion buys',
+    domesticLabel: 'Tomahawk missiles — that\'s what $911 billion buys',
     domesticCount: n(MEDICAID_CUT / TOMAHAWK),
     domesticCostPer: TOMAHAWK,
     sources: [
@@ -767,9 +698,9 @@ export const ALL_CARDS: Card[] = [
     id: 'snap-cut-in-tomahawks',
     category: 'doge',
     warEmoji: '🛒',
-    warLabel: 'Proposed SNAP Cut ($230B)',
+    warLabel: 'SNAP Cut — signed into law ($187B)',
     warCost: SNAP_CUT,
-    kicker: 'food stamps for 42 million people',
+    kicker: 'signed July 4, 2025 — food stamps for 42 million people',
     domesticEmoji: '🚀',
     domesticLabel: 'Tomahawk missiles over 10 years',
     domesticCount: n(SNAP_CUT / TOMAHAWK),
@@ -786,11 +717,11 @@ export const ALL_CARDS: Card[] = [
     id: 'epic-fury-vs-arts',
     category: 'campaign',
     warEmoji: '💥',
-    warLabel: '4.5 Hours of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * (4.5 / 24)),
-    kicker: 'a half-day, generous estimate',
+    warLabel: '5 Hours of Epic Fury',
+    warCost: n(EPIC_FURY_PER_DAY * (5 / 24)),
+    kicker: 'proposed elimination — hundreds of grants already canceled',
     domesticEmoji: '🎭',
-    domesticLabel: 'the entire NEA + NEH — every federal dollar for the arts, eliminated',
+    domesticLabel: 'the entire NEA + NEH — proposed elimination, Congress preserved both',
     domesticCount: `$${(NEA_NEH_BUDGET / 1_000_000).toFixed(0)}M`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -798,67 +729,19 @@ export const ALL_CARDS: Card[] = [
     ],
   },
 
-  {
-    id: 'epic-fury-vs-irs',
-    category: 'campaign',
-    favorite: true,
-    warEmoji: '💥',
-    warLabel: '10 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 10),
-    kicker: 'two business weeks',
-    domesticEmoji: '💰',
-    domesticLabel: 'IRS enforcement funding — estimated to collect $200B+ in unpaid taxes',
-    domesticCount: `$${(IRS_CUT / 1_000_000_000).toFixed(0)}B`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'CBO IRS Enforcement Projections 2025', url: 'https://www.cbo.gov/publication/59726' },
-    ],
-  },
-
-  {
-    id: 'epic-fury-vs-va',
-    category: 'campaign',
-    favorite: true,
-    warEmoji: '💥',
-    warLabel: '12 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 12),
-    kicker: 'we send them to war, then cut their care',
-    domesticEmoji: '🎖️',
-    domesticLabel: 'of the proposed VA cut — healthcare for 9 million veterans',
-    domesticCount: `$${(VA_CUT / 1_000_000_000).toFixed(0)}B`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'VFW VA Budget Statement 2025', url: 'https://www.vfw.org/' },
-    ],
-  },
-
-  {
-    id: 'va-cut-in-tomahawks',
-    category: 'doge',
-    warEmoji: '🎖️',
-    warLabel: 'Proposed VA Cut ($22B)',
-    warCost: VA_CUT,
-    kicker: 'veterans fought the wars, now they lose the hospitals',
-    domesticEmoji: '🚀',
-    domesticLabel: 'Tomahawk missiles — that\'s what veteran healthcare is worth, apparently',
-    domesticCount: n(VA_CUT / TOMAHAWK),
-    domesticCostPer: TOMAHAWK,
-    sources: [
-      { label: 'VFW VA Budget Statement 2025', url: 'https://www.vfw.org/' },
-      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
-    ],
-  },
+  // [REMOVED: IRS $20B — this was a 2024 bipartisan deal under Biden, not Trump 2nd term]
+  // [REMOVED: VA $22B — VA budget actually INCREASED 4% under Trump; no $22B cut exists]
 
   {
     id: 'epic-fury-vs-head-start-cut',
     category: 'campaign',
     warEmoji: '💥',
-    warLabel: '18 Hours of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * (18 / 24)),
-    kicker: 'less than a day',
+    warLabel: '12 Hours of Epic Fury',
+    warCost: n(EPIC_FURY_PER_DAY * (12 / 24)),
+    kicker: 'half a day',
     domesticEmoji: '🧒',
-    domesticLabel: 'the proposed Head Start cut — pre-K for 100,000 kids, gone',
-    domesticCount: `$${(HEAD_START_CUT / 1_000_000_000).toFixed(1)}B`,
+    domesticLabel: 'Head Start funding withheld — 5 of 10 regional offices closed',
+    domesticCount: `$${(HEAD_START_CUT / 1_000_000).toFixed(0)}M`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'NAEYC Head Start Cuts Analysis 2025', url: 'https://www.naeyc.org/' },
@@ -869,9 +752,9 @@ export const ALL_CARDS: Card[] = [
     id: 'ssa-offices-vs-tomahawks',
     category: 'doge',
     warEmoji: '🏛️',
-    warLabel: '47 Social Security Offices Closed',
+    warLabel: 'Social Security Administration Gutted',
     warCost: 0,
-    kicker: '7,000 workers fired, seniors wait months for benefits',
+    kicker: '7,000 workers fired, 10 regions consolidated to 4',
     domesticEmoji: '🚀',
     domesticLabel: 'Tomahawks fired in the time it takes a retiree to reach SSA by phone',
     domesticCount: '~9 per hour',
@@ -885,9 +768,9 @@ export const ALL_CARDS: Card[] = [
     id: 'foreign-aid-in-tomahawks',
     category: 'doge',
     warEmoji: '🌍',
-    warLabel: 'Foreign Aid Frozen ($27B)',
+    warLabel: 'Foreign Aid Rescinded ($12.7B)',
     warCost: FOREIGN_AID_CUT,
-    kicker: 'diplomacy costs less than war, but only one got cut',
+    kicker: 'USAID shut down, 5,000+ contracts terminated',
     domesticEmoji: '🚀',
     domesticLabel: 'Tomahawk missiles — we defunded diplomacy and funded this instead',
     domesticCount: n(FOREIGN_AID_CUT / TOMAHAWK),
@@ -926,8 +809,8 @@ export const ALL_CARDS: Card[] = [
     warCost: EPIC_FURY_6_DAYS,
     kicker: 'hurricanes don\'t wait for budget talks',
     domesticEmoji: '🌀',
-    domesticLabel: 'FEMA disaster payments canceled to 45 states — $11B gone',
-    domesticCount: `$${(FEMA_CANCELED / 1_000_000_000).toFixed(0)}B`,
+    domesticLabel: 'FEMA disaster reimbursements withheld from 45 states',
+    domesticCount: `$${(FEMA_WITHHELD / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
@@ -957,9 +840,9 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '2 Days of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * 2),
-    kicker: 'a weekend of bombing',
+    kicker: 'proposed elimination — Congress rejected it',
     domesticEmoji: '🔥',
-    domesticLabel: 'all of LIHEAP — heating and cooling for 6M low-income households, eliminated',
+    domesticLabel: 'all of LIHEAP — heating for 6M households, proposed elimination',
     domesticCount: `$${(LIHEAP_BUDGET / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -973,9 +856,9 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '15 Hours of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * (15 / 24)),
-    kicker: 'less than a day shift',
+    kicker: 'proposed cut — Congress rejected it',
     domesticEmoji: '🏔️',
-    domesticLabel: 'the entire National Park Service cut — 400+ parks, 300M visitors/yr',
+    domesticLabel: 'the proposed National Park Service cut — 400+ parks, 300M visitors/yr',
     domesticCount: `$${(NPS_CUT / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1005,9 +888,9 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '7 Hours of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * (7 / 24)),
-    kicker: 'less than a work day',
+    kicker: 'proposed elimination — Congress funded at $540M',
     domesticEmoji: '⚖️',
-    domesticLabel: 'Legal Services Corp — free lawyers for domestic violence, eviction, disability cases',
+    domesticLabel: 'Legal Services Corp — proposed elimination, free lawyers for DV, eviction cases',
     domesticCount: `$${(LSC_CUT / 1_000_000).toFixed(0)}M`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1021,9 +904,9 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '3 Days of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * 3),
-    kicker: 'a long weekend',
+    kicker: 'proposed 57% cut — Congress funded at $8.75B',
     domesticEmoji: '🔬',
-    domesticLabel: 'the entire NSF cut — 57% of all federal basic science research, proposed gone',
+    domesticLabel: 'the proposed NSF cut — 57% of federal basic science research',
     domesticCount: `$${(NSF_CUT / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1138,43 +1021,27 @@ export const ALL_CARDS: Card[] = [
     warCost: EPIC_FURY_6_DAYS,
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🌀',
-    domesticLabel: 'FEMA disaster payments — canceled by Trump to 45 states',
-    domesticCount: `$${(FEMA_CANCELED / 1_000_000_000).toFixed(0)}B cut`,
+    domesticLabel: 'FEMA disaster reimbursements — withheld from 45 states',
+    domesticCount: `$${(FEMA_WITHHELD / 1_000_000_000).toFixed(1)}B withheld`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
     ],
   },
 
-  {
-    id: 'score-war-vs-va',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    favorite: true,
-    warEmoji: '💣',
-    warLabel: '12 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 12),
-    kicker: 'spent on bombing Iran',
-    domesticEmoji: '🎖️',
-    domesticLabel: 'VA healthcare — cut by Trump while veterans need it most',
-    domesticCount: `$${(VA_CUT / 1_000_000_000).toFixed(0)}B cut`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'VFW VA Budget Statement 2025', url: 'https://www.vfw.org/' },
-    ],
-  },
+  // [REMOVED: score-war-vs-va — VA budget increased, no $22B cut]
 
   {
     id: 'score-war-vs-headstart',
     category: 'campaign',
     cardStyle: 'scoreboard',
     warEmoji: '💣',
-    warLabel: '18 Hours of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * (18 / 24)),
+    warLabel: '12 Hours of Epic Fury',
+    warCost: n(EPIC_FURY_PER_DAY * (12 / 24)),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🧒',
-    domesticLabel: 'Head Start pre-K — cut by Trump for 100,000 kids',
-    domesticCount: `$${(HEAD_START_CUT / 1_000_000_000).toFixed(1)}B cut`,
+    domesticLabel: 'Head Start — $943M withheld, 5 regional offices closed',
+    domesticCount: `$${(HEAD_START_CUT / 1_000_000).toFixed(0)}M withheld`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'NAEYC Head Start Cuts 2025', url: 'https://www.naeyc.org/' },
@@ -1208,8 +1075,8 @@ export const ALL_CARDS: Card[] = [
     warCost: n(EPIC_FURY_PER_DAY * 2),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🏥',
-    domesticLabel: 'CDC disease tracking — gutted by Trump in 2025',
-    domesticCount: `$${(CDC_CUT / 1_000_000_000).toFixed(1)}B cut`,
+    domesticLabel: 'CDC — proposed 53% cut, rejected by Congress',
+    domesticCount: `$${(CDC_CUT / 1_000_000_000).toFixed(1)}B proposed`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'Science Magazine May 2025', url: 'https://www.science.org/content/article/trump-budget-proposes-deep-cuts-science-agencies' },
@@ -1221,12 +1088,12 @@ export const ALL_CARDS: Card[] = [
     category: 'campaign',
     cardStyle: 'scoreboard',
     warEmoji: '💣',
-    warLabel: '34 Hours of Epic Fury',
+    warLabel: '2.5 Days of Epic Fury',
     warCost: EPA_CUT,
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🏭',
-    domesticLabel: 'EPA clean air & water — slashed by Trump',
-    domesticCount: `$${(EPA_CUT / 1_000_000_000).toFixed(1)}B cut`,
+    domesticLabel: 'EPA — proposed 55% cut, Congress funded at $8.8B',
+    domesticCount: `$${(EPA_CUT / 1_000_000_000).toFixed(1)}B proposed`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'EPA Budget Overview FY2025', url: 'https://www.epa.gov/planandbudget/budget' },
@@ -1239,11 +1106,11 @@ export const ALL_CARDS: Card[] = [
     cardStyle: 'scoreboard',
     favorite: true,
     warEmoji: '💣',
-    warLabel: '122 Days of Epic Fury',
+    warLabel: `${n(SNAP_CUT / EPIC_FURY_PER_DAY)} Days of Epic Fury`,
     warCost: SNAP_CUT,
     kicker: 'equivalent war spending',
     domesticEmoji: '🛒',
-    domesticLabel: 'SNAP food stamps — proposed cut by Trump, 42M people affected',
+    domesticLabel: 'SNAP food stamps — cut signed into law July 4, 2025',
     domesticCount: `$${(SNAP_CUT / 1_000_000_000).toFixed(0)}B cut`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1257,11 +1124,11 @@ export const ALL_CARDS: Card[] = [
     cardStyle: 'scoreboard',
     favorite: true,
     warEmoji: '💣',
-    warLabel: '468 Days of Epic Fury',
+    warLabel: `${n(MEDICAID_CUT / EPIC_FURY_PER_DAY)} Days of Epic Fury`,
     warCost: MEDICAID_CUT,
     kicker: 'equivalent war spending',
     domesticEmoji: '🩺',
-    domesticLabel: 'Medicaid — proposed cut by Trump, 90M Americans on it',
+    domesticLabel: 'Medicaid — cut signed into law July 4, 2025, 90M Americans on it',
     domesticCount: `$${(MEDICAID_CUT / 1_000_000_000).toFixed(0)}B cut`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1278,64 +1145,17 @@ export const ALL_CARDS: Card[] = [
     warCost: n(EPIC_FURY_PER_DAY * (22 / 24)),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🌊',
-    domesticLabel: 'NOAA weather & hurricanes — entire budget cut by Trump',
-    domesticCount: `$${(NOAA_CUT / 1_000_000_000).toFixed(1)}B cut`,
+    domesticLabel: 'NOAA — proposed 27% cut, rejected by Congress',
+    domesticCount: `$${(NOAA_CUT / 1_000_000_000).toFixed(1)}B proposed`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'Columbia Sabin Center 2025', url: 'https://climate.law.columbia.edu/' },
     ],
   },
 
-  {
-    id: 'score-war-vs-meals-on-wheels',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    warEmoji: '💣',
-    warLabel: '18 Hours of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * (18 / 24)),
-    kicker: 'spent on bombing Iran',
-    domesticEmoji: '👵',
-    domesticLabel: 'Meals on Wheels — defunded by Trump, 2.4M seniors left hungry',
-    domesticCount: `$${(MEALS_ON_WHEELS / 1_000_000_000).toFixed(1)}B cut`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'Meals on Wheels America 2025', url: 'https://www.mealsonwheelsamerica.org/' },
-    ],
-  },
-
-  {
-    id: 'score-war-vs-wic',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    warEmoji: '💣',
-    warLabel: '3 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 3),
-    kicker: 'spent on bombing Iran',
-    domesticEmoji: '🍼',
-    domesticLabel: 'WIC nutrition — cut by Trump, 6.3M mothers & infants affected',
-    domesticCount: `$${(WIC_PROGRAM / 1_000_000_000).toFixed(0)}B cut`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'USDA WIC Program Data FY2024', url: 'https://www.fns.usda.gov/wic' },
-    ],
-  },
-
-  {
-    id: 'score-war-vs-title1',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    warEmoji: '💣',
-    warLabel: '10 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 10),
-    kicker: 'spent on bombing Iran',
-    domesticEmoji: '📚',
-    domesticLabel: 'Title I schools — funding for low-income kids, cut by Trump',
-    domesticCount: `$${(TITLE_I_SCHOOLS / 1_000_000_000).toFixed(1)}B cut`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'Dept of Ed Title I FY2024', url: 'https://www2.ed.gov/programs/titleiparta/index.html' },
-    ],
-  },
+  // [REMOVED: score-war-vs-meals-on-wheels — unverified $1.4B figure]
+  // [REMOVED: score-war-vs-wic — WIC cut is ~$300M, not $6B]
+  // [REMOVED: score-war-vs-title1 — Title I funding preserved by Congress]
 
   {
     id: 'score-war-vs-section8',
@@ -1346,7 +1166,7 @@ export const ALL_CARDS: Card[] = [
     warCost: n(EPIC_FURY_PER_DAY * 14),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🏘️',
-    domesticLabel: 'Section 8 housing — cut by Trump, millions lose vouchers',
+    domesticLabel: 'Section 8 housing — proposed 43% cut, rejected by Congress',
     domesticCount: `$${(SECTION_8_CUT / 1_000_000_000).toFixed(1)}B cut`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1354,22 +1174,7 @@ export const ALL_CARDS: Card[] = [
     ],
   },
 
-  {
-    id: 'score-war-vs-irs',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    warEmoji: '💣',
-    warLabel: '10 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 10),
-    kicker: 'spent on bombing Iran',
-    domesticEmoji: '💰',
-    domesticLabel: 'IRS enforcement — defunded by Trump, wealthy evade $200B+ in taxes',
-    domesticCount: `$${(IRS_CUT / 1_000_000_000).toFixed(0)}B cut`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'CBO IRS Enforcement Projections 2025', url: 'https://www.cbo.gov/publication/59726' },
-    ],
-  },
+  // [REMOVED: score-war-vs-irs — $20B IRS clawback was 2024 bipartisan deal, not Trump 2nd term]
 
   {
     id: 'score-war-vs-liheap',
@@ -1380,7 +1185,7 @@ export const ALL_CARDS: Card[] = [
     warCost: n(EPIC_FURY_PER_DAY * 2),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🔥',
-    domesticLabel: 'LIHEAP heating & cooling — eliminated by Trump, 6M households freeze',
+    domesticLabel: 'LIHEAP heating & cooling — proposed elimination, rejected by Congress',
     domesticCount: `$${(LIHEAP_BUDGET / 1_000_000_000).toFixed(1)}B cut`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1397,7 +1202,7 @@ export const ALL_CARDS: Card[] = [
     warCost: n(EPIC_FURY_PER_DAY * 3),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🔬',
-    domesticLabel: 'NSF science research — 57% slashed by Trump',
+    domesticLabel: 'NSF science research — proposed 57% cut, Congress funded at $8.75B',
     domesticCount: `$${(NSF_CUT / 1_000_000_000).toFixed(1)}B cut`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1405,22 +1210,7 @@ export const ALL_CARDS: Card[] = [
     ],
   },
 
-  {
-    id: 'score-war-vs-schoollunch',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    warEmoji: '💣',
-    warLabel: '9 Days of Epic Fury',
-    warCost: n(EPIC_FURY_PER_DAY * 9),
-    kicker: 'spent on bombing Iran',
-    domesticEmoji: '🍎',
-    domesticLabel: 'National School Lunch Program — 30M kids fed daily, cut by Trump',
-    domesticCount: `$${(SCHOOL_LUNCH_PROG / 1_000_000_000).toFixed(1)}B cut`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'USDA FNS School Lunch FY2024', url: 'https://www.fns.usda.gov/nslp' },
-    ],
-  },
+  // [REMOVED: score-war-vs-schoollunch — total budget, not a cut]
 
   // ════════════════════════════════════════════════════════════════
   // ── RECEIPT CARD — "Department of War" ─────────────────────────
@@ -1474,7 +1264,7 @@ export const ALL_CARDS: Card[] = [
       { name: 'PAC-3 MSE', qty: 402, cost: '$1.69B' },
       { name: 'SM-3 Block IIA', qty: 48, cost: '$1.34B' },
     ],
-    footerNote: 'This invoice exceeds the combined annual budgets of Head Start, WIC, and Meals on Wheels. Payment due: immediately. Returns: not accepted.',
+    footerNote: 'This invoice exceeds the combined annual budgets of Head Start, USDA food programs, and NIH grants terminated. Payment due: immediately. Returns: not accepted.',
     sources: [
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
       { label: 'ACF Head Start FY2024', url: 'https://www.acf.hhs.gov/ohs' },
@@ -1501,7 +1291,7 @@ export const ALL_CARDS: Card[] = [
       { name: 'Interceptors ×494', cost: '$2.86B' },
       { name: 'Carrier group + sorties', cost: '$43M' },
     ],
-    footerNote: 'Comp\'d by gutting FEMA, VA healthcare, school lunches, Meals on Wheels, and SNAP',
+    footerNote: 'Comp\'d by cutting SNAP ($187B), Medicaid ($911B), and withholding FEMA ($10.9B)',
     sources: [
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -1512,22 +1302,7 @@ export const ALL_CARDS: Card[] = [
   // ── QUOTE CARDS — shareable sentences, no numbers ──────────────
   // ════════════════════════════════════════════════════════════════
 
-  {
-    id: 'quote-tomahawks-meals-on-wheels',
-    category: 'campaign',
-    cardStyle: 'quote',
-    favorite: true,
-    warEmoji: '🚀',
-    warLabel: 'Quote',
-    warCost: TOMAHAWK * 850,
-    domesticEmoji: '👵',
-    domesticLabel: 'We fired 850 Tomahawk missiles at Iran and then told 2.4 million seniors they can\'t have Meals on Wheels.',
-    domesticCount: '',
-    sources: [
-      { label: 'Stars & Stripes Mar 2026', url: 'https://www.stripes.com/' },
-      { label: 'Meals on Wheels America 2025', url: 'https://www.mealsonwheelsamerica.org/' },
-    ],
-  },
+  // [REMOVED: quote-tomahawks-meals-on-wheels — unverified $1.4B Meals on Wheels claim]
 
   {
     id: 'quote-salary-seconds',
@@ -1553,9 +1328,9 @@ export const ALL_CARDS: Card[] = [
     favorite: true,
     warEmoji: '🌀',
     warLabel: 'Quote',
-    warCost: FEMA_CANCELED,
+    warCost: FEMA_WITHHELD,
     domesticEmoji: '💣',
-    domesticLabel: 'FEMA disaster payments to 45 states: canceled. Tomahawk missiles to Iran: 850. Priorities.',
+    domesticLabel: 'FEMA disaster reimbursements to 45 states: withheld. Tomahawk missiles to Iran: 850. Priorities.',
     domesticCount: '',
     sources: [
       { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
@@ -1563,39 +1338,8 @@ export const ALL_CARDS: Card[] = [
     ],
   },
 
-  {
-    id: 'quote-veterans-war-then-cut',
-    category: 'doge',
-    cardStyle: 'quote',
-    favorite: true,
-    warEmoji: '🎖️',
-    warLabel: 'Quote',
-    warCost: VA_CUT,
-    domesticEmoji: '💣',
-    domesticLabel: 'We sent them to war. Then we cut their healthcare by $22 billion to pay for more war.',
-    domesticCount: '',
-    sources: [
-      { label: 'VFW VA Budget Statement 2025', url: 'https://www.vfw.org/' },
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-    ],
-  },
-
-  {
-    id: 'quote-school-lunch-tomahawk',
-    category: 'doge',
-    cardStyle: 'quote',
-    favorite: true,
-    warEmoji: '🍎',
-    warLabel: 'Quote',
-    warCost: SCHOOL_LUNCH_PROG,
-    domesticEmoji: '🚀',
-    domesticLabel: 'Your kid\'s school lunch program was cut. The same money bought 7,545 Tomahawk missiles. Which one did your family need?',
-    domesticCount: '',
-    sources: [
-      { label: 'USDA FNS School Lunch FY2024', url: 'https://www.fns.usda.gov/nslp' },
-      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
-    ],
-  },
+  // [REMOVED: quote-veterans-war-then-cut — VA budget increased, no $22B cut]
+  // [REMOVED: quote-school-lunch-tomahawk — school lunch program was not cut]
 ];
 
 // ── Helper: find a card by ID ─────────────────────────────────
