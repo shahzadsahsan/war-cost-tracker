@@ -524,7 +524,7 @@ export const ALL_CARDS: Card[] = [
     warCost: EPIC_FURY_6_DAYS,
     kicker: 'barely a business week',
     domesticEmoji: '🏥',
-    domesticLabel: 'the entire CDC cut — disease tracking, pandemic prep, gone',
+    domesticLabel: 'the entire CDC cut — disease tracking, outbreak response, gone',
     domesticCount: `$${(CDC_CUT / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate Mar 2026', url: CSIS_EPIC_FURY },
@@ -1209,7 +1209,7 @@ export const ALL_CARDS: Card[] = [
     warCost: n(EPIC_FURY_PER_DAY * 2),
     kicker: 'spent on bombing Iran',
     domesticEmoji: '🏥',
-    domesticLabel: 'CDC disease tracking — gutted by Trump during pandemic era',
+    domesticLabel: 'CDC disease tracking — gutted by Trump in 2025',
     domesticCount: `$${(CDC_CUT / 1_000_000_000).toFixed(1)}B cut`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
