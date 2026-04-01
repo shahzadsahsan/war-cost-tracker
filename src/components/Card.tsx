@@ -675,7 +675,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
     setCopying(true);
     try {
       const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#1E1E1E', scale: 4, useCORS: true, logging: false });
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#2C2720', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
       link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
       link.href = canvas.toDataURL('image/png');
@@ -699,28 +699,28 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
         width: 400, height: 400,
-        background: '#1E1E1E',
+        background: '#2C2720',
         borderRadius: 12,
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
+        boxShadow: '0 4px 24px rgba(0,0,0,0.15)',
       }}>
         {/* Header bar */}
         <div style={{
-          background: '#8B2E2E',
+          background: '#6B3A30',
           padding: '10px 16px',
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 10,
           letterSpacing: '0.18em',
           textTransform: 'uppercase',
-          color: '#F0E6E6',
+          color: '#F0E6DC',
           textAlign: 'center',
           display: 'flex',
           justifyContent: 'space-between',
         }}>
           <span>{header}</span>
-          <span style={{ color: 'rgba(240,230,230,0.4)' }}>{index + 1}/{total}</span>
+          <span style={{ color: 'rgba(240,230,220,0.4)' }}>{index + 1}/{total}</span>
         </div>
 
         {/* Split body */}
@@ -728,13 +728,13 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
           {/* Left: what we spent / what was cut */}
           <div style={{
             flex: 1,
-            background: '#242424',
+            background: '#332E26',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
             justifyContent: 'center',
             padding: '20px 16px',
-            borderRight: '1px solid #333',
+            borderRight: '1px solid rgba(255,255,255,0.06)',
           }}>
             <div style={{ fontSize: 32, marginBottom: 8 }}>{card.warEmoji}</div>
             <div style={{
@@ -742,17 +742,17 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
               fontSize: 8,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#888',
+              color: '#9A8E7E',
               marginBottom: 10,
               textAlign: 'center',
               lineHeight: 1.4,
             }}>
-              {card.warLabel.length > 30 ? card.warLabel.toUpperCase() : card.warLabel.toUpperCase()}
+              {card.warLabel.toUpperCase()}
             </div>
             <div style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
               fontSize: 30,
-              color: '#E8E0E0',
+              color: '#F0E6D8',
               marginBottom: 4,
             }}>
               {formatDollars(card.warCost)}
@@ -761,7 +761,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
               <div style={{
                 fontFamily: "'Newsreader', Georgia, serif",
                 fontSize: 11,
-                color: '#777',
+                color: '#8A7E6E',
                 textAlign: 'center',
                 lineHeight: 1.4,
                 fontStyle: 'italic',
@@ -775,7 +775,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
           {/* Right: what it could have been */}
           <div style={{
             flex: 1,
-            background: '#2A2A2A',
+            background: '#38332A',
             display: 'flex',
             flexDirection: 'column',
             alignItems: 'center',
@@ -788,7 +788,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
               fontSize: 8,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#888',
+              color: '#9A8E7E',
               marginBottom: 10,
               textAlign: 'center',
             }}>
@@ -797,7 +797,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
             <div style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
               fontSize: countFontSize,
-              color: '#E8E0E0',
+              color: '#F0E6D8',
               marginBottom: 4,
               textAlign: 'center',
             }}>
@@ -806,7 +806,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
             <div style={{
               fontFamily: "'Newsreader', Georgia, serif",
               fontSize: 11,
-              color: '#999',
+              color: '#A09484',
               textAlign: 'center',
               lineHeight: 1.4,
             }}>
@@ -817,17 +817,17 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
 
         {/* Footer bar */}
         <div style={{
-          background: '#1A1A1A',
+          background: '#28231C',
           padding: '8px 16px',
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 8,
-          color: '#666',
+          color: '#7A6E5E',
           textAlign: 'center',
           letterSpacing: '0.08em',
-          borderTop: '1px solid #333',
+          borderTop: '1px solid rgba(255,255,255,0.05)',
           lineHeight: 1.5,
         }}>
-          <span style={{ color: '#8B2E2E' }}>(this is what we chose)</span>
+          <span style={{ color: '#8B5A3A' }}>(this is what we chose)</span>
           <span style={{ color: '#444' }}> · </span>
           thisdayinmissiles.com
         </div>
