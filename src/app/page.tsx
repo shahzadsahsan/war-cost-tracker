@@ -497,9 +497,7 @@ export default function Home() {
           margin: '0 auto',
           textAlign: 'center',
         }}>
-          These numbers do not account for the lives lost, the families displaced,
-          or the children in Iran and across the Middle East who had no part in this
-          and never will. No spreadsheet can.
+          None of this captures the human cost — the lives lost in Iran and across the Middle East, people who had no say in any of it.
         </p>
       </div>
 

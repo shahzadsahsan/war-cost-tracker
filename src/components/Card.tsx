@@ -1223,54 +1223,51 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
           <div key={i} style={{
             display: 'flex', justifyContent: 'space-between',
             fontFamily: "'Newsreader', Georgia, serif",
-            fontSize: 14, color: '#555', margin: '7px 0',
+            fontSize: 13, color: '#555', margin: '5px 0',
           }}>
-            <span>
-              <span style={{ color: '#999', fontSize: 11, marginRight: 6 }}>{item.qty}</span>
-              {item.name}
-            </span>
-            <span>{item.cost}</span>
+            <span>{item.name}</span>
+            <span style={{ fontWeight: 500 }}>{item.cost}</span>
           </div>
         ))}
-
-        <div style={{ borderTop: '1px solid #E8D998', margin: '8px 0' }} />
 
         {/* Total */}
         <div style={{
           display: 'flex', justifyContent: 'space-between',
           fontFamily: "'DM Serif Display', Georgia, serif",
-          fontSize: 20, color: '#8B7332',
-          paddingTop: 4, borderTop: '2px solid #C9A84C',
-          marginTop: 4,
+          fontSize: 18, color: '#8B7332',
+          paddingTop: 6, borderTop: '2px solid #C9A84C',
+          marginTop: 6,
         }}>
           <span>Total</span>
           <span>{formatDollars(card.warCost)}</span>
         </div>
 
-        {/* Comped note */}
+        <div style={{ borderTop: '1px solid #E8D998', margin: '10px 0 8px' }} />
+
+        {/* Comped section — equal visual weight */}
         <div style={{
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 10, color: '#C0392B',
-          marginTop: 16, lineHeight: 1.6,
-          textAlign: 'center',
+          fontSize: 9, color: '#999',
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          marginBottom: 6, textAlign: 'center',
         }}>
-          {card.footerNote}
+          PAID FOR BY CUTTING
         </div>
-
-        {/* Fake quote */}
-        <div style={{
-          textAlign: 'center',
-          fontFamily: "'Newsreader', Georgia, serif",
-          fontStyle: 'italic', fontSize: 11, color: '#B8A060',
-          marginTop: 12, lineHeight: 1.5,
-        }}>
-          "Beautiful missiles. The most beautiful<br/>missiles you've ever seen."
-        </div>
+        {card.footerNote?.split('\n').map((line, i) => (
+          <div key={i} style={{
+            display: 'flex', justifyContent: 'space-between',
+            fontFamily: "'Newsreader', Georgia, serif",
+            fontSize: 13, color: '#C0392B', margin: '4px 0',
+          }}>
+            <span>{line.split(':')[0]?.trim()}</span>
+            <span style={{ fontWeight: 600 }}>{line.split(':')[1]?.trim()}</span>
+          </div>
+        ))}
 
         <div style={{
           textAlign: 'center',
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 7, color: '#C9A84C', marginTop: 12, letterSpacing: '0.15em',
+          fontSize: 7, color: '#C9A84C', marginTop: 10, letterSpacing: '0.15em',
         }}>
           thisdayinmissiles.com
         </div>
