@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from 'react';
 import { ALL_CARDS, type Card } from '@/lib/cards';
-import { ComparisonCard } from '@/components/Card';
+import { StyledCard } from '@/components/Card';
 
 function formatCount(n: number | string): string {
   if (typeof n === 'string') return n;
@@ -100,7 +100,7 @@ export default function CardPageClient({ card, cardIndex }: CardPageClientProps)
           transformOrigin: 'center center',
           transform: `scale(${cardScale})`,
         }}>
-          <ComparisonCard
+          <StyledCard
             card={card}
             format="square"
             index={cardIndex}

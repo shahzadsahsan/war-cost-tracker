@@ -1,9 +1,11 @@
 export type CardFormat = 'square' | 'story';
 export type CardCategory = 'weapon' | 'campaign' | 'doge' | 'daily';
+export type CardStyle = 'default' | 'scoreboard' | 'receipt' | 'invoice' | 'maralago';
 
 export interface Card {
   id: string;
   category: CardCategory;
+  cardStyle?: CardStyle;       // visual format — default is the standard comparison card
   warEmoji: string;
   warLabel: string;
   warCost: number;
@@ -17,6 +19,9 @@ export interface Card {
   dogeNote?: string;
   favorite?: boolean;          // front-loaded in the deck
   sources: { label: string; url?: string }[];
+  // Special fields for aggregate card styles (receipt, invoice, maralago)
+  lineItems?: { name: string; qty?: number | string; cost: string }[];
+  footerNote?: string;
 }
 
 // ─── Weapon Unit Costs ──────────────────────────────────────
@@ -1024,6 +1029,277 @@ export const ALL_CARDS: Card[] = [
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'NPR NSF Budget Cuts 2025', url: 'https://www.npr.org/2025/05/02/nx-s1-5371720/national-science-foundation-budget-grant-cuts-turmoil' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── SCOREBOARD CARDS — ESPN-style split screen ─────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'score-daily-vs-lunches',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    favorite: true,
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🍎',
+    domesticLabel: 'school lunches served',
+    domesticCount: n(EPIC_FURY_PER_DAY / SCHOOL_LUNCH),
+    domesticCostPer: SCHOOL_LUNCH,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'USDA FNS Reimbursement Rates FY2024', url: 'https://www.fns.usda.gov/cn/rates-reimbursement' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-headstart',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🧒',
+    domesticLabel: 'kids in Head Start for a year',
+    domesticCount: n(EPIC_FURY_PER_DAY / HEAD_START),
+    domesticCostPer: HEAD_START,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'ACF Head Start FY2024', url: 'https://www.acf.hhs.gov/ohs' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-vaccines',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '💉',
+    domesticLabel: 'children fully vaccinated',
+    domesticCount: n(EPIC_FURY_PER_DAY / VACCINE_CHILD),
+    domesticCostPer: VACCINE_CHILD,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'CDC VFC Price List 2024', url: 'https://www.cdc.gov/vaccines/programs/vfc/awardees/vaccine-management/price-list/index.html' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-housing',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🏠',
+    domesticLabel: 'affordable homes built',
+    domesticCount: n(EPIC_FURY_PER_DAY / HOUSING_UNIT),
+    domesticCostPer: HOUSING_UNIT,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'NAHB Cost of Construction 2024', url: 'https://www.nahb.org/news-and-economics/housing-economics' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-teachers',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '👩‍🏫',
+    domesticLabel: 'teacher salaries for one year',
+    domesticCount: n(EPIC_FURY_PER_DAY / TEACHER),
+    domesticCostPer: TEACHER,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'BLS Teachers 2024', url: 'https://www.bls.gov/ooh/education-training-and-library/high-school-teachers.htm' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-pell',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🎓',
+    domesticLabel: 'Pell Grants for college students',
+    domesticCount: n(EPIC_FURY_PER_DAY / PELL_GRANT),
+    domesticCostPer: PELL_GRANT,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'Dept of Ed Pell Grant AY2023-24', url: 'https://studentaid.gov/understand-aid/types/grants/pell' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-fema-cut',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🌀',
+    domesticLabel: 'FEMA disaster relief (cut)',
+    domesticCount: '$0',
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-snap',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🛒',
+    domesticLabel: 'families fed for a year on food stamps',
+    domesticCount: n(EPIC_FURY_PER_DAY / SNAP_PERSON_YR),
+    domesticCostPer: SNAP_PERSON_YR,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'USDA ERS SNAP 2024', url: 'https://www.ers.usda.gov/topics/food-nutrition-assistance/supplemental-nutrition-assistance-program-snap/' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-water',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '💧',
+    domesticLabel: 'people given clean water for a year',
+    domesticCount: n(EPIC_FURY_PER_DAY / CLEAN_WATER),
+    domesticCostPer: CLEAN_WATER,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'World Bank Water Report 2023', url: 'https://www.worldbank.org/en/topic/water' },
+    ],
+  },
+
+  {
+    id: 'score-daily-vs-nurses',
+    category: 'daily',
+    cardStyle: 'scoreboard',
+    warEmoji: '💣',
+    warLabel: '$1.88B/day bombing Iran',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'Day 6 of Operation Epic Fury',
+    domesticEmoji: '🩺',
+    domesticLabel: 'nurse salaries for one year',
+    domesticCount: n(EPIC_FURY_PER_DAY / NURSE),
+    domesticCostPer: NURSE,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'BLS Nurses 2024', url: 'https://www.bls.gov/ooh/healthcare/registered-nurses.htm' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── RECEIPT CARD — "Department of War" ─────────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'receipt-dept-of-war',
+    category: 'campaign',
+    cardStyle: 'receipt',
+    favorite: true,
+    warEmoji: '🧾',
+    warLabel: 'Department of War — Receipt',
+    warCost: 850 * TOMAHAWK + 92 * THAAD + 402 * PATRIOT_PAC3 + 48 * SM3_IIA,
+    domesticEmoji: '👩‍🏫',
+    domesticLabel: 'teacher salaries for one year',
+    domesticCount: n((850 * TOMAHAWK + 92 * THAAD + 402 * PATRIOT_PAC3 + 48 * SM3_IIA) / TEACHER),
+    domesticCostPer: TEACHER,
+    lineItems: [
+      { name: 'Tomahawk Missile', qty: 850, cost: '$1.87B' },
+      { name: 'THAAD Interceptor', qty: 92, cost: '$1.17B' },
+      { name: 'PAC-3 Interceptor', qty: 402, cost: '$1.69B' },
+      { name: 'SM-3 Block IIA', qty: 48, cost: '$1.34B' },
+      { name: 'Carrier Strike Group (6 days)', cost: '$39M' },
+      { name: 'B-2 Sorties (est.)', cost: '$4.5M' },
+    ],
+    sources: [
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'BLS Teachers 2024', url: BLS },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── INVOICE CARD — contractor name [REDACTED] ──────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'invoice-redacted',
+    category: 'campaign',
+    cardStyle: 'invoice',
+    favorite: true,
+    warEmoji: '📄',
+    warLabel: '[REDACTED] Defense Contractor — Invoice',
+    warCost: 850 * TOMAHAWK + 92 * THAAD + 402 * PATRIOT_PAC3 + 48 * SM3_IIA,
+    domesticEmoji: '🧒',
+    domesticLabel: 'kids in Head Start for a year',
+    domesticCount: n((850 * TOMAHAWK + 92 * THAAD + 402 * PATRIOT_PAC3 + 48 * SM3_IIA) / HEAD_START),
+    domesticCostPer: HEAD_START,
+    lineItems: [
+      { name: 'Tomahawk Block V', qty: 850, cost: '$1.87B' },
+      { name: 'THAAD Interceptor', qty: 92, cost: '$1.17B' },
+      { name: 'PAC-3 MSE', qty: 402, cost: '$1.69B' },
+      { name: 'SM-3 Block IIA', qty: 48, cost: '$1.34B' },
+    ],
+    footerNote: 'This invoice exceeds the combined annual budgets of Head Start, WIC, and Meals on Wheels. Payment due: immediately. Returns: not accepted.',
+    sources: [
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'ACF Head Start FY2024', url: 'https://www.acf.hhs.gov/ohs' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── MISS-ILE-LAGO RESTAURANT BILL ─────────────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'miss-ile-lago',
+    category: 'campaign',
+    cardStyle: 'maralago',
+    favorite: true,
+    warEmoji: '🍽️',
+    warLabel: 'Miss-ile-Lago — Palm Beach',
+    warCost: 850 * TOMAHAWK + 92 * THAAD + 402 * PATRIOT_PAC3 + CARRIER_DAY * 6,
+    domesticEmoji: '💸',
+    domesticLabel: 'Bill comped',
+    domesticCount: '$0.00',
+    lineItems: [
+      { name: 'Tomahawk (house special)', qty: '850×', cost: '$1.87B' },
+      { name: 'THAAD (chef\'s pick)', qty: '92×', cost: '$1.17B' },
+      { name: 'PAC-3 (à la carte)', qty: '402×', cost: '$1.69B' },
+      { name: 'Carrier Group (6-day rental)', qty: '1×', cost: '$39M' },
+    ],
+    footerNote: 'Bill comped by cutting: FEMA disaster relief ($11B) · Veterans healthcare ($22B) · Head Start ($1.4B) · Meals on Wheels ($1.4B) · School lunches ($16.6B) · SNAP ($230B over 10yr)',
+    sources: [
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
     ],
   },
 ];

@@ -1,7 +1,7 @@
 'use client';
 
 import { useRef, useCallback, useState } from 'react';
-import type { Card, CardFormat } from '@/lib/cards';
+import type { Card, CardFormat, CardStyle } from '@/lib/cards';
 
 function formatCount(n: number | string): string {
   if (typeof n === 'string') return n;
@@ -649,4 +649,632 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
       </a>
     </div>
   );
+}
+
+// ── Scoreboard Card — ESPN-style split screen ──────────────────
+export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [copying, setCopying] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const downloadCard = useCallback(async () => {
+    if (!cardRef.current) return;
+    setCopying(true);
+    try {
+      const html2canvas = (await import('html2canvas-pro')).default;
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#111111', scale: 4, useCORS: true, logging: false });
+      const link = document.createElement('a');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (e) { console.error(e); }
+    finally { setCopying(false); }
+  }, [card.id]);
+
+  const shareLink = useCallback(async () => {
+    const url = `${window.location.origin}/card/${card.id}`;
+    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [card.id]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div ref={cardRef} style={{
+        width: 400, height: 400,
+        background: '#111',
+        borderRadius: 12,
+        overflow: 'hidden',
+        display: 'flex',
+        flexDirection: 'column',
+        boxShadow: '0 4px 24px rgba(0,0,0,0.3)',
+      }}>
+        {/* Red header bar */}
+        <div style={{
+          background: '#C0392B',
+          padding: '10px 16px',
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 10,
+          letterSpacing: '0.18em',
+          textTransform: 'uppercase',
+          color: '#fff',
+          textAlign: 'center',
+          display: 'flex',
+          justifyContent: 'space-between',
+        }}>
+          <span>🔴 LIVE · {card.kicker || 'OPERATION EPIC FURY'}</span>
+          <span style={{ color: 'rgba(255,255,255,0.5)' }}>{index + 1}/{total}</span>
+        </div>
+
+        {/* Split body */}
+        <div style={{ flex: 1, display: 'flex' }}>
+          {/* War side */}
+          <div style={{
+            flex: 1,
+            background: '#1A1A1A',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+            borderRight: '2px solid #333',
+          }}>
+            <div style={{ fontSize: 36, marginBottom: 8 }}>{card.warEmoji}</div>
+            <div style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 9,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: '#666',
+              marginBottom: 12,
+              textAlign: 'center',
+            }}>
+              MILITARY SPENDING
+            </div>
+            <div style={{
+              fontFamily: "'DM Serif Display', Georgia, serif",
+              fontSize: 32,
+              color: '#fff',
+              marginBottom: 6,
+            }}>
+              {formatDollars(card.warCost)}
+            </div>
+            <div style={{
+              fontFamily: "'Newsreader', Georgia, serif",
+              fontSize: 12,
+              color: '#777',
+              textAlign: 'center',
+              lineHeight: 1.4,
+            }}>
+              per day on<br/>bombing Iran
+            </div>
+          </div>
+
+          {/* Domestic side */}
+          <div style={{
+            flex: 1,
+            background: '#0A0A0A',
+            display: 'flex',
+            flexDirection: 'column',
+            alignItems: 'center',
+            justifyContent: 'center',
+            padding: 20,
+          }}>
+            <div style={{ fontSize: 36, marginBottom: 8 }}>{card.domesticEmoji}</div>
+            <div style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 9,
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              color: '#666',
+              marginBottom: 12,
+              textAlign: 'center',
+            }}>
+              WHAT IT COULD BUY
+            </div>
+            <div style={{
+              fontFamily: "'DM Serif Display', Georgia, serif",
+              fontSize: 32,
+              color: '#fff',
+              marginBottom: 6,
+            }}>
+              {formatCount(card.domesticCount)}
+            </div>
+            <div style={{
+              fontFamily: "'Newsreader', Georgia, serif",
+              fontSize: 12,
+              color: '#777',
+              textAlign: 'center',
+              lineHeight: 1.4,
+            }}>
+              {card.domesticLabel}
+            </div>
+          </div>
+        </div>
+
+        {/* Footer bar */}
+        <div style={{
+          background: '#0A0A0A',
+          padding: '8px 16px',
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 8,
+          color: '#555',
+          textAlign: 'center',
+          letterSpacing: '0.1em',
+          borderTop: '1px solid #222',
+        }}>
+          thisdayinmissiles.com · {card.sources.slice(0, 2).map(s => s.label).join(' · ')}
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+        <button onClick={downloadCard} disabled={copying} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
+          border: 'none', borderRadius: 8, padding: '10px 16px',
+          cursor: copying ? 'wait' : 'pointer',
+        }}>
+          {copying ? 'Generating...' : '\u2193 Download'}
+        </button>
+        <button onClick={shareLink} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copied ? '#4ECDC4' : '#FFFFFF', color: copied ? '#FFF' : '#1A1A1A',
+          border: '1px solid #E5E5E5', borderRadius: 8, padding: '10px 16px', cursor: 'pointer',
+        }}>
+          {copied ? '\u2713 Copied' : '\u2197 Share link'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── Receipt Card — "Department of War" ──────────────────────────
+export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [copying, setCopying] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const downloadCard = useCallback(async () => {
+    if (!cardRef.current) return;
+    setCopying(true);
+    try {
+      const html2canvas = (await import('html2canvas-pro')).default;
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FEFEF8', scale: 4, useCORS: true, logging: false });
+      const link = document.createElement('a');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (e) { console.error(e); }
+    finally { setCopying(false); }
+  }, [card.id]);
+
+  const shareLink = useCallback(async () => {
+    const url = `${window.location.origin}/card/${card.id}`;
+    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [card.id]);
+
+  const totalCost = formatDollars(card.warCost);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div ref={cardRef} style={{
+        width: 400, minHeight: 400,
+        background: '#FEFEF8',
+        border: '2px dashed #CCC',
+        padding: '28px 24px',
+        fontFamily: "'Courier New', monospace",
+        position: 'relative',
+        boxShadow: '2px 3px 12px rgba(0,0,0,0.08)',
+      }}>
+        {/* Store header */}
+        <div style={{ textAlign: 'center', marginBottom: 4 }}>
+          <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: '0.05em', color: '#333' }}>
+            DEPARTMENT OF WAR
+          </div>
+          <div style={{ fontSize: 9, color: '#999', marginBottom: 12 }}>
+            Washington, DC 20301 · (703) 571-3343
+          </div>
+          <div style={{ fontSize: 8, color: '#CCC' }}>{index + 1}/{total}</div>
+        </div>
+
+        <div style={{ borderTop: '1px dashed #CCC', margin: '10px 0' }} />
+
+        {/* Line items */}
+        {card.lineItems?.map((item, i) => (
+          <div key={i} style={{
+            display: 'flex', justifyContent: 'space-between',
+            fontSize: 12, color: '#444', margin: '5px 0',
+          }}>
+            <span>{item.name}{item.qty ? ` x${item.qty}` : ''}</span>
+            <span style={{ fontWeight: 600 }}>{item.cost}</span>
+          </div>
+        ))}
+
+        <div style={{ borderTop: '1px dashed #CCC', margin: '10px 0' }} />
+
+        {/* Subtotal */}
+        <div style={{
+          display: 'flex', justifyContent: 'space-between',
+          fontSize: 14, fontWeight: 700, color: '#1A1A1A',
+        }}>
+          <span>TOTAL</span>
+          <span>{totalCost}</span>
+        </div>
+
+        <div style={{
+          display: 'flex', justifyContent: 'space-between',
+          fontSize: 11, color: '#999', margin: '4px 0',
+        }}>
+          <span>Veteran healthcare</span><span>$0.00</span>
+        </div>
+        <div style={{
+          display: 'flex', justifyContent: 'space-between',
+          fontSize: 11, color: '#999', margin: '4px 0',
+        }}>
+          <span>Tip (for the children)</span><span>$0.00</span>
+        </div>
+
+        <div style={{ borderTop: '1px dashed #CCC', margin: '12px 0' }} />
+
+        {/* INSTEAD OF — the big reveal */}
+        <div style={{ textAlign: 'center', marginTop: 8 }}>
+          <div style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 10, color: '#C0392B', fontWeight: 700,
+            textTransform: 'uppercase', letterSpacing: '0.15em',
+            marginBottom: 8,
+          }}>
+            INSTEAD OF
+          </div>
+          <div style={{
+            fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: 42, color: '#1A1A1A', lineHeight: 1, marginBottom: 6,
+          }}>
+            {formatCount(card.domesticCount)}
+          </div>
+          <div style={{
+            fontFamily: "'Newsreader', Georgia, serif",
+            fontSize: 16, color: '#555', lineHeight: 1.4,
+          }}>
+            {card.domesticLabel}
+          </div>
+        </div>
+
+        <div style={{
+          textAlign: 'center', fontSize: 8, color: '#BBB', marginTop: 16,
+          fontFamily: "'IBM Plex Mono', monospace",
+        }}>
+          THANK YOU FOR YOUR TAX DOLLARS · thisdayinmissiles.com
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+        <button onClick={downloadCard} disabled={copying} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
+          border: 'none', borderRadius: 8, padding: '10px 16px',
+          cursor: copying ? 'wait' : 'pointer',
+        }}>
+          {copying ? 'Generating...' : '\u2193 Download'}
+        </button>
+        <button onClick={shareLink} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copied ? '#4ECDC4' : '#FFFFFF', color: copied ? '#FFF' : '#1A1A1A',
+          border: '1px solid #E5E5E5', borderRadius: 8, padding: '10px 16px', cursor: 'pointer',
+        }}>
+          {copied ? '\u2713 Copied' : '\u2197 Share link'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── Invoice Card — [REDACTED] defense contractor ────────────────
+export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [copying, setCopying] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const downloadCard = useCallback(async () => {
+    if (!cardRef.current) return;
+    setCopying(true);
+    try {
+      const html2canvas = (await import('html2canvas-pro')).default;
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
+      const link = document.createElement('a');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (e) { console.error(e); }
+    finally { setCopying(false); }
+  }, [card.id]);
+
+  const shareLink = useCallback(async () => {
+    const url = `${window.location.origin}/card/${card.id}`;
+    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [card.id]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div ref={cardRef} style={{
+        width: 400, height: 400,
+        background: '#fff',
+        border: '1px solid #E0DDD6',
+        padding: 24,
+        position: 'relative',
+        boxShadow: '2px 3px 12px rgba(0,0,0,0.06)',
+        display: 'flex', flexDirection: 'column', justifyContent: 'space-between',
+      }}>
+        {/* Header */}
+        <div>
+          <div style={{
+            display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start',
+            borderBottom: '2px solid #1A1A1A', paddingBottom: 10, marginBottom: 12,
+          }}>
+            <div>
+              <div style={{
+                fontFamily: "'DM Serif Display', Georgia, serif", fontSize: 16, color: '#1A1A1A',
+              }}>
+                <span style={{ background: '#1A1A1A', color: '#1A1A1A', padding: '1px 4px', userSelect: 'none' }}>████████████</span>
+              </div>
+              <div style={{
+                fontFamily: "'IBM Plex Mono', monospace", fontSize: 8, color: '#999', marginTop: 2,
+              }}>
+                Defense & Aerospace Division
+              </div>
+            </div>
+            <div style={{
+              fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: '#999', textAlign: 'right',
+            }}>
+              INV-2026-EF-0001<br/>Date: Mar 28, 2026<br/>{index + 1}/{total}
+            </div>
+          </div>
+
+          <div style={{
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: '#999', marginBottom: 10,
+          }}>
+            BILL TO: United States Treasury / Taxpayers of America
+          </div>
+
+          {/* Table */}
+          <table style={{
+            width: '100%', borderCollapse: 'collapse',
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: 11,
+          }}>
+            <thead>
+              <tr>
+                <th style={{ textAlign: 'left', fontSize: 8, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Item</th>
+                <th style={{ textAlign: 'center', fontSize: 8, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Qty</th>
+                <th style={{ textAlign: 'right', fontSize: 8, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Amount</th>
+              </tr>
+            </thead>
+            <tbody>
+              {card.lineItems?.map((item, i) => (
+                <tr key={i}>
+                  <td style={{ padding: '5px 0', color: '#444', borderBottom: '1px solid #F5F5F5' }}>{item.name}</td>
+                  <td style={{ padding: '5px 0', color: '#444', borderBottom: '1px solid #F5F5F5', textAlign: 'center' }}>{item.qty || ''}</td>
+                  <td style={{ padding: '5px 0', color: '#444', borderBottom: '1px solid #F5F5F5', textAlign: 'right', fontWeight: 600 }}>{item.cost}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+
+          <div style={{
+            textAlign: 'right', fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: 24, color: '#1A1A1A', marginTop: 10,
+          }}>
+            Total: {formatDollars(card.warCost)}
+          </div>
+        </div>
+
+        {/* Footer note */}
+        <div style={{
+          fontFamily: "'Newsreader', Georgia, serif", fontSize: 10,
+          color: '#C0392B', fontStyle: 'italic', lineHeight: 1.4,
+        }}>
+          {card.footerNote}
+          <span style={{
+            display: 'block', marginTop: 4,
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: 7, color: '#CCC',
+            fontStyle: 'normal',
+          }}>
+            thisdayinmissiles.com
+          </span>
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+        <button onClick={downloadCard} disabled={copying} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
+          border: 'none', borderRadius: 8, padding: '10px 16px',
+          cursor: copying ? 'wait' : 'pointer',
+        }}>
+          {copying ? 'Generating...' : '\u2193 Download'}
+        </button>
+        <button onClick={shareLink} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copied ? '#4ECDC4' : '#FFFFFF', color: copied ? '#FFF' : '#1A1A1A',
+          border: '1px solid #E5E5E5', borderRadius: 8, padding: '10px 16px', cursor: 'pointer',
+        }}>
+          {copied ? '\u2713 Copied' : '\u2197 Share link'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── Miss-ile-Lago Restaurant Bill ───────────────────────────────
+export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) {
+  const cardRef = useRef<HTMLDivElement>(null);
+  const [copying, setCopying] = useState(false);
+  const [copied, setCopied] = useState(false);
+
+  const downloadCard = useCallback(async () => {
+    if (!cardRef.current) return;
+    setCopying(true);
+    try {
+      const html2canvas = (await import('html2canvas-pro')).default;
+      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFEF5', scale: 4, useCORS: true, logging: false });
+      const link = document.createElement('a');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
+      link.href = canvas.toDataURL('image/png');
+      link.click();
+    } catch (e) { console.error(e); }
+    finally { setCopying(false); }
+  }, [card.id]);
+
+  const shareLink = useCallback(async () => {
+    const url = `${window.location.origin}/card/${card.id}`;
+    try { await navigator.clipboard.writeText(url); } catch { /* fallback */ }
+    setCopied(true);
+    setTimeout(() => setCopied(false), 2000);
+  }, [card.id]);
+
+  return (
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
+      <div ref={cardRef} style={{
+        width: 400, minHeight: 400,
+        background: 'linear-gradient(135deg, #FFFEF5 0%, #FBF8ED 100%)',
+        border: '3px solid #C9A84C',
+        borderRadius: 4,
+        padding: '28px 24px',
+        position: 'relative',
+        boxShadow: '2px 3px 16px rgba(0,0,0,0.1)',
+      }}>
+        {/* Inner border */}
+        <div style={{
+          position: 'absolute', top: 8, left: 8, right: 8, bottom: 8,
+          border: '1px solid #E8D998', borderRadius: 2, pointerEvents: 'none',
+        }} />
+
+        {/* Header */}
+        <div style={{ textAlign: 'center', marginBottom: 16, position: 'relative' }}>
+          <div style={{
+            fontFamily: "'DM Serif Display', Georgia, serif",
+            fontSize: 22, color: '#8B7332', letterSpacing: '0.03em',
+          }}>
+            Miss-ile-Lago
+          </div>
+          <div style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 7, color: '#C9A84C', letterSpacing: '0.3em',
+            textTransform: 'uppercase', marginTop: 3,
+          }}>
+            Palm Beach · Private Dining Room
+          </div>
+          <div style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 7, color: '#DDD', position: 'absolute', top: 0, right: 0,
+          }}>
+            {index + 1}/{total}
+          </div>
+        </div>
+
+        <div style={{ borderTop: '1px solid #E8D998', margin: '8px 0 12px' }} />
+
+        {/* Menu items */}
+        {card.lineItems?.map((item, i) => (
+          <div key={i} style={{
+            display: 'flex', justifyContent: 'space-between',
+            fontFamily: "'Newsreader', Georgia, serif",
+            fontSize: 14, color: '#555', margin: '7px 0',
+          }}>
+            <span>
+              <span style={{ color: '#999', fontSize: 11, marginRight: 6 }}>{item.qty}</span>
+              {item.name}
+            </span>
+            <span>{item.cost}</span>
+          </div>
+        ))}
+
+        <div style={{ borderTop: '1px solid #E8D998', margin: '8px 0' }} />
+
+        {/* Total */}
+        <div style={{
+          display: 'flex', justifyContent: 'space-between',
+          fontFamily: "'DM Serif Display', Georgia, serif",
+          fontSize: 20, color: '#8B7332',
+          paddingTop: 4, borderTop: '2px solid #C9A84C',
+          marginTop: 4,
+        }}>
+          <span>Total</span>
+          <span>{formatDollars(card.warCost)}</span>
+        </div>
+
+        {/* Comped note */}
+        <div style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 10, color: '#C0392B',
+          marginTop: 16, lineHeight: 1.6,
+          textAlign: 'center',
+        }}>
+          {card.footerNote}
+        </div>
+
+        {/* Fake quote */}
+        <div style={{
+          textAlign: 'center',
+          fontFamily: "'Newsreader', Georgia, serif",
+          fontStyle: 'italic', fontSize: 11, color: '#B8A060',
+          marginTop: 12, lineHeight: 1.5,
+        }}>
+          "Beautiful missiles. The most beautiful<br/>missiles you've ever seen."
+        </div>
+
+        <div style={{
+          textAlign: 'center',
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 7, color: '#C9A84C', marginTop: 12, letterSpacing: '0.15em',
+        }}>
+          thisdayinmissiles.com
+        </div>
+      </div>
+
+      {/* Buttons */}
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+        <button onClick={downloadCard} disabled={copying} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
+          border: 'none', borderRadius: 8, padding: '10px 16px',
+          cursor: copying ? 'wait' : 'pointer',
+        }}>
+          {copying ? 'Generating...' : '\u2193 Download'}
+        </button>
+        <button onClick={shareLink} style={{
+          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          letterSpacing: '0.15em', textTransform: 'uppercase',
+          background: copied ? '#4ECDC4' : '#FFFFFF', color: copied ? '#FFF' : '#1A1A1A',
+          border: '1px solid #E5E5E5', borderRadius: 8, padding: '10px 16px', cursor: 'pointer',
+        }}>
+          {copied ? '\u2713 Copied' : '\u2197 Share link'}
+        </button>
+      </div>
+    </div>
+  );
+}
+
+// ── Card Router — renders the right component based on cardStyle ─
+export function StyledCard(props: CardProps) {
+  switch (props.card.cardStyle) {
+    case 'scoreboard': return <ScoreboardCard {...props} />;
+    case 'receipt':    return <ReceiptCard {...props} />;
+    case 'invoice':    return <InvoiceCard {...props} />;
+    case 'maralago':   return <MarALagoCard {...props} />;
+    default:           return <ComparisonCard {...props} />;
+  }
 }

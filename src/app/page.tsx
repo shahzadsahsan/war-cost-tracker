@@ -3,7 +3,7 @@
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ALL_CARDS, type Card, type CardFormat } from '@/lib/cards';
-import { ComparisonCard, CTACard, PeekCard } from '@/components/Card';
+import { ComparisonCard, CTACard, PeekCard, StyledCard } from '@/components/Card';
 
 const DIRECTORY_URL = 'https://www.congress.gov/members/find-your-member';
 const CTA_INTERVAL = 5;
@@ -221,7 +221,7 @@ export default function Home() {
               transform: `scale(${cardScale})`,
             }}>
               {item.type === 'card' ? (
-                <ComparisonCard
+                <StyledCard
                   card={item.card}
                   format="square"
                   index={index}
