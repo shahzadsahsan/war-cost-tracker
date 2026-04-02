@@ -130,8 +130,8 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
       });
       const link = document.createElement('a');
       const slug = card.id.slice(0, 20);
-      link.download = `thisDayInMissiles-${slug}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `thisDayInMissiles-${slug}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) {
       console.error(e);
@@ -703,8 +703,8 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
     finally { setCopying(false); }
@@ -894,8 +894,8 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FEFEF8', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
     finally { setCopying(false); }
@@ -1035,8 +1035,8 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
     finally { setCopying(false); }
@@ -1170,8 +1170,8 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFEF5', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
     finally { setCopying(false); }
@@ -1321,8 +1321,8 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.png`;
-      link.href = canvas.toDataURL('image/png');
+      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
     finally { setCopying(false); }
