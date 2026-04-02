@@ -98,11 +98,12 @@ export default function Home() {
       const mobile = stageW < 640;
       setIsMobile(mobile);
       // On mobile, peek cards are hidden — don't subtract 120px for them
+      // Cards are now 400x520 (rectangular)
       const availH = stageH - (mobile ? 8 : 32);
       const availW = stageW - (mobile ? 16 : 120);
-      const scaleH = availH / 400;
+      const scaleH = availH / 520;
       const scaleW = availW / 400;
-      setCardScale(Math.min(1.6, scaleH, scaleW));
+      setCardScale(Math.min(1.4, scaleH, scaleW));
     };
     recalc();
     window.addEventListener('resize', recalc);
@@ -273,85 +274,85 @@ export default function Home() {
             }}>
               {item.type === 'hero' ? (
                 <div style={{
-                  width: 400, height: 400,
+                  width: 400, height: 520,
                   background: '#FFFFFF',
-                  borderRadius: 12,
-                  padding: '24px 28px',
+                  borderRadius: 28,
+                  padding: '32px 36px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
                   alignItems: 'center',
                   textAlign: 'center',
-                  boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
-                  gap: 4,
+                  boxShadow: '0 20px 50px rgba(0,0,0,0.1)',
+                  gap: 6,
                 }}>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 12, fontWeight: 600,
+                    fontSize: 13, fontWeight: 600,
                     letterSpacing: '0.18em', textTransform: 'uppercase',
-                    color: '#888',
+                    color: '#555',
                   }}>
                     Since February 28, 2026
                   </p>
                   <p style={{
                     fontFamily: "'DM Serif Display', Georgia, serif",
-                    fontSize: 56, color: '#1A1A1A',
-                    letterSpacing: '-0.03em', lineHeight: 1,
+                    fontSize: 64, color: '#0f0f0f', fontWeight: 700,
+                    letterSpacing: '-0.04em', lineHeight: 1,
                     marginTop: 4,
                   }}>
                     {formatBillions(totalCost)}
                   </p>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 11, color: '#999',
+                    fontSize: 12, color: '#777',
                     letterSpacing: '0.06em',
                   }}>
                     range: {formatBillions(costLow)} – {formatBillions(costHigh)}
                   </p>
                   <p style={{
                     fontFamily: "'DM Serif Display', Georgia, serif",
-                    fontSize: 22, color: '#444',
-                    marginBottom: 12,
+                    fontSize: 24, color: '#333', fontWeight: 500,
+                    marginBottom: 16,
                   }}>
                     spent bombing Iran
                   </p>
                   <div style={{
-                    background: '#F8F5F0', borderRadius: 8,
-                    padding: '12px 20px', width: '100%',
-                    marginBottom: 8,
+                    background: '#F5F2EB', borderRadius: 12,
+                    padding: '16px 24px', width: '100%',
+                    marginBottom: 12,
                   }}>
                     <p style={{
                       fontFamily: "'IBM Plex Mono', monospace",
-                      fontSize: 11, fontWeight: 600,
+                      fontSize: 12, fontWeight: 700,
                       letterSpacing: '0.15em', textTransform: 'uppercase',
-                      color: '#999', marginBottom: 4,
+                      color: '#666', marginBottom: 6,
                     }}>
                       Your household's tab
                     </p>
                     <p style={{
                       fontFamily: "'DM Serif Display', Georgia, serif",
-                      fontSize: 40, color: '#1A1A1A',
+                      fontSize: 48, color: '#0f0f0f', fontWeight: 700,
                       letterSpacing: '-0.02em', lineHeight: 1,
                     }}>
                       {formatHousehold(perHousehold)}
                     </p>
                     <p style={{
                       fontFamily: "'Newsreader', Georgia, serif",
-                      fontSize: 14, color: '#999', fontStyle: 'italic',
+                      fontSize: 16, color: '#777', fontStyle: 'italic',
                     }}>
                       and counting
                     </p>
                   </div>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 9, color: '#BBB',
+                    fontSize: 10, color: '#888',
                     lineHeight: 1.5,
                   }}>
                     Pentagon $11.3B/6 days · CSIS $3.7B/100hrs · midpoint estimate
                   </p>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 10, color: '#CCC',
+                    fontSize: 11, color: '#999',
                     letterSpacing: '0.1em',
                   }}>
                     thisdayinmissiles.com
@@ -428,25 +429,47 @@ export default function Home() {
         zIndex: 2,
         gap: isMobile ? 12 : 0,
       }}>
-        {/* Dot pagination — hidden on mobile (counter in header instead) */}
+        {/* Progress bar — hidden on mobile (counter in header instead) */}
         {!isMobile && (
-          <div style={{ display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap', maxWidth: '60%' }}>
-            {deck.map((d, i) => (
-              <button
-                key={i}
-                onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); setShowSources(false); }}
-                style={{
-                  width: i === index ? 14 : 4,
-                  height: 4,
-                  borderRadius: 2,
-                  background: i === index ? '#1A1A1A' : d.type === 'cta' ? '#4ECDC4' : '#D5D3CE',
-                  border: 'none',
-                  cursor: 'pointer',
-                  transition: 'all 0.2s',
-                  padding: 0,
-                }}
-              />
-            ))}
+          <div style={{ display: 'flex', alignItems: 'center', gap: 8, flex: 1, maxWidth: '60%' }}>
+            <div style={{ display: 'flex', gap: 6, flexShrink: 0 }}>
+              {[0,1,2,3,4].map(i => (
+                <div key={i} style={{
+                  width: 6, height: 6, borderRadius: '50%',
+                  background: '#b8b3a5',
+                }} />
+              ))}
+            </div>
+            <div
+              onClick={(e) => {
+                const bar = e.currentTarget;
+                const rect = bar.getBoundingClientRect();
+                const pct = (e.clientX - rect.left) / rect.width;
+                const newIdx = Math.round(pct * (total - 1));
+                setDirection(newIdx > index ? 1 : -1);
+                setIndex(newIdx);
+                setShowSources(false);
+              }}
+              style={{
+                flex: 1, height: 6, background: '#e3dfd3', borderRadius: 3,
+                cursor: 'pointer', position: 'relative', overflow: 'hidden',
+              }}
+            >
+              <div style={{
+                width: `${((index + 1) / total) * 100}%`,
+                height: '100%',
+                background: '#a39e91',
+                borderRadius: 3,
+                transition: 'width 0.3s ease',
+                position: 'relative',
+              }}>
+                <div style={{
+                  position: 'absolute', right: -6, top: '50%', transform: 'translateY(-50%)',
+                  width: 12, height: 12, borderRadius: '50%',
+                  background: '#a39e91', boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
+                }} />
+              </div>
+            </div>
           </div>
         )}
 

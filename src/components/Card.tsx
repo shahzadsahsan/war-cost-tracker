@@ -142,8 +142,8 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
-  // Card dimensions
-  const cardStyle = { width: 400, height: 400, aspectRatio: '1/1' as const };
+  // Card dimensions — rectangular for better mobile fill
+  const cardStyle = { width: 400, height: 520 };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
@@ -153,15 +153,15 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
         style={{
           ...cardStyle,
           background: '#FFFFFF',
-          borderRadius: 12,
+          borderRadius: 28,
           fontFamily: "'Newsreader', Georgia, serif",
-          padding: '24px 28px',
+          padding: '28px 32px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           color: '#1A1A1A',
           position: 'relative',
-          boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+          boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)',
           overflow: 'hidden',
         }}
       >
@@ -175,42 +175,43 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
           }}>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 10,
-              letterSpacing: '0.18em',
+              fontSize: 13,
+              fontWeight: 600,
+              letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#999',
+              color: '#1A1A1A',
             }}>
               {card.warLabel.toUpperCase()}
             </p>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 10,
-              color: '#CCC',
-              letterSpacing: '0.1em',
+              fontSize: 12,
+              color: '#8c8c8c',
+              fontWeight: 500,
             }}>
               {index + 1}/{total}
             </p>
           </div>
 
-          {/* ── War cost — clinical, smaller, like a line item ── */}
-          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 6 }}>
+          {/* ── War cost — BIG and bold ── */}
+          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8 }}>
             <div style={{
               position: 'absolute',
-              bottom: 3,
-              left: -3,
-              right: -3,
-              height: warHighlightHeight,
+              bottom: '10%',
+              left: '-2%',
+              right: '-2%',
+              height: '40%',
               background: accent.war,
-              borderRadius: 2,
+              borderRadius: 8,
               transform: `rotate(${warRotate}deg)`,
             }} />
             <p style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
-              fontSize: 44,
+              fontSize: 72,
               fontWeight: 400,
-              color: '#1A1A1A',
+              color: '#0f0f0f',
               lineHeight: 1,
-              letterSpacing: '-0.03em',
+              letterSpacing: '-0.04em',
               position: 'relative',
             }}>
               {formatDollars(card.warCost)}
@@ -220,8 +221,8 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
           {/* ── Sardonic kicker (optional) ── */}
           {card.kicker && (
             <p style={{
-              fontSize: 12,
-              color: '#AAA',
+              fontSize: 14,
+              color: '#999',
               fontStyle: 'italic',
               marginTop: 2,
               letterSpacing: '0.01em',
@@ -232,75 +233,77 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
         </div>
 
         {/* ── Separator ── */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
-          <div style={{ flex: 1, height: 1, background: '#E5E5E5' }} />
+        <div style={{ display: 'flex', alignItems: 'center', gap: 12, margin: '4px 0' }}>
+          <div style={{ flex: 1, height: 1, background: '#E0E0E0' }} />
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 10,
-            color: '#BBB',
-            letterSpacing: '0.25em',
+            fontSize: 11,
+            fontWeight: 600,
+            color: '#1A1A1A',
+            letterSpacing: '0.2em',
             textTransform: 'uppercase',
             whiteSpace: 'nowrap',
           }}>
             {separator}
           </p>
-          <div style={{ flex: 1, height: 1, background: '#E5E5E5' }} />
+          <div style={{ flex: 1, height: 1, background: '#E0E0E0' }} />
         </div>
 
         {/* ── Domestic side — BIG number, the hero ── */}
         <div>
-          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8 }}>
+          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 6 }}>
             <div style={{
               position: 'absolute',
-              bottom: 3,
-              left: -6,
-              right: -6,
-              height: domesticHighlightHeight,
+              bottom: '10%',
+              left: '-2%',
+              right: '-2%',
+              height: '40%',
               background: accent.domestic,
-              borderRadius: 2,
+              borderRadius: 8,
               transform: `rotate(${domesticRotate}deg)`,
             }} />
             <p style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
               fontSize: dSize,
               fontWeight: 400,
-              color: '#1A1A1A',
+              color: '#0f0f0f',
               lineHeight: 1,
-              letterSpacing: '-0.03em',
+              letterSpacing: '-0.04em',
               position: 'relative',
             }}>
               {formatCount(card.domesticCount)}
             </p>
           </div>
           <p style={{
-            fontSize: 18,
-            color: '#333',
-            lineHeight: 1.4,
+            fontSize: 22,
+            fontWeight: 700,
+            color: '#1A1A1A',
+            lineHeight: 1.3,
           }}>
             {card.domesticLabel}
           </p>
         </div>
 
         {/* ── Footer: sources + branding ── */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px solid #f0f0f0', paddingTop: 12, marginTop: 8 }}>
           <p
             onClick={onSourcesClick}
             style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 10,
-              color: onSourcesClick ? '#999' : '#CCC',
+              fontSize: 11,
+              color: onSourcesClick ? '#777' : '#999',
               cursor: onSourcesClick ? 'pointer' : 'default',
               textDecoration: onSourcesClick ? 'underline' : 'none',
-              textDecorationColor: '#DDD',
-              textUnderlineOffset: '2px',
+              textDecorationColor: '#CCC',
+              textUnderlineOffset: '3px',
             }}
           >
             {card.sources.slice(0, 2).map(s => s.label).join(' · ')}
           </p>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 10,
-            color: '#CCC',
+            fontSize: 11,
+            color: '#999',
             letterSpacing: '0.1em',
           }}>
             thisdayinmissiles.com
@@ -378,7 +381,7 @@ export function PeekCard({ item, side, onClick, label }: PeekCardProps) {
         cursor: 'pointer',
         transition: 'transform 0.25s ease',
         width: 280,
-        height: 280,
+        height: 364,
       }}
       className={`peek-card peek-card-${side}`}
     >
@@ -387,7 +390,7 @@ export function PeekCard({ item, side, onClick, label }: PeekCardProps) {
           width: '100%',
           height: '100%',
           background: '#FFFFFF',
-          borderRadius: 10,
+          borderRadius: 20,
           padding: '20px 24px',
           display: 'flex',
           flexDirection: 'column',
@@ -506,17 +509,17 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
       <div
         style={{
           width: 400,
-          height: 400,
+          height: 520,
           background: '#FAFAF8',
-          borderRadius: 12,
+          borderRadius: 28,
           fontFamily: "'Newsreader', Georgia, serif",
-          padding: '24px 28px',
+          padding: '28px 32px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
           color: '#1A1A1A',
           position: 'relative',
-          boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+          boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)',
           overflow: 'hidden',
         }}
       >
@@ -716,13 +719,13 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 400,
+        width: 400, height: 520,
         background: '#FFFFFF',
-        borderRadius: 12,
+        borderRadius: 28,
         overflow: 'hidden',
         display: 'flex',
         flexDirection: 'column',
-        boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+        boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)',
       }}>
         {/* Header bar */}
         <div style={{
@@ -905,7 +908,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, minHeight: 400,
+        width: 400, minHeight: 520,
         background: '#FEFEF8',
         border: '2px dashed #CCC',
         padding: '28px 24px',
@@ -1044,7 +1047,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 400,
+        width: 400, height: 520,
         background: '#fff',
         border: '1px solid #E0DDD6',
         padding: 24,
@@ -1179,7 +1182,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, minHeight: 400,
+        width: 400, minHeight: 520,
         background: 'linear-gradient(135deg, #FFFEF5 0%, #FBF8ED 100%)',
         border: '3px solid #C9A84C',
         borderRadius: 4,
@@ -1330,14 +1333,14 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 400,
+        width: 400, height: 520,
         background: '#FFFFFF',
-        borderRadius: 12,
+        borderRadius: 28,
         display: 'flex',
         flexDirection: 'column',
         justifyContent: 'space-between',
         padding: '40px 36px 28px',
-        boxShadow: '0 2px 24px rgba(0,0,0,0.06)',
+        boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)',
         position: 'relative',
       }}>
         {/* Big quotation mark */}
