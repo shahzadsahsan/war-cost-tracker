@@ -76,6 +76,7 @@ export default function Home() {
   const [showSources, setShowSources] = useState(false);
   const stageRef = useRef<HTMLDivElement>(null);
   const [cardScale, setCardScale] = useState(1);
+  const [isMobile, setIsMobile] = useState(false);
 
   // Running cost counter
   useEffect(() => {
@@ -88,14 +89,17 @@ export default function Home() {
     return () => clearInterval(interval);
   }, []);
 
-  // Recalculate card scale
+  // Recalculate card scale — mobile-aware
   useEffect(() => {
     const recalc = () => {
       if (!stageRef.current) return;
       const stageH = stageRef.current.clientHeight;
       const stageW = stageRef.current.clientWidth;
-      const availH = stageH - 32;
-      const availW = stageW - 120;
+      const mobile = stageW < 640;
+      setIsMobile(mobile);
+      // On mobile, peek cards are hidden — don't subtract 120px for them
+      const availH = stageH - (mobile ? 8 : 32);
+      const availW = stageW - (mobile ? 16 : 120);
       const scaleH = availH / 400;
       const scaleW = availW / 400;
       setCardScale(Math.min(1.6, scaleH, scaleW));
@@ -189,47 +193,49 @@ export default function Home() {
 
   return (
     <div className="page-root">
-      {/* ── Header ───────────────────────────────────── */}
-      <header style={{
-        padding: '16px 24px 12px',
-        display: 'flex',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        borderBottom: '1px solid rgba(0,0,0,0.06)',
-        flexShrink: 0,
-        position: 'relative',
-        zIndex: 2,
-      }}>
+      {/* ── Header — compact on mobile ─────────────── */}
+      <header className="site-header">
         <div>
           <h1 style={{
             fontFamily: "'DM Serif Display', Georgia, serif",
-            fontSize: 17,
+            fontSize: isMobile ? 14 : 17,
             color: '#1A1A1A',
             letterSpacing: '-0.01em',
             lineHeight: 1,
           }}>
             This Day in Missiles
           </h1>
-          <p style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 9,
-            color: '#999',
-            letterSpacing: '0.2em',
-            textTransform: 'uppercase',
-            marginTop: 3,
-          }}>
-            What America chose not to fund
-          </p>
+          {!isMobile && (
+            <p style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 9,
+              color: '#999',
+              letterSpacing: '0.2em',
+              textTransform: 'uppercase',
+              marginTop: 3,
+            }}>
+              What America chose not to fund
+            </p>
+          )}
         </div>
+        {isMobile && (
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 10,
+            color: '#999',
+          }}>
+            {index + 1}/{total}
+          </span>
+        )}
       </header>
 
-      {/* ── Card stage ───────────────────────────────── */}
+      {/* ── Card stage — fills available space ──────── */}
       <div ref={stageRef} style={{
         flex: 1,
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: '16px 16px',
+        padding: isMobile ? '4px 8px' : '16px 16px',
         position: 'relative',
         overflowX: 'clip',
         overflowY: 'visible',
@@ -270,7 +276,7 @@ export default function Home() {
                   width: 400, height: 400,
                   background: '#FFFFFF',
                   borderRadius: 12,
-                  padding: '28px 32px',
+                  padding: '24px 28px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
@@ -281,7 +287,7 @@ export default function Home() {
                 }}>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 10, fontWeight: 600,
+                    fontSize: 12, fontWeight: 600,
                     letterSpacing: '0.18em', textTransform: 'uppercase',
                     color: '#888',
                   }}>
@@ -289,7 +295,7 @@ export default function Home() {
                   </p>
                   <p style={{
                     fontFamily: "'DM Serif Display', Georgia, serif",
-                    fontSize: 52, color: '#1A1A1A',
+                    fontSize: 56, color: '#1A1A1A',
                     letterSpacing: '-0.03em', lineHeight: 1,
                     marginTop: 4,
                   }}>
@@ -297,14 +303,14 @@ export default function Home() {
                   </p>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 9, color: '#999',
+                    fontSize: 11, color: '#999',
                     letterSpacing: '0.06em',
                   }}>
                     range: {formatBillions(costLow)} – {formatBillions(costHigh)}
                   </p>
                   <p style={{
                     fontFamily: "'DM Serif Display', Georgia, serif",
-                    fontSize: 20, color: '#444',
+                    fontSize: 22, color: '#444',
                     marginBottom: 12,
                   }}>
                     spent bombing Iran
@@ -316,7 +322,7 @@ export default function Home() {
                   }}>
                     <p style={{
                       fontFamily: "'IBM Plex Mono', monospace",
-                      fontSize: 9, fontWeight: 600,
+                      fontSize: 11, fontWeight: 600,
                       letterSpacing: '0.15em', textTransform: 'uppercase',
                       color: '#999', marginBottom: 4,
                     }}>
@@ -324,28 +330,28 @@ export default function Home() {
                     </p>
                     <p style={{
                       fontFamily: "'DM Serif Display', Georgia, serif",
-                      fontSize: 36, color: '#1A1A1A',
+                      fontSize: 40, color: '#1A1A1A',
                       letterSpacing: '-0.02em', lineHeight: 1,
                     }}>
                       {formatHousehold(perHousehold)}
                     </p>
                     <p style={{
                       fontFamily: "'Newsreader', Georgia, serif",
-                      fontSize: 12, color: '#999', fontStyle: 'italic',
+                      fontSize: 14, color: '#999', fontStyle: 'italic',
                     }}>
                       and counting
                     </p>
                   </div>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 7, color: '#BBB',
+                    fontSize: 9, color: '#BBB',
                     lineHeight: 1.5,
                   }}>
                     Pentagon $11.3B/6 days · CSIS $3.7B/100hrs · midpoint estimate
                   </p>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 8, color: '#CCC',
+                    fontSize: 10, color: '#CCC',
                     letterSpacing: '0.1em',
                   }}>
                     thisdayinmissiles.com
@@ -387,137 +393,155 @@ export default function Home() {
         </button>
       </div>
 
-      {/* ── Human cost statement ─────────────────────── */}
-      <div style={{
-        padding: '14px 24px',
-        borderTop: '1px solid rgba(0,0,0,0.06)',
-        position: 'relative',
-        zIndex: 2,
-      }}>
-        <p style={{
-          fontFamily: "'Newsreader', Georgia, serif",
-          fontSize: 13,
-          color: '#888',
-          fontStyle: 'italic',
-          lineHeight: 1.6,
-          maxWidth: 600,
-          margin: '0 auto',
-          textAlign: 'center',
+      {/* ── Human cost statement — hidden on mobile ──── */}
+      {!isMobile && (
+        <div style={{
+          padding: '14px 24px',
+          borderTop: '1px solid rgba(0,0,0,0.06)',
+          position: 'relative',
+          zIndex: 2,
         }}>
-          None of this captures the human cost — the lives lost in Iran and across the Middle East, people who had no say in any of it.
-        </p>
-      </div>
+          <p style={{
+            fontFamily: "'Newsreader', Georgia, serif",
+            fontSize: 13,
+            color: '#888',
+            fontStyle: 'italic',
+            lineHeight: 1.6,
+            maxWidth: 600,
+            margin: '0 auto',
+            textAlign: 'center',
+          }}>
+            None of this captures the human cost — the lives lost in Iran and across the Middle East, people who had no say in any of it.
+          </p>
+        </div>
+      )}
 
-      {/* ── Footer nav ───────────────────────────────── */}
+      {/* ── Footer nav — minimal on mobile ───────────── */}
       <footer style={{
-        padding: '10px 24px 8px',
+        padding: isMobile ? '6px 12px 4px' : '10px 24px 8px',
         borderTop: '1px solid rgba(0,0,0,0.06)',
         display: 'flex',
         alignItems: 'center',
-        justifyContent: 'space-between',
+        justifyContent: isMobile ? 'center' : 'space-between',
         flexShrink: 0,
         position: 'relative',
         zIndex: 2,
+        gap: isMobile ? 12 : 0,
       }}>
-        {/* Dot pagination */}
-        <div style={{ display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap', maxWidth: '60%' }}>
-          {deck.map((d, i) => (
-            <button
-              key={i}
-              onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); setShowSources(false); }}
-              style={{
-                width: i === index ? 14 : 4,
-                height: 4,
-                borderRadius: 2,
-                background: i === index ? '#1A1A1A' : d.type === 'cta' ? '#4ECDC4' : '#D5D3CE',
-                border: 'none',
-                cursor: 'pointer',
-                transition: 'all 0.2s',
-                padding: 0,
-              }}
-            />
-          ))}
-        </div>
+        {/* Dot pagination — hidden on mobile (counter in header instead) */}
+        {!isMobile && (
+          <div style={{ display: 'flex', gap: 3, alignItems: 'center', flexWrap: 'wrap', maxWidth: '60%' }}>
+            {deck.map((d, i) => (
+              <button
+                key={i}
+                onClick={() => { setDirection(i > index ? 1 : -1); setIndex(i); setShowSources(false); }}
+                style={{
+                  width: i === index ? 14 : 4,
+                  height: 4,
+                  borderRadius: 2,
+                  background: i === index ? '#1A1A1A' : d.type === 'cta' ? '#4ECDC4' : '#D5D3CE',
+                  border: 'none',
+                  cursor: 'pointer',
+                  transition: 'all 0.2s',
+                  padding: 0,
+                }}
+              />
+            ))}
+          </div>
+        )}
 
         {/* Counter + shuffle */}
         <div style={{ display: 'flex', gap: 12, alignItems: 'center' }}>
-          <span style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 10,
-            color: '#999',
-          }}>
-            {index + 1} / {total}
-          </span>
+          {!isMobile && (
+            <span style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 10,
+              color: '#999',
+            }}>
+              {index + 1} / {total}
+            </span>
+          )}
           <button
             onClick={reshuffle}
             style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 10,
+              fontSize: isMobile ? 9 : 10,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
               color: '#999',
               background: 'transparent',
               border: '1px solid rgba(0,0,0,0.08)',
               borderRadius: 6,
-              padding: '4px 10px',
+              padding: isMobile ? '3px 8px' : '4px 10px',
               cursor: 'pointer',
             }}
           >
             ↻ Shuffle
           </button>
+          {isMobile && (
+            <span style={{
+              fontFamily: "'IBM Plex Mono', monospace",
+              fontSize: 8,
+              color: '#BBB',
+            }}>
+              thisdayinmissiles.com
+            </span>
+          )}
         </div>
       </footer>
 
-      {/* ── Legal footer ─────────────────────────────── */}
-      <div style={{
-        padding: '8px 24px 12px',
-        position: 'relative',
-        zIndex: 2,
-        display: 'flex',
-        justifyContent: 'center',
-        gap: 16,
-        flexWrap: 'wrap',
-      }}>
-        <span style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
-          color: '#BBB',
-          letterSpacing: '0.1em',
+      {/* ── Legal footer — hidden on mobile ──────────── */}
+      {!isMobile && (
+        <div style={{
+          padding: '8px 24px 12px',
+          position: 'relative',
+          zIndex: 2,
+          display: 'flex',
+          justifyContent: 'center',
+          gap: 16,
+          flexWrap: 'wrap',
         }}>
-          All figures are from public sources and represent opportunity-cost comparisons, not budget proposals.
-        </span>
-        <span style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
-          color: '#CCC',
-        }}>
-          ·
-        </span>
-        <a href="/privacy" style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
-          color: '#BBB',
-          textDecoration: 'underline',
-          textDecorationColor: '#DDD',
-          textUnderlineOffset: '2px',
-        }}>
-          Privacy
-        </a>
-        <span style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
-          color: '#CCC',
-        }}>
-          ·
-        </span>
-        <span style={{
-          fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
-          color: '#BBB',
-        }}>
-          thisdayinmissiles.com
-        </span>
-      </div>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+            letterSpacing: '0.1em',
+          }}>
+            All figures are from public sources and represent opportunity-cost comparisons, not budget proposals.
+          </span>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+          }}>
+            ·
+          </span>
+          <a href="/privacy" style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+            textDecoration: 'underline',
+            textDecorationColor: '#DDD',
+            textUnderlineOffset: '2px',
+          }}>
+            Privacy
+          </a>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+          }}>
+            ·
+          </span>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+          }}>
+            thisdayinmissiles.com
+          </span>
+        </div>
+      )}
 
       {/* ── Sources drawer ───────────────────────────── */}
       {showSources && currentCard && (

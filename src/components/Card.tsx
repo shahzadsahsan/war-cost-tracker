@@ -155,7 +155,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
           background: '#FFFFFF',
           borderRadius: 12,
           fontFamily: "'Newsreader', Georgia, serif",
-          padding: '32px 36px',
+          padding: '24px 28px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -184,7 +184,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
             </p>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
+              fontSize: 10,
               color: '#CCC',
               letterSpacing: '0.1em',
             }}>
@@ -287,7 +287,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
             onClick={onSourcesClick}
             style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 8,
+              fontSize: 10,
               color: onSourcesClick ? '#999' : '#CCC',
               cursor: onSourcesClick ? 'pointer' : 'default',
               textDecoration: onSourcesClick ? 'underline' : 'none',
@@ -299,7 +299,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
           </p>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 8,
+            fontSize: 10,
             color: '#CCC',
             letterSpacing: '0.1em',
           }}>
@@ -403,7 +403,7 @@ export function PeekCard({ item, side, onClick, label }: PeekCardProps) {
             <div>
               <p style={{
                 fontFamily: "'IBM Plex Mono', monospace",
-                fontSize: 8,
+                fontSize: 10,
                 letterSpacing: '0.15em',
                 textTransform: 'uppercase',
                 color: '#BBB',
@@ -454,7 +454,7 @@ export function PeekCard({ item, side, onClick, label }: PeekCardProps) {
           }}>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
+              fontSize: 10,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
               color: '#BBB',
@@ -481,7 +481,7 @@ export function PeekCard({ item, side, onClick, label }: PeekCardProps) {
       }}>
         <span style={{
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 9,
+          fontSize: 10,
           letterSpacing: '0.12em',
           textTransform: 'uppercase',
           color: '#AAA',
@@ -510,7 +510,7 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
           background: '#FAFAF8',
           borderRadius: 12,
           fontFamily: "'Newsreader', Georgia, serif",
-          padding: '32px 36px',
+          padding: '24px 28px',
           display: 'flex',
           flexDirection: 'column',
           justifyContent: 'space-between',
@@ -539,7 +539,7 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
             </p>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
+              fontSize: 10,
               color: '#CCC',
               letterSpacing: '0.1em',
             }}>
@@ -629,14 +629,14 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 8,
+            fontSize: 10,
             color: '#CCC',
           }}>
             every number is sourced
           </p>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 8,
+            fontSize: 10,
             color: '#CCC',
             letterSpacing: '0.1em',
           }}>
@@ -757,7 +757,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
             <div style={{ fontSize: 48, marginBottom: 6 }}>{card.warEmoji}</div>
             <div style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
+              fontSize: 10,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               color: '#888',
@@ -805,7 +805,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
             <div style={{ fontSize: 48, marginBottom: 6 }}>{card.domesticEmoji}</div>
             <div style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 9,
+              fontSize: 10,
               letterSpacing: '0.12em',
               textTransform: 'uppercase',
               color: '#888',
@@ -844,7 +844,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
           background: '#FAFAF8',
           padding: '8px 16px',
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 8,
+          fontSize: 10,
           color: '#BBB',
           textAlign: 'center',
           letterSpacing: '0.08em',
@@ -918,10 +918,10 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
           <div style={{ fontSize: 15, fontWeight: 700, letterSpacing: '0.05em', color: '#333' }}>
             DEPARTMENT OF WAR
           </div>
-          <div style={{ fontSize: 9, color: '#999', marginBottom: 12 }}>
+          <div style={{ fontSize: 10, color: '#999', marginBottom: 12 }}>
             Washington, DC 20301 · (703) 571-3343
           </div>
-          <div style={{ fontSize: 8, color: '#CCC' }}>{index + 1}/{total}</div>
+          <div style={{ fontSize: 10, color: '#CCC' }}>{index + 1}/{total}</div>
         </div>
 
         <div style={{ borderTop: '1px dashed #CCC', margin: '10px 0' }} />
@@ -988,7 +988,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
         </div>
 
         <div style={{
-          textAlign: 'center', fontSize: 8, color: '#BBB', marginTop: 16,
+          textAlign: 'center', fontSize: 10, color: '#BBB', marginTop: 16,
           fontFamily: "'IBM Plex Mono', monospace",
         }}>
           THANK YOU FOR YOUR TAX DOLLARS · thisdayinmissiles.com
@@ -1065,20 +1065,20 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
                 <span style={{ background: '#1A1A1A', color: '#1A1A1A', padding: '1px 4px', userSelect: 'none' }}>████████████</span>
               </div>
               <div style={{
-                fontFamily: "'IBM Plex Mono', monospace", fontSize: 8, color: '#999', marginTop: 2,
+                fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#999', marginTop: 2,
               }}>
                 Defense & Aerospace Division
               </div>
             </div>
             <div style={{
-              fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: '#999', textAlign: 'right',
+              fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#999', textAlign: 'right',
             }}>
               INV-2026-EF-0001<br/>Date: Mar 28, 2026<br/>{index + 1}/{total}
             </div>
           </div>
 
           <div style={{
-            fontFamily: "'IBM Plex Mono', monospace", fontSize: 9, color: '#999', marginBottom: 10,
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#999', marginBottom: 10,
           }}>
             BILL TO: United States Treasury / Taxpayers of America
           </div>
@@ -1090,9 +1090,9 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
           }}>
             <thead>
               <tr>
-                <th style={{ textAlign: 'left', fontSize: 8, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Item</th>
-                <th style={{ textAlign: 'center', fontSize: 8, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Qty</th>
-                <th style={{ textAlign: 'right', fontSize: 8, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Amount</th>
+                <th style={{ textAlign: 'left', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Item</th>
+                <th style={{ textAlign: 'center', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Qty</th>
+                <th style={{ textAlign: 'right', fontSize: 10, letterSpacing: '0.1em', textTransform: 'uppercase', color: '#999', borderBottom: '1px solid #E5E5E5', padding: '4px 0' }}>Amount</th>
               </tr>
             </thead>
             <tbody>
@@ -1122,7 +1122,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
           {card.footerNote}
           <span style={{
             display: 'block', marginTop: 4,
-            fontFamily: "'IBM Plex Mono', monospace", fontSize: 7, color: '#CCC',
+            fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#CCC',
             fontStyle: 'normal',
           }}>
             thisdayinmissiles.com
@@ -1203,7 +1203,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
           </div>
           <div style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 8, color: '#C9A84C', letterSpacing: '0.25em',
+            fontSize: 10, color: '#C9A84C', letterSpacing: '0.25em',
             textTransform: 'uppercase', marginTop: 3,
           }}>
             Palm Beach · Private Dining Room
@@ -1275,7 +1275,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
         <div style={{
           textAlign: 'center',
           fontFamily: "'IBM Plex Mono', monospace",
-          fontSize: 7, color: '#C9A84C', marginTop: 8, letterSpacing: '0.15em',
+          fontSize: 10, color: '#C9A84C', marginTop: 8, letterSpacing: '0.15em',
         }}>
           thisdayinmissiles.com
         </div>
@@ -1379,7 +1379,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
             onClick={onSourcesClick}
             style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 8,
+              fontSize: 10,
               color: onSourcesClick ? '#999' : '#CCC',
               cursor: onSourcesClick ? 'pointer' : 'default',
               textDecoration: onSourcesClick ? 'underline' : 'none',
@@ -1391,7 +1391,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
           </p>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 8,
+            fontSize: 10,
             color: '#CCC',
             letterSpacing: '0.1em',
           }}>
