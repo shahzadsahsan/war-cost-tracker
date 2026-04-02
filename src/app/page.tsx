@@ -563,6 +563,20 @@ export default function Home() {
           }}>
             thisdayinmissiles.com
           </span>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+          }}>
+            ·
+          </span>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+          }}>
+            Parody/satire. Not affiliated with any company or brand depicted. All trademarks belong to their respective owners.
+          </span>
         </div>
       )}
 

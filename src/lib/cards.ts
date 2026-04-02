@@ -1,6 +1,6 @@
 export type CardFormat = 'square' | 'story';
 export type CardCategory = 'weapon' | 'campaign' | 'doge' | 'daily';
-export type CardStyle = 'default' | 'scoreboard' | 'receipt' | 'invoice' | 'maralago' | 'quote';
+export type CardStyle = 'default' | 'scoreboard' | 'receipt' | 'invoice' | 'maralago' | 'quote' | 'notification' | 'countdown' | 'amazon' | 'waffle' | 'timeline' | 'stacked' | 'beforeafter';
 
 export interface Card {
   id: string;
@@ -22,6 +22,24 @@ export interface Card {
   // Special fields for aggregate card styles (receipt, invoice, maralago)
   lineItems?: { name: string; qty?: number | string; cost: string }[];
   footerNote?: string;
+  // Notification card fields
+  notifications?: { app: string; emoji: string; message: string; ago: string }[];
+  // Amazon card fields
+  productName?: string;
+  productSpecs?: string;
+  recentPurchases?: string;
+  alternatives?: { emoji: string; label: string; cost: string }[];
+  // Waffle chart fields
+  waffleSegments?: { label: string; cells: number; color: string }[];
+  // Timeline fields
+  timelineEvents?: { date: string; warEvent: string; domesticEvent: string }[];
+  // Stacked bar fields
+  stackedItems?: { label: string; count: number; color: string; unitCost: number }[];
+  // Before/After fields
+  beforeText?: string;
+  afterText?: string;
+  beforeValue?: string;
+  afterValue?: string;
 }
 
 // ─── Weapon Unit Costs ──────────────────────────────────────
@@ -761,6 +779,197 @@ export const ALL_CARDS: Card[] = [
     sources: [
       { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
       { label: 'Stars & Stripes Mar 2026', url: 'https://www.stripes.com/' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── NOTIFICATION CARD ─────────────────────────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'notif-tomahawk-lunches',
+    category: 'weapon',
+    cardStyle: 'notification',
+    favorite: true,
+    warEmoji: '🚀',
+    warLabel: '1 Tomahawk Missile',
+    warCost: TOMAHAWK,
+    domesticEmoji: '🍎',
+    domesticLabel: 'school lunches not served',
+    domesticCount: n(TOMAHAWK / SCHOOL_LUNCH),
+    domesticCostPer: SCHOOL_LUNCH,
+    notifications: [
+      { app: 'DEPT. OF DEFENSE', emoji: '🏛', message: 'Deposited **$2,200,000** into Raytheon account ending in ••4501', ago: 'now' },
+      { app: 'SCHOOL LUNCH PROGRAM', emoji: '🍎', message: 'Reminder: **548,628 meals** will not be served today due to funding', ago: '2m' },
+      { app: 'U.S. TREASURY', emoji: '💸', message: 'Your household\'s share: **$87.42**', ago: '5m' },
+    ],
+    sources: [
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'USDA FNS Reimbursement Rates FY2024', url: 'https://www.fns.usda.gov/cn/rates-reimbursement' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── COUNTDOWN CARD — animated live ticker ─────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'countdown-epic-fury',
+    category: 'campaign',
+    cardStyle: 'countdown',
+    favorite: true,
+    warEmoji: '💥',
+    warLabel: 'Operation Epic Fury — Live',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'and counting',
+    domesticEmoji: '👩‍🏫',
+    domesticLabel: 'teacher salaries for one year',
+    domesticCount: 0, // computed live
+    domesticCostPer: TEACHER,
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'BLS Teachers 2024', url: BLS },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── AMAZON LISTING CARD ───────────────────────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'amazon-tomahawk',
+    category: 'weapon',
+    cardStyle: 'amazon',
+    favorite: true,
+    warEmoji: '🚀',
+    warLabel: '1 Tomahawk Missile',
+    warCost: TOMAHAWK,
+    domesticEmoji: '💉',
+    domesticLabel: 'childhood vaccines',
+    domesticCount: n(TOMAHAWK / VACCINE_CHILD),
+    domesticCostPer: VACCINE_CHILD,
+    productName: 'Raytheon BGM-109 Tomahawk Land Attack Cruise Missile, Block V, Single Use',
+    productSpecs: 'Mach 0.75 · 1,000-mile range · GPS/INS guided · Single use (by design) · 3,500 lbs',
+    recentPurchases: '849 purchased in past 96 hours',
+    alternatives: [
+      { emoji: '💉', label: 'childhood vaccines', cost: '$65 each' },
+      { emoji: '🍎', label: 'school lunches', cost: '$4.01 each' },
+      { emoji: '👩‍🏫', label: 'teacher salaries (1 yr)', cost: '$65K each' },
+    ],
+    sources: [
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'CDC VFC Price List 2024', url: 'https://www.cdc.gov/vaccines/programs/vfc/awardees/vaccine-management/price-list/index.html' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── WAFFLE CHART — your tax dollar, visualized ────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'waffle-epic-fury-budget',
+    category: 'campaign',
+    cardStyle: 'waffle',
+    favorite: true,
+    warEmoji: '📊',
+    warLabel: 'Epic Fury vs. What Was Cut',
+    warCost: EPIC_FURY_6_DAYS,
+    domesticEmoji: '📉',
+    domesticLabel: 'budget cuts',
+    domesticCount: '',
+    waffleSegments: [
+      { label: '6 Days of Epic Fury', cells: 38, color: '#ff4444' },
+      { label: 'Medicaid Cut (10yr)', cells: 30, color: '#c0392b' },
+      { label: 'Clean Energy Repealed (10yr)', cells: 18, color: '#e67e22' },
+      { label: 'SNAP Cut (10yr)', cells: 6, color: '#f39c12' },
+      { label: 'FEMA Withheld', cells: 4, color: '#95a5a6' },
+      { label: 'NIH Grants Canceled', cells: 1, color: '#4ecdc4' },
+      { label: 'Foreign Aid Rescinded', cells: 2, color: '#3498db' },
+      { label: 'CFPB Gutted', cells: 1, color: '#2ecc71' },
+    ],
+    sources: [
+      { label: 'CBO Budget Analysis 2025', url: 'https://www.cbo.gov/' },
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── TIMELINE — what happened on the same days ─────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'timeline-week1',
+    category: 'campaign',
+    cardStyle: 'timeline',
+    favorite: true,
+    warEmoji: '📅',
+    warLabel: 'Week 1 of Operation Epic Fury',
+    warCost: EPIC_FURY_6_DAYS,
+    domesticEmoji: '✂️',
+    domesticLabel: 'budget cuts that same week',
+    domesticCount: '',
+    timelineEvents: [
+      { date: 'Feb 28', warEvent: 'First strike — 400+ Tomahawks launched ($880M)', domesticEvent: 'NIH freezes 2,291 grants ($2.45B in research)' },
+      { date: 'Mar 1', warEvent: 'THAAD interceptors deployed ($1.17B)', domesticEvent: 'USDA cancels local food programs ($1.16B)' },
+      { date: 'Mar 3', warEvent: 'Carrier strike group at $6.5M/day', domesticEvent: 'CFPB fires 90% of staff ($339M cut)' },
+      { date: 'Mar 5', warEvent: 'Day 6 total: $11.3B spent', domesticEvent: 'FEMA withholds $10.9B from 45 states' },
+    ],
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'Various (see individual cards)', url: '' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── STACKED BAR — what one missile buys ───────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'stacked-tomahawk',
+    category: 'weapon',
+    cardStyle: 'stacked',
+    favorite: true,
+    warEmoji: '🚀',
+    warLabel: '1 Tomahawk Missile',
+    warCost: TOMAHAWK,
+    domesticEmoji: '📊',
+    domesticLabel: 'domestic alternatives',
+    domesticCount: '',
+    stackedItems: [
+      { label: 'Vaccines', count: n(TOMAHAWK * 0.30 / VACCINE_CHILD), color: '#4ecdc4', unitCost: VACCINE_CHILD },
+      { label: 'School lunches', count: n(TOMAHAWK * 0.25 / SCHOOL_LUNCH), color: '#45b7aa', unitCost: SCHOOL_LUNCH },
+      { label: 'Teacher salary-months', count: n(TOMAHAWK * 0.20 / (TEACHER / 12)), color: '#3498db', unitCost: TEACHER / 12 },
+      { label: 'Pell grants', count: n(TOMAHAWK * 0.15 / PELL_GRANT), color: '#9b59b6', unitCost: PELL_GRANT },
+      { label: 'People housed (1yr)', count: n(TOMAHAWK * 0.10 / HOMELESS_YR), color: '#e67e22', unitCost: HOMELESS_YR },
+    ],
+    sources: [
+      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'Various federal sources', url: '' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── BEFORE/AFTER — what changed ───────────────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'beforeafter-pepfar',
+    category: 'doge',
+    cardStyle: 'beforeafter',
+    favorite: true,
+    warEmoji: '🎗️',
+    warLabel: 'PEPFAR — Before & After',
+    warCost: 1_900_000_000,
+    domesticEmoji: '💀',
+    domesticLabel: 'PEPFAR gutted',
+    domesticCount: '',
+    beforeText: 'PEPFAR: $7.1B budget\n25 million lives saved since 2003\nLargest health initiative in history',
+    afterText: '71% of HIV grants terminated\n$1.9B proposed cut\n5,000+ USAID contracts canceled',
+    beforeValue: '$7.1B',
+    afterValue: '$1.9B cut',
+    sources: [
+      { label: 'KFF PEPFAR Status Report 2025', url: 'https://www.kff.org/global-health-policy/fact-sheet/the-u-s-presidents-emergency-plan-for-aids-relief-pepfar/' },
+      { label: 'Brookings USAID Dismantling 2025', url: 'https://www.brookings.edu/articles/the-dismantling-of-usaid/' },
     ],
   },
 
