@@ -17,6 +17,8 @@ export interface Card {
   domesticCostPer?: number;
   domesticDetail?: string;
   dogeNote?: string;
+  separator?: string;          // override the random divider text
+  swapAccent?: boolean;        // swap war/domestic highlight colors
   favorite?: boolean;          // front-loaded in the deck
   sources: { label: string; url?: string }[];
   // Special fields for aggregate card styles (receipt, invoice, maralago)
@@ -202,7 +204,7 @@ export const ALL_CARDS: Card[] = [
     id: 'carrier-day-snap',
     category: 'weapon',
     warEmoji: '🚢',
-    warLabel: '1 Aircraft Carrier per Day',
+    warLabel: 'Deploying 1 Aircraft Carrier per Day',
     warCost: CARRIER_DAY,
     domesticEmoji: '🛒',
     domesticLabel: 'people on food stamps for a year',
@@ -293,12 +295,12 @@ export const ALL_CARDS: Card[] = [
     id: 'patriot-pell',
     category: 'weapon',
     warEmoji: '🛡️',
-    warLabel: '1 Patriot PAC-3 Interceptor',
-    warCost: PATRIOT_PAC3,
+    warLabel: '~100 Patriot PAC-3 Interceptors (1 day)',
+    warCost: PATRIOT_PAC3 * 100,
     kicker: 'we fired ~100 of these per day',
     domesticEmoji: '🎓',
     domesticLabel: 'Pell Grants for college students',
-    domesticCount: n(PATRIOT_PAC3 / PELL_GRANT),
+    domesticCount: n((PATRIOT_PAC3 * 100) / PELL_GRANT),
     domesticCostPer: PELL_GRANT,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -315,7 +317,7 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '🚀',
     warLabel: '850 Tomahawks Fired',
     warCost: TOMAHAWK * 850,
-    kicker: '17% of the entire US stockpile',
+    kicker: '17% of the entire US Tomahawk stockpile — this is the actual number fired',
     domesticEmoji: '🏫',
     domesticLabel: 'public schools that could be built',
     domesticCount: n((TOMAHAWK * 850) / SCHOOL),
@@ -349,7 +351,7 @@ export const ALL_CARDS: Card[] = [
     id: 'carrier-day-firefighters',
     category: 'daily',
     warEmoji: '⚓',
-    warLabel: '1 Aircraft Carrier per Day',
+    warLabel: 'Deploying 1 Aircraft Carrier per Day',
     warCost: CARRIER_DAY,
     // kicker removed — editorial filler
     domesticEmoji: '🚒',
@@ -491,7 +493,8 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '🚀',
     warLabel: '400+ Tomahawks (Week 1)',
     warCost: 400 * TOMAHAWK,
-    // kicker removed
+    separator: 'paid for by',
+    swapAccent: true,
     domesticEmoji: '💊',
     domesticLabel: 'clinical trials interrupted by NIH cuts',
     domesticCount: CLINICAL_TRIALS,
@@ -523,16 +526,15 @@ export const ALL_CARDS: Card[] = [
   },
 
   {
-    id: 'snap-cut-in-tomahawks',
+    id: 'snap-cut-vs-epic-fury',
     category: 'doge',
     warEmoji: '🛒',
-    warLabel: 'SNAP Cut — signed into law ($187B)',
+    warLabel: 'SNAP Cut — $187B over 10 years',
     warCost: SNAP_CUT,
-    kicker: 'signed July 4, 2025 — food stamps for 42 million people',
-    domesticEmoji: '🚀',
-    domesticLabel: 'Tomahawk missiles — that\'s $187B over 10 years',
-    domesticCount: n(SNAP_CUT / TOMAHAWK),
-    domesticCostPer: TOMAHAWK,
+    kicker: 'at current pace, the war costs this much in ~100 days',
+    domesticEmoji: '💣',
+    domesticLabel: 'days of Epic Fury at $1.88B/day to equal the SNAP cut',
+    domesticCount: '~100',
     sources: [
       { label: 'CBPP SNAP Analysis 2025', url: 'https://www.cbpp.org/research/food-assistance/snap-is-effective-and-efficient' },
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
@@ -570,10 +572,12 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '6 Days of Epic Fury',
     warCost: EPIC_FURY_6_DAYS,
+    separator: 'paid for by removing',
+    swapAccent: true,
     // no kicker — the numbers speak
     domesticEmoji: '🌀',
     domesticLabel: 'FEMA disaster reimbursements withheld from 45 states',
-    domesticCount: `$${(FEMA_WITHHELD / 1_000_000_000).toFixed(1)}B`,
+    domesticCount: `−$${(FEMA_WITHHELD / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
@@ -586,10 +590,12 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '~4 Hours of Epic Fury',
     warCost: CFPB_CUT,
-    kicker: 'CFPB returned $21B to scammed consumers on a $339M budget. That budget? Gone.',
+    kicker: 'the CFPB returned $21B to scammed consumers. It cost $339M/year to run. Gone.',
+    separator: 'that\'s the same as',
+    swapAccent: true,
     domesticEmoji: '🏦',
-    domesticLabel: 'CFPB annual budget — returned $21B to scammed consumers, now gutted',
-    domesticCount: '$339M',
+    domesticLabel: 'CFPB annual budget — 90% of staff fired',
+    domesticCount: '−$339M',
     sources: [
       { label: 'CBS News CFPB Cuts 2025', url: 'https://www.cbsnews.com/news/trump-administration-cutting-nearly-90-percent-consumer-financial-protection-bureau/' },
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
@@ -603,10 +609,11 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '💥',
     warLabel: '15 Hours of Epic Fury',
     warCost: n(EPIC_FURY_PER_DAY * (15 / 24)),
-    // kicker removed — card speaks for itself
+    separator: 'this was the actual cut',
+    swapAccent: true,
     domesticEmoji: '🌾',
     domesticLabel: 'USDA local food programs — fresh food to schools and food banks, gone',
-    domesticCount: `$${(USDA_LOCAL_FOOD / 1_000_000_000).toFixed(1)}B`,
+    domesticCount: `−$${(USDA_LOCAL_FOOD / 1_000_000_000).toFixed(1)}B`,
     sources: [
       { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
       { label: 'CNBC USDA Cuts 2025', url: 'https://www.cnbc.com/2025/03/11/usda-cuts-over-1-billion-in-funding-for-schools-local-food-purchases.html' },
@@ -614,29 +621,7 @@ export const ALL_CARDS: Card[] = [
   },
 
 
-  // ════════════════════════════════════════════════════════════════
-  // ── SCOREBOARD CARDS — split screen comparisons ────────────────
-  // ════════════════════════════════════════════════════════════════
-
-  // --- War spending vs Trump budget cuts (enacted/exec action only) ---
-
-  {
-    id: 'score-war-vs-fema',
-    category: 'campaign',
-    cardStyle: 'scoreboard',
-    favorite: true,
-    warEmoji: '💣',
-    warLabel: '6 Days of Epic Fury',
-    warCost: EPIC_FURY_6_DAYS,
-    // kicker removed
-    domesticEmoji: '🌀',
-    domesticLabel: 'FEMA disaster reimbursements — withheld from 45 states',
-    domesticCount: `$${(FEMA_WITHHELD / 1_000_000_000).toFixed(1)}B withheld`,
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
-    ],
-  },
+  // REMOVED: score-war-vs-fema — per user request
 
 
   // ════════════════════════════════════════════════════════════════
@@ -725,22 +710,7 @@ export const ALL_CARDS: Card[] = [
     ],
   },
 
-  {
-    id: 'quote-fema-canceled',
-    category: 'doge',
-    cardStyle: 'quote',
-    favorite: true,
-    warEmoji: '🌀',
-    warLabel: 'Quote',
-    warCost: FEMA_WITHHELD,
-    domesticEmoji: '💣',
-    domesticLabel: 'FEMA disaster reimbursements to 45 states: withheld. Tomahawk missiles to Iran: 850. Priorities.',
-    domesticCount: '',
-    sources: [
-      { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/articles/fema-canceled-11b-in-disaster-payments-to-states/' },
-      { label: 'Stars & Stripes Mar 2026', url: 'https://www.stripes.com/' },
-    ],
-  },
+  // REMOVED: quote-fema-canceled — per user request
 
   // ════════════════════════════════════════════════════════════════
   // ── NOTIFICATION CARD ─────────────────────────────────────────

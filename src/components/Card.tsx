@@ -83,9 +83,9 @@ const ACCENT_PAIRS = [
 // Separator phrases — rotate for variety
 const SEPARATORS = [
   'or, hear me out',
-  'alternatively',
+  'meanwhile, this would fund',
   'just saying',
-  'meanwhile, on earth',
+  'meanwhile, this would fund',
   'or we could have had',
   'for that same price',
 ];
@@ -103,8 +103,9 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
 
-  const accent = ACCENT_PAIRS[index % ACCENT_PAIRS.length];
-  const separator = SEPARATORS[index % SEPARATORS.length];
+  const rawAccent = ACCENT_PAIRS[index % ACCENT_PAIRS.length];
+  const accent = card.swapAccent ? { war: rawAccent.domestic, domestic: rawAccent.war } : rawAccent;
+  const separator = card.separator || SEPARATORS[index % SEPARATORS.length];
 
   // Deterministic rotation per index for highlighter effect
   const warRotate = (index % 2 === 0) ? -0.8 : 0.6;
