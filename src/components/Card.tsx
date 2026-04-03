@@ -1877,7 +1877,7 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
             </p>
             {alts.map((alt, i) => (
               <p key={i} style={{ fontSize: 10, color: '#007185', marginBottom: 3, lineHeight: 1.4 }}>
-                {alt.emoji} {formatCount(card.domesticCount)} {alt.label} — {alt.cost}
+                {alt.emoji} {alt.label} — {alt.cost}
               </p>
             ))}
           </div>

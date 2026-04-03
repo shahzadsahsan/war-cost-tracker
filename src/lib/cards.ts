@@ -811,9 +811,9 @@ export const ALL_CARDS: Card[] = [
     productSpecs: 'Mach 0.75 · 1,000-mile range · GPS/INS guided · Single use (by design) · 3,500 lbs',
     recentPurchases: '850 purchased in past 96 hours',
     alternatives: [
-      { emoji: '💉', label: 'childhood vaccines', cost: '$65 each' },
-      { emoji: '🍎', label: 'school lunches', cost: '$4.01 each' },
-      { emoji: '👩‍🏫', label: 'teacher salaries (1 yr)', cost: '$65K each' },
+      { emoji: '💉', label: `${n(TOMAHAWK / VACCINE_CHILD).toLocaleString()} childhood vaccines`, cost: '$65 each' },
+      { emoji: '🍎', label: `${n(TOMAHAWK / SCHOOL_LUNCH).toLocaleString()} school lunches`, cost: '$4.01 each' },
+      { emoji: '👩‍🏫', label: `${n(TOMAHAWK / TEACHER).toLocaleString()} teacher salaries (1 yr)`, cost: '$65K each' },
     ],
     sources: [
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
@@ -831,55 +831,9 @@ export const ALL_CARDS: Card[] = [
   // ── TIMELINE — what happened on the same days ─────────────────
   // ════════════════════════════════════════════════════════════════
 
-  {
-    id: 'timeline-week1',
-    category: 'campaign',
-    cardStyle: 'timeline',
-    favorite: true,
-    warEmoji: '📅',
-    warLabel: 'Week 1 of Operation Epic Fury',
-    warCost: EPIC_FURY_6_DAYS,
-    domesticEmoji: '✂️',
-    domesticLabel: 'what got cut in the same period',
-    domesticCount: '',
-    timelineEvents: [
-      { date: 'Feb 28', warEvent: 'First strike — 400+ Tomahawks launched ($880M)', domesticEvent: 'NIH grants frozen — 2,291 grants ($2.45B)' },
-      { date: 'Mar 1', warEvent: 'THAAD interceptors deployed ($1.17B)', domesticEvent: 'USDA local food programs canceled ($1.16B)' },
-      { date: 'Mar 3', warEvent: 'Carrier strike group at $6.5M/day', domesticEvent: 'CFPB gutted — 90% of staff fired ($339M)' },
-      { date: 'Mar 5', warEvent: 'Day 6 total: $11.3B spent', domesticEvent: 'FEMA withholding $10.9B from 45 states' },
-    ],
-    sources: [
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-      { label: 'Various (see individual cards)', url: '' },
-    ],
-  },
+  // REMOVED: timeline-week1 — per user request
 
-  // ════════════════════════════════════════════════════════════════
-  // ── STACKED BAR — what one missile buys ───────────────────────
-  // ════════════════════════════════════════════════════════════════
-
-  {
-    id: 'stacked-tomahawk',
-    category: 'weapon',
-    cardStyle: 'stacked',
-    favorite: true,
-    warEmoji: '🚀',
-    warLabel: '1 Tomahawk Missile',
-    warCost: TOMAHAWK,
-    domesticEmoji: '📊',
-    domesticLabel: 'domestic alternatives',
-    domesticCount: '',
-    // 34% vaccines + 33% SNAP + remainder lunches ≈ $2.2M
-    stackedItems: [
-      { label: 'Vaccines', count: n(TOMAHAWK * 0.34 / VACCINE_CHILD), color: '#4ecdc4', unitCost: VACCINE_CHILD },
-      { label: 'School lunches', count: n((TOMAHAWK - n(TOMAHAWK * 0.34 / VACCINE_CHILD) * VACCINE_CHILD - n(TOMAHAWK * 0.33 / SNAP_PERSON_YR) * SNAP_PERSON_YR) / SCHOOL_LUNCH), color: '#45b7aa', unitCost: SCHOOL_LUNCH },
-      { label: 'Families fed (SNAP, 1yr)', count: n(TOMAHAWK * 0.33 / SNAP_PERSON_YR), color: '#e67e22', unitCost: SNAP_PERSON_YR },
-    ],
-    sources: [
-      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
-      { label: 'Various federal sources', url: '' },
-    ],
-  },
+  // REMOVED: stacked-tomahawk — confusing split framing
 
   // ════════════════════════════════════════════════════════════════
   // ── BEFORE/AFTER — what changed ───────────────────────────────
