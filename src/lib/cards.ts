@@ -759,9 +759,8 @@ export const ALL_CARDS: Card[] = [
     domesticCount: n(TOMAHAWK / SCHOOL_LUNCH),
     domesticCostPer: SCHOOL_LUNCH,
     notifications: [
-      { app: 'DEPT. OF DEFENSE', emoji: '🏛', message: 'Deposited **$2,200,000** into Raytheon account ending in ••4501', ago: 'now' },
+      { app: 'DEPT. OF DEFENSE', emoji: '🏛', message: 'Deposited **$2,200,000** into Raytheon account ending in ••4501\n\nmemo: Tomahawk Delivery', ago: 'now' },
       { app: 'SCHOOL LUNCH PROGRAM', emoji: '🍎', message: 'Reminder: **548,628 meals** will not be served today due to funding', ago: '2m' },
-      { app: 'U.S. TREASURY', emoji: '💸', message: 'Your household\'s share: **$0.02**', ago: '5m' },
     ],
     sources: [
       { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },

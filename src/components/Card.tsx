@@ -9,9 +9,9 @@ function buildCaption(card: Card): string {
   const cost = formatDollars(card.warCost);
   // Build a punchy one-liner
   if (card.cardStyle === 'quote') {
-    return `${card.domesticLabel}\n\nthisdayinmissiles.com/card/${card.id}`;
+    return `${card.domesticLabel}\n\nmissilelago.com/card/${card.id}`;
   }
-  return `${card.warLabel}: ${cost}. That's ${count} ${card.domesticLabel}.\n\nSource: thisdayinmissiles.com/card/${card.id}`;
+  return `${card.warLabel}: ${cost}. That's ${count} ${card.domesticLabel}.\n\nSource: missilelago.com/card/${card.id}`;
 }
 
 async function nativeShare(card: Card, setCopied: (v: boolean) => void) {
@@ -130,7 +130,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
       });
       const link = document.createElement('a');
       const slug = card.id.slice(0, 20);
-      link.download = `thisDayInMissiles-${slug}.jpg`;
+      link.download = `missilelago-${slug}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) {
@@ -306,7 +306,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
             color: '#999',
             letterSpacing: '0.1em',
           }}>
-            thisdayinmissiles.com
+            missilelago.com
           </p>
         </div>
       </div>
@@ -643,7 +643,7 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
             color: '#CCC',
             letterSpacing: '0.1em',
           }}>
-            thisdayinmissiles.com
+            missilelago.com
           </p>
         </div>
       </div>
@@ -703,7 +703,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -853,7 +853,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
           letterSpacing: '0.08em',
           borderTop: '1px solid #E5E5E5',
         }}>
-          thisdayinmissiles.com
+          missilelago.com
         </div>
       </div>
 
@@ -894,7 +894,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FEFEF8', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -994,7 +994,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
           textAlign: 'center', fontSize: 10, color: '#BBB', marginTop: 16,
           fontFamily: "'IBM Plex Mono', monospace",
         }}>
-          THANK YOU FOR YOUR TAX DOLLARS · thisdayinmissiles.com
+          THANK YOU FOR YOUR TAX DOLLARS · missilelago.com
         </div>
       </div>
 
@@ -1035,7 +1035,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1128,7 +1128,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
             fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#CCC',
             fontStyle: 'normal',
           }}>
-            thisdayinmissiles.com
+            missilelago.com
           </span>
         </div>
       </div>
@@ -1170,7 +1170,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFEF5', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1240,34 +1240,48 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
           <span>{formatDollars(card.warCost)}</span>
         </div>
 
-        {/* COMP'D — the punchline */}
+        {/* COMP'D header */}
         <div style={{
-          display: 'flex', justifyContent: 'space-between',
           fontFamily: "'DM Serif Display', Georgia, serif",
-          fontSize: 22, color: '#C0392B',
-          margin: '2px 0',
+          fontSize: 18, color: '#C0392B',
+          margin: '4px 0 6px',
         }}>
-          <span>Comp'd</span>
-          <span>−{formatDollars(card.warCost)}</span>
+          Comp&apos;d
         </div>
 
-        <div style={{ borderTop: '2px solid #C9A84C', margin: '6px 0 4px' }} />
+        {/* Comp line items — struck through */}
+        {card.compItems?.map((item, i) => (
+          <div key={i} style={{
+            display: 'flex', justifyContent: 'space-between',
+            fontFamily: "'Newsreader', Georgia, serif",
+            fontSize: 14, color: '#C0392B',
+            margin: '3px 0',
+            textDecoration: 'line-through',
+            textDecorationColor: '#C0392B',
+            opacity: 0.8,
+          }}>
+            <span>{item.name}</span>
+            <span>−{item.cost}</span>
+          </div>
+        ))}
+
+        <div style={{ borderTop: '2px solid #C9A84C', margin: '8px 0 4px' }} />
 
         {/* Balance due: $0.00 */}
         <div style={{
           display: 'flex', justifyContent: 'space-between',
           fontFamily: "'DM Serif Display', Georgia, serif",
           fontSize: 26, color: '#1A1A1A',
-          margin: '2px 0 8px',
+          margin: '2px 0 4px',
         }}>
           <span>Balance</span>
           <span>$0.00</span>
         </div>
 
-        {/* What was cut to pay for it */}
+        {/* Footer note */}
         <div style={{
           fontFamily: "'Newsreader', Georgia, serif",
-          fontSize: 12, color: '#999',
+          fontSize: 11, color: '#999',
           textAlign: 'center',
           lineHeight: 1.5,
           fontStyle: 'italic',
@@ -1280,7 +1294,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 10, color: '#C9A84C', marginTop: 8, letterSpacing: '0.15em',
         }}>
-          thisdayinmissiles.com
+          missilelago.com
         </div>
       </div>
 
@@ -1321,7 +1335,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1398,7 +1412,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
             color: '#CCC',
             letterSpacing: '0.1em',
           }}>
-            thisdayinmissiles.com
+            missilelago.com
           </p>
         </div>
       </div>
@@ -1440,7 +1454,7 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#0a0a0a', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1459,11 +1473,18 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
   const timeStr = now.toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: false });
 
   function renderMsg(msg: string) {
-    return msg.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
-      part.startsWith('**') && part.endsWith('**')
-        ? <strong key={i} style={{ color: '#fff' }}>{part.slice(2, -2)}</strong>
-        : <span key={i}>{part}</span>
-    );
+    // Split on double newlines first (for memo lines)
+    const lines = msg.split('\n\n');
+    return lines.map((line, li) => {
+      const parts = line.split(/(\*\*[^*]+\*\*)/).map((part, i) =>
+        part.startsWith('**') && part.endsWith('**')
+          ? <strong key={i} style={{ color: '#fff' }}>{part.slice(2, -2)}</strong>
+          : <span key={i}>{part}</span>
+      );
+      if (li === 0) return <span key={li}>{parts}</span>;
+      // Subsequent lines rendered as smaller memo text
+      return <span key={li} style={{ display: 'block', marginTop: 4, fontSize: 10, color: 'rgba(255,255,255,0.4)', fontFamily: "'IBM Plex Mono', monospace", letterSpacing: '0.05em' }}>{parts}</span>;
+    });
   }
 
   return (
@@ -1541,7 +1562,7 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
         }}>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 10, color: 'rgba(255,255,255,0.2)',
+            fontSize: 10, color: 'rgba(100,160,255,0.5)',
             letterSpacing: '0.15em',
           }}>THAT WAS ONE MISSILE</p>
         </div>
@@ -1549,8 +1570,14 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 9, color: 'rgba(255,255,255,0.15)',
           textAlign: 'center', letterSpacing: '0.15em',
-          marginTop: 8,
-        }}>thisdayinmissiles.com</p>
+          marginTop: 6,
+        }}>missilelago.com</p>
+        <p style={{
+          fontFamily: "'IBM Plex Mono', monospace",
+          fontSize: 7, color: 'rgba(255,255,255,0.1)',
+          textAlign: 'center', letterSpacing: '0.08em',
+          marginTop: 2,
+        }}>Parody. Not a real notification.</p>
       </div>
 
       <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
@@ -1605,7 +1632,7 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#0a0a0a', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1625,9 +1652,9 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
 
   // Three alternative comparisons
   const alts = [
-    { count: altCount.toLocaleString(), label: card.domesticLabel, opacity: 1 },
-    { count: `${(totalCost / 0.50 / 1e9).toFixed(1)}B`, label: 'meals for people in food crisis', opacity: 0.6 },
-    { count: Math.floor(totalCost / 100_000).toLocaleString(), label: 'affordable homes built', opacity: 0.4 },
+    { count: altCount.toLocaleString(), label: card.domesticLabel },
+    { count: `${(totalCost / 0.50 / 1e9).toFixed(1)}B`, label: 'meals for people in food crisis' },
+    { count: Math.floor(totalCost / 100_000).toLocaleString(), label: 'affordable homes built' },
   ];
 
   // Blinking dot animation
@@ -1702,17 +1729,17 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
         }}>That same money could be</p>
 
         {alts.map((alt, i) => (
-          <div key={i} style={{ marginBottom: i < alts.length - 1 ? 16 : 0, opacity: alt.opacity }}>
+          <div key={i} style={{ marginBottom: i < alts.length - 1 ? 16 : 0 }}>
             <p style={{
               fontFamily: "'DM Serif Display', Georgia, serif",
               fontSize: i === 0 ? 48 : 34, color: '#4ecdc4',
               letterSpacing: '-0.03em', lineHeight: 1,
-              textShadow: `0 0 30px rgba(78,205,196,${0.2 * alt.opacity})`,
+              textShadow: '0 0 30px rgba(78,205,196,0.2)',
               marginBottom: 2,
             }}>{alt.count}</p>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 10, color: '#444',
+              fontSize: 10, color: '#666',
               letterSpacing: '0.06em',
             }}>{alt.label}</p>
           </div>
@@ -1723,7 +1750,7 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 8, color: '#333',
           letterSpacing: '0.15em', marginTop: 'auto', paddingTop: 12,
-        }}>thisdayinmissiles.com</p>
+        }}>missilelago.com</p>
       </div>
 
       <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
@@ -1763,7 +1790,7 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1903,7 +1930,7 @@ export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -1912,120 +1939,131 @@ export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
-  // Build 100-cell grid from segments
   const segments = card.waffleSegments || [
     { label: 'Military', cells: 60, color: '#ff4444' },
     { label: 'Everything else', cells: 40, color: '#4ecdc4' },
   ];
-  const cells: { color: string; label: string }[] = [];
-  for (const seg of segments) {
-    for (let i = 0; i < seg.cells; i++) {
-      cells.push({ color: seg.color, label: seg.label });
-    }
-  }
-  // Pad to 100
-  while (cells.length < 100) cells.push({ color: '#f0f0f0', label: '' });
+
+  // Split: first segment = war (top), rest = cuts (bottom)
+  const warSegment = segments[0];
+  const cutSegments = segments.slice(1);
+  const totalCells = segments.reduce((sum, s) => sum + s.cells, 0);
+
+  const mono = "'IBM Plex Mono', monospace";
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: 400, minHeight: 520,
         background: '#FFFFFF',
         borderRadius: 28,
-        padding: '24px 24px 20px',
+        padding: '22px 24px 18px',
         display: 'flex', flexDirection: 'column',
         boxShadow: '0 20px 40px -10px rgba(0,0,0,0.1)',
         overflow: 'hidden',
       }}>
         {/* Header */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 12 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 }}>
           <p style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 10, fontWeight: 600,
+            fontFamily: mono, fontSize: 9, fontWeight: 600,
             letterSpacing: '0.15em', textTransform: 'uppercase',
-            color: '#999',
-          }}>100 SQUARES. 100% OF THE MONEY.</p>
+            color: '#999', margin: 0,
+          }}>WHAT WENT UP. WHAT GOT CUT.</p>
           <p style={{
-            fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 10, color: '#CCC',
+            fontFamily: mono, fontSize: 10, color: '#CCC', margin: 0,
           }}>{index + 1}/{total}</p>
         </div>
 
-        {/* 10x10 Grid */}
-        <div style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(10, 1fr)',
-          gap: 3,
-          marginBottom: 14,
-        }}>
-          {cells.slice(0, 100).map((cell, i) => (
-            <div key={i} style={{
-              aspectRatio: '1',
-              borderRadius: 4,
-              background: cell.color,
-              opacity: 0.85,
-              transition: 'opacity 0.2s',
-            }} />
-          ))}
-        </div>
-
-        {/* Legend */}
-        <div style={{
-          display: 'flex', flexWrap: 'wrap', gap: 6,
-          marginBottom: 8,
-        }}>
-          {segments.map((seg, i) => (
-            <div key={i} style={{
-              display: 'flex', alignItems: 'center', gap: 4,
-            }}>
-              <div style={{
-                width: 8, height: 8, borderRadius: 2,
-                background: seg.color, opacity: 0.85,
-              }} />
-              <span style={{
-                fontFamily: "'IBM Plex Mono', monospace",
-                fontSize: 8, color: '#777',
-              }}>{seg.label} ({seg.cells}%)</span>
-            </div>
-          ))}
-        </div>
-
-        {/* Kicker */}
+        {/* LAUNCHED — war bar */}
         <p style={{
-          fontFamily: "'Newsreader', Georgia, serif",
-          fontSize: 14, color: '#555',
-          fontStyle: 'italic', lineHeight: 1.4,
-          marginBottom: 8, flex: 1,
+          fontFamily: mono, fontSize: 8, fontWeight: 600,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: '#c0392b', margin: '0 0 6px',
+        }}>LAUNCHED</p>
+        <div style={{
+          width: '100%',
+          background: warSegment.color,
+          borderRadius: 6,
+          padding: '12px 14px',
+          marginBottom: 6,
         }}>
-          Same money. Different squares. Your call.
-        </p>
+          <span style={{
+            fontFamily: mono, fontSize: 10, fontWeight: 700,
+            color: '#fff', lineHeight: 1.3,
+          }}>{warSegment.label}</span>
+        </div>
+
+        {/* DIVIDER — balance line */}
+        <div style={{
+          display: 'flex', alignItems: 'center', gap: 8,
+          margin: '4px 0 8px',
+        }}>
+          <div style={{ flex: 1, height: 1, background: '#DDD' }} />
+          <span style={{
+            fontFamily: mono, fontSize: 9, fontWeight: 700,
+            color: '#BBB', letterSpacing: '0.2em',
+          }}>=</span>
+          <div style={{ flex: 1, height: 1, background: '#DDD' }} />
+        </div>
+
+        {/* ALREADY CUT — stacked bars, scaled relative to largest segment */}
+        <p style={{
+          fontFamily: mono, fontSize: 8, fontWeight: 600,
+          letterSpacing: '0.12em', textTransform: 'uppercase',
+          color: '#888', margin: '0 0 6px',
+        }}>ALREADY CUT</p>
+        {(() => {
+          const maxCells = Math.max(...cutSegments.map(s => s.cells));
+          return (
+            <div style={{
+              display: 'flex', flexDirection: 'column', gap: 4,
+              marginBottom: 8, flex: 1,
+            }}>
+              {cutSegments.map((seg, i) => (
+                <div key={i} style={{
+                  width: `${Math.max(20, (seg.cells / maxCells) * 100)}%`,
+                  background: seg.color,
+                  borderRadius: 6,
+                  padding: '10px 14px',
+                  display: 'flex', alignItems: 'center',
+                }}>
+                  <span style={{
+                    fontFamily: mono, fontSize: 9, fontWeight: 700,
+                    color: '#fff', lineHeight: 1.3,
+                    whiteSpace: 'nowrap',
+                  }}>{seg.label}</span>
+                </div>
+              ))}
+            </div>
+          );
+        })()}
 
         {/* Footer */}
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px solid #f0f0f0', paddingTop: 8 }}>
           <p onClick={onSourcesClick} style={{
-            fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+            fontFamily: mono, fontSize: 10, margin: 0,
             color: onSourcesClick ? '#777' : '#999',
             cursor: onSourcesClick ? 'pointer' : 'default',
             textDecoration: onSourcesClick ? 'underline' : 'none',
             textDecorationColor: '#DDD', textUnderlineOffset: '3px',
           }}>{card.sources.slice(0, 2).map(s => s.label).join(' · ')}</p>
           <p style={{
-            fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+            fontFamily: mono, fontSize: 10, margin: 0,
             color: '#CCC', letterSpacing: '0.1em',
-          }}>thisdayinmissiles.com</p>
+          }}>missilelago.com</p>
         </div>
       </div>
 
       <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
         <button onClick={downloadCard} disabled={copying} style={{
-          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          flex: 1, fontFamily: mono, fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>{copying ? 'Generating...' : '\u2193 Download'}</button>
         <button onClick={shareLink} style={{
-          flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
+          flex: 1, fontFamily: mono, fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           background: copied ? '#4ECDC4' : '#FFFFFF', color: copied ? '#FFF' : '#1A1A1A',
           border: '1px solid #E5E5E5', borderRadius: 8, padding: '10px 16px', cursor: 'pointer',
@@ -2049,7 +2087,7 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -2077,7 +2115,7 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 10, fontWeight: 600,
             letterSpacing: '0.12em', textTransform: 'uppercase', color: '#999',
-          }}>THE SAME WEEK</p>
+          }}>WEEK 1 — WHAT WAS ALREADY GONE</p>
           <p style={{ fontFamily: "'IBM Plex Mono', monospace", fontSize: 10, color: '#CCC' }}>{index + 1}/{total}</p>
         </div>
 
@@ -2096,7 +2134,7 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 8, fontWeight: 700, letterSpacing: '0.2em',
               textTransform: 'uppercase', color: '#2c3e50',
-            }}>CUT</span>
+            }}>ALREADY CUT</span>
           </div>
         </div>
 
@@ -2172,7 +2210,7 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
             color: '#CCC', letterSpacing: '0.1em',
-          }}>thisdayinmissiles.com</p>
+          }}>missilelago.com</p>
         </div>
       </div>
 
@@ -2209,7 +2247,7 @@ export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -2312,7 +2350,7 @@ export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
             color: '#CCC', letterSpacing: '0.1em',
-          }}>thisdayinmissiles.com</p>
+          }}>missilelago.com</p>
         </div>
       </div>
 
@@ -2349,7 +2387,7 @@ export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProp
       const html2canvas = (await import('html2canvas-pro')).default;
       const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
       const link = document.createElement('a');
-      link.download = `thisDayInMissiles-${card.id.slice(0, 20)}.jpg`;
+      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
       link.href = canvas.toDataURL('image/jpeg', 0.92);
       link.click();
     } catch (e) { console.error(e); }
@@ -2468,7 +2506,7 @@ export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProp
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
             color: '#CCC', letterSpacing: '0.1em',
-          }}>thisdayinmissiles.com</p>
+          }}>missilelago.com</p>
         </div>
       </div>
 
