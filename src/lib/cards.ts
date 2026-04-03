@@ -405,7 +405,7 @@ export const ALL_CARDS: Card[] = [
     warEmoji: '🎗️',
     warLabel: 'PEPFAR Frozen (~$3.5B disrupted)',
     warCost: 3_500_000_000,
-    kicker: 'wouldn\'t cover 2 days of bombing Iran',
+    kicker: 'credited with saving 25 million lives and 20.6 million on treatment right now',
     domesticEmoji: '💣',
     domesticLabel: 'days of Operation Epic Fury at $1.88B/day',
     domesticCount: '~2',
