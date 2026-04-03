@@ -505,20 +505,20 @@ export const ALL_CARDS: Card[] = [
 
 
   {
-    id: 'medicaid-cut-in-tomahawks',
+    id: 'medicaid-cut-vs-defense-growth',
     category: 'doge',
     favorite: true,
     warEmoji: '🏥',
-    warLabel: 'Medicaid Cut — signed into law ($911B)',
+    warLabel: 'Medicaid Cut ($911B over 10 years)',
     warCost: MEDICAID_CUT,
-    kicker: 'signed July 4, 2025 — 10M more uninsured by 2034',
-    domesticEmoji: '🚀',
-    domesticLabel: 'Tomahawk missiles — that\'s what $911B over 10 years buys',
-    domesticCount: n(MEDICAID_CUT / TOMAHAWK),
-    domesticCostPer: TOMAHAWK,
+    kicker: 'signed July 4, 2025. Same bill added $150B for the Pentagon. Defense budget now over $1 trillion.',
+    domesticEmoji: '🛡️',
+    domesticLabel: 'of the $1 trillion annual defense budget — that\'s what Medicaid lost over a decade',
+    domesticCount: '91%',
     sources: [
       { label: 'CBO Medicaid Spending Projections 2025', url: 'https://www.cbo.gov/topics/health-care/medicaid' },
-      { label: 'GAO Weapons Procurement FY2024', url: DOD_PROCUREMENT },
+      { label: 'Arms Control Association FY2026 Budget', url: 'https://www.armscontrol.org/act/2025-06/news/trump-proposes-trillion-dollar-defense-budget' },
+      { label: 'Breaking Defense Reconciliation 2025', url: 'https://breakingdefense.com/2025/04/150b-defense-boost-in-reconciliation-bill-to-immediately-go-towards-golden-dome-shipbuilding/' },
     ],
   },
 
@@ -826,35 +826,7 @@ export const ALL_CARDS: Card[] = [
   // ── WAFFLE CHART — your tax dollar, visualized ────────────────
   // ════════════════════════════════════════════════════════════════
 
-  {
-    id: 'waffle-epic-fury-budget',
-    category: 'campaign',
-    cardStyle: 'waffle',
-    favorite: true,
-    warEmoji: '📊',
-    warLabel: 'What Went Up vs. What Got Cut',
-    warCost: EPIC_FURY_6_DAYS,
-    domesticEmoji: '📉',
-    domesticLabel: 'budget cuts',
-    domesticCount: '',
-    // Proportional: $11.3B war vs $26.5B in near-term cuts (no 10yr projections)
-    // War: 11.3 / 37.8 * 100 ≈ 30 cells
-    // FEMA: 10.9 / 37.8 * 100 ≈ 29 cells
-    // Foreign Aid: 12.7 / 37.8 * 100 ≈ 34 cells
-    // NIH: 2.45 / 37.8 * 100 ≈ 6 cells
-    // CFPB: 0.339 / 37.8 * 100 ≈ 1 cell
-    waffleSegments: [
-      { label: '6 Days of Epic Fury — $11.3B', cells: 30, color: '#c0392b' },
-      { label: 'Foreign Aid Rescinded — $12.7B', cells: 34, color: '#3498db' },
-      { label: 'FEMA Withheld — $10.9B', cells: 29, color: '#95a5a6' },
-      { label: 'NIH Grants Frozen — $2.45B', cells: 6, color: '#4ecdc4' },
-      { label: 'CFPB Gutted — $339M', cells: 1, color: '#2ecc71' },
-    ],
-    sources: [
-      { label: 'CBO Budget Analysis 2025', url: 'https://www.cbo.gov/' },
-      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
-    ],
-  },
+  // REMOVED: waffle-epic-fury-budget — cut per user request
 
   // ════════════════════════════════════════════════════════════════
   // ── TIMELINE — what happened on the same days ─────────────────
