@@ -14,7 +14,7 @@
       "title": "Iran Fires 180+ Ballistic Missiles at Israel",
       "description": "Operation True Promise II. US forces fire interceptors alongside Israeli defense. Stockpile depletion begins.",
       "costNote": "US interceptor costs: $200-400M",
-      "cumulativeCost": 17480000000,
+      "cumulativeCost": 17830000000,
       "severity": "major",
       "sources": ["NPR", "Al Jazeera"]
     },
@@ -23,70 +23,79 @@
       "title": "FY2025 Military Financing: $3.3B for Israel",
       "description": "Annual baseline under US-Israel MOU. Plus $450M for offshore procurement and missile defense.",
       "costNote": "FY2025 FMF: $3.3B + $450M",
-      "cumulativeCost": 18350000000,
+      "cumulativeCost": 21130000000,
       "severity": "notable",
       "sources": ["CRS Report RL33222"]
     },
     {
       "date": "2025-03-15",
       "title": "Operation Rough Rider: US Strikes Houthis in Yemen",
-      "description": "Sustained air campaign against Iranian-backed Houthi infrastructure disrupting global shipping.",
-      "costNote": "Est. $1.5-2.5B",
-      "cumulativeCost": 19850000000,
+      "description": "52 days, 1,100+ strikes on Houthi targets. Ended May 5 with Houthi ceasefire agreement.",
+      "costNote": "Est. $1.5B total campaign",
+      "cumulativeCost": 22630000000,
       "severity": "notable",
-      "sources": ["CSIS", "Breaking Defense"]
+      "sources": ["USNI News", "NYT", "CTC West Point"]
     },
     {
       "date": "2025-06-13",
       "title": "Twelve-Day War Begins",
-      "description": "Israel strikes Iranian nuclear sites. Iran retaliates with 550+ missiles and 1,000+ drones. US depletes 14% of THAAD stockpile (92 interceptors at $12.7M each).",
-      "costNote": "THAAD alone: $1.17B. Total US air defense: $2.7-4.7B",
-      "cumulativeCost": 25350000000,
+      "description": "Israel strikes Iranian nuclear sites. Iran retaliates with 550+ missiles and 1,000+ drones. US depletes 14% of THAAD stockpile (92 interceptors at $12.77M each) plus 45 SM-3.",
+      "costNote": "THAAD: $1.17B. Total US air defense: $3.5B (JINSA)",
+      "cumulativeCost": 26130000000,
       "severity": "critical",
-      "sources": ["JINSA", "Wikipedia: Twelve-Day War"]
+      "sources": ["JINSA Jul 2025", "Wikipedia: Twelve-Day War"]
     },
     {
       "date": "2025-06-22",
-      "title": "Operation Midnight Hammer: First US Strikes on Iranian Nuclear Sites",
-      "description": "Seven B-2 bombers from Diego Garcia carry GBU-57 MOPs. Simultaneous Tomahawk launches target Fordow, Natanz, Isfahan.",
-      "costNote": "Day-1 estimate: $150-300M+",
-      "cumulativeCost": 25500000000,
+      "title": "Operation Midnight Hammer: US Strikes Iranian Nuclear Sites",
+      "description": "Seven B-2 bombers from Diego Garcia carry 14 GBU-57 MOPs. Submarine-launched Tomahawks target Fordow, Natanz, Isfahan.",
+      "costNote": "Revised: ~$200M (was $400M)",
+      "cumulativeCost": 26330000000,
       "severity": "critical",
-      "sources": ["CSIS", "USAF B-2 Fact Sheet"]
+      "sources": ["CRS IN12571", "CenterSquare", "CSIS"]
+    },
+    {
+      "date": "2025-07-01",
+      "title": "Theater Force Presence: 2 CSG Rotations",
+      "description": "Sustained naval presence in Gulf/Arabian Sea. Combined CSG ops at ~$13M/day through late January 2026.",
+      "costNote": "$2B over 7 months",
+      "cumulativeCost": 28330000000,
+      "severity": "notable",
+      "sources": ["USNI News", "DoD"]
     },
     {
       "date": "2025-09-27",
       "title": "UN Sanctions Snapback on Iran",
       "description": "UK, France, Germany invoke JCPOA snapback. US maintains 2 carrier strike groups at ~$13M/day.",
       "costNote": "Theater baseline: $17-30M/day",
-      "cumulativeCost": 27350000000,
+      "cumulativeCost": 28830000000,
       "severity": "notable",
       "sources": ["US State Dept", "EU Council"]
     },
     {
       "date": "2026-01-29",
       "title": "Largest US Naval Buildup Since 2003",
-      "description": "2 carrier strike groups repositioned. Combined cost: ~$13M/day in theater operations.",
-      "costNote": "2 CSG daily: ~$13M",
-      "cumulativeCost": 30850000000,
+      "description": "3 carrier strike groups repositioned (Lincoln, Ford, Bush). Combined cost: ~$19.5M/day in theater ops.",
+      "costNote": "3 CSG daily: ~$19.5M",
+      "cumulativeCost": 29330000000,
       "severity": "notable",
-      "sources": ["USNI News"]
+      "sources": ["USNI News", "Atlantic Council"]
     },
     {
       "date": "2026-02-28",
-      "title": "Operation Epic Fury: 1,000+ Iranian Targets Hit in 24 Hours",
+      "title": "Operation Epic Fury Begins: 1,000+ Iranian Targets Hit in 24 Hours",
       "description": "US and Israeli forces launch massive strikes. B-2 bombers, Tomahawks, HIMARS, F-35Cs. Supreme Leader Khamenei killed. Three US service members killed.",
-      "costNote": "Day-1 munitions: $1-2B. Ongoing: ~$200M/day",
-      "cumulativeCost": 32050000000,
+      "costNote": "Day-1 munitions: $1-2B. Initial rate: $500-900M/day",
+      "cumulativeCost": 30500000000,
       "severity": "critical",
-      "sources": ["USNI News", "Pentagon"]
+      "sources": ["USNI News", "Pentagon", "CSIS"]
     },
     {
       "date": "2026-03-01",
       "title": "6 US Service Members Killed in Kuwait",
       "description": "Iranian drone strike on Port Shuaiba kills 6 Army Reservists from 103rd Sustainment Command (Des Moines, Iowa). 18 wounded.",
-      "costNote": "2-day operational cost: $2-4B cumulative",
-      "cumulativeCost": 32900000000,
+      "costNote": "Day-2 cumulative ops: ~$2B",
+      "cumulativeCost": 31500000000,
       "severity": "critical",
       "sources": ["CBS News", "NPR", "CNN"]
     },
@@ -95,18 +104,72 @@
       "title": "Friendly Fire: Kuwait Downs 3 US F-15s",
       "description": "Kuwaiti air defense shoots down 3 F-15Es in friendly fire. All 6 aircrew recovered. Hezbollah opens third front on Israel's northern border.",
       "costNote": "3 F-15E: ~$93M original / ~$282M replacement",
-      "cumulativeCost": 33850000000,
+      "cumulativeCost": 32500000000,
       "severity": "major",
       "sources": ["Air & Space Forces"]
     },
     {
       "date": "2026-03-04",
-      "title": "Iran Destroys ~$1.9B in US Infrastructure",
-      "description": "Satellite imagery reveals Iranian strikes hit AN/FPS-132 radar ($1.1B), two AN/TPY-2 THAAD radars (~$500M each), SATCOM terminals across 5 Gulf states.",
-      "costNote": "Total equipment losses: ~$1.9B",
-      "cumulativeCost": 35730000000,
+      "title": "Iran Destroys Key US Radar Infrastructure",
+      "description": "Satellite imagery confirms Iranian strikes hit AN/FPS-132 early warning radar at Al Udeid (~$1.1B) and 4 AN/TPY-2 THAAD radars across UAE, Jordan, Saudi Arabia, Bahrain (~$485M replacement each). 3-year replacement timeline per system.",
+      "costNote": "Radar losses: ~$2.0B",
+      "cumulativeCost": 35000000000,
       "severity": "critical",
-      "sources": ["NYT Satellite Imagery", "Defence Security Asia", "Stars & Stripes"]
+      "sources": ["NYT Satellite Imagery", "Defence Security Asia", "Bloomberg", "CSIS"]
+    },
+    {
+      "date": "2026-03-15",
+      "title": "CSIS Day-12 Cost Update: Epic Fury at $16.5B",
+      "description": "CSIS (Cancian) updates Epic Fury cost estimate: $11.3B at day 6, $16.5B at day 12. 319 Tomahawks expended in first 6 days alone — 10% of US stockpile.",
+      "costNote": "~$500M/day average burn",
+      "cumulativeCost": 41500000000,
+      "severity": "notable",
+      "sources": ["CSIS Mar 2026", "Military Times"]
+    },
+    {
+      "date": "2026-03-27",
+      "title": "USS Ford Damaged + E-3 AWACS Hit at Prince Sultan AB",
+      "description": "USS Gerald R. Ford sustains combat damage plus laundry-room fire. E-3 Sentry AWACS badly damaged at Prince Sultan Air Base (Saudi Arabia). Replacement cost of E-3 exceeds $700M.",
+      "costNote": "Equipment losses: ~$1.0B",
+      "cumulativeCost": 47000000000,
+      "severity": "critical",
+      "sources": ["Atlantic Council", "Irish Times"]
+    },
+    {
+      "date": "2026-04-07",
+      "title": "Pentagon Requests $200B Supplemental",
+      "description": "Defense Secretary Hegseth signals request could grow. Congress has not authorized or meaningfully debated. AEI estimates 5-week campaign cost at $22.3–31B; CSIS cites ~$500M/day average burn.",
+      "costNote": "Not yet appropriated — not counted in tracker",
+      "cumulativeCost": 55000000000,
+      "severity": "notable",
+      "sources": ["The Hill", "AEI", "Irish Times"]
+    },
+    {
+      "date": "2026-04-08",
+      "title": "Ceasefire: Epic Fury Active Ops End After 40 Days",
+      "description": "Pakistan-mediated 2-week ceasefire. AEI puts Epic Fury cost at $25–35B through this date. US claims 85%+ of Iran's defense industrial base destroyed. 15 US killed, 538 wounded, 17 US sites hit cumulatively.",
+      "costNote": "Epic Fury total: $25B (AEI low end)",
+      "cumulativeCost": 57500000000,
+      "severity": "critical",
+      "sources": ["Wikipedia: 2026 Iran war ceasefire", "AEI Apr 2026", "White House"]
+    },
+    {
+      "date": "2026-04-13",
+      "title": "Islamabad Talks Fail; Trump Declares Naval Blockade",
+      "description": "Peace negotiations collapse. Trump announces naval blockade of Iran begins April 13 after Iran fails to reopen Strait of Hormuz. Ceasefire violations accelerate on both sides.",
+      "costNote": "Blockade posture: ~$300M/day",
+      "cumulativeCost": 59000000000,
+      "severity": "major",
+      "sources": ["Wikipedia: 2026 Iran war", "Fox News"]
+    },
+    {
+      "date": "2026-04-16",
+      "title": "Current Status: Fragile Ceasefire + Active Blockade",
+      "description": "Tracker anchor date. 3 CSG + 2 ARG deployed. Pentagon $200B supplemental still pending. No new Congressional appropriation enacted. Re-escalation risk high.",
+      "costNote": "Cumulative direct tracked cost",
+      "cumulativeCost": 60130000000,
+      "severity": "notable",
+      "sources": ["Tracker anchor — sum of verified line items"]
     }
   ]
 }

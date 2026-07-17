@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Card Format Mockups</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600;700&family=Newsreader:ital,wght@0,400;1,400&family=Special+Elite&family=Courier+Prime:wght@400;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background: #F0EDE6;
+  font-family: 'Newsreader', Georgia, serif;
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 48px;
+}
+
+h1 {
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: #1A1A1A;
+  text-align: center;
+  margin-bottom: 8px;
+}
+.subtitle {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  color: #999;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 32px;
+  justify-content: center;
+  max-width: 1200px;
+}
+
+.card-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+.card-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #999;
+}
+
+/* ─── 1. CURRENT FORMAT ─── */
+.card-current {
+  width: 400px; height: 400px;
+  background: #fff;
+  border-radius: 16px;
+  padding: 32px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.06);
+  position: relative;
+}
+.card-current .war-tag {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #999;
+}
+.card-current .war-cost {
+  font-family: 'DM Serif Display', serif;
+  font-size: 48px;
+  color: #DDD;
+  margin: 4px 0;
+}
+.card-current .kicker {
+  font-family: 'Newsreader', serif;
+  font-size: 13px;
+  color: #AAA;
+  font-style: italic;
+  margin-bottom: 20px;
+}
+.card-current .divider-text {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #BBB;
+  margin-bottom: 12px;
+}
+.card-current .dom-count {
+  font-family: 'DM Serif Display', serif;
+  font-size: 42px;
+  color: #1A1A1A;
+  position: relative;
+  display: inline-block;
+}
+.card-current .dom-count .highlight {
+  position: absolute;
+  bottom: 2px; left: -4px; right: -4px;
+  height: 14px;
+  background: rgba(200,60,60,0.45);
+  z-index: -1;
+  border-radius: 2px;
+}
+.card-current .dom-label {
+  font-family: 'Newsreader', serif;
+  font-size: 15px;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* ─── 2. RECEIPT ─── */
+.card-receipt {
+  width: 340px;
+  background: #FEFEF8;
+  border: 2px dashed #CCC;
+  padding: 28px 24px;
+  font-family: 'Courier Prime', 'Courier New', monospace;
+  position: relative;
+  box-shadow: 2px 3px 12px rgba(0,0,0,0.08);
+}
+.card-receipt::before {
+  content: '';
+  position: absolute;
+  top: -8px; left: 10%; right: 10%;
+  height: 16px;
+  background: repeating-linear-gradient(90deg, #FEFEF8 0px, #FEFEF8 6px, transparent 6px, transparent 12px);
+}
+.card-receipt .store-name {
+  text-align: center;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #333;
+  margin-bottom: 4px;
+}
+.card-receipt .store-sub {
+  text-align: center;
+  font-size: 10px;
+  color: #999;
+  margin-bottom: 16px;
+}
+.card-receipt .line-sep {
+  border-top: 1px dashed #CCC;
+  margin: 10px 0;
+}
+.card-receipt .item-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  color: #444;
+  margin: 6px 0;
+}
+.card-receipt .item-row .dots {
+  flex: 1;
+  border-bottom: 1px dotted #CCC;
+  margin: 0 6px;
+  position: relative;
+  top: -4px;
+}
+.card-receipt .total-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 16px;
+  font-weight: 700;
+  color: #1A1A1A;
+  margin-top: 8px;
+}
+.card-receipt .instead {
+  text-align: center;
+  font-size: 11px;
+  color: #C0392B;
+  margin-top: 16px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+.card-receipt .alt-text {
+  text-align: center;
+  font-size: 13px;
+  color: #555;
+  margin-top: 8px;
+  line-height: 1.5;
+}
+.card-receipt .receipt-footer {
+  text-align: center;
+  font-size: 9px;
+  color: #BBB;
+  margin-top: 16px;
+}
+
+/* ─── 3. REDACTED MEMO ─── */
+.card-memo {
+  width: 400px; height: 400px;
+  background: #F8F6F0;
+  border: 1px solid #D5D0C4;
+  padding: 28px 32px;
+  position: relative;
+  font-family: 'Special Elite', 'Courier New', monospace;
+  box-shadow: 2px 3px 12px rgba(0,0,0,0.06);
+  overflow: hidden;
+}
+.card-memo::before {
+  content: 'DECLASSIFIED';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%) rotate(-25deg);
+  font-size: 48px;
+  color: rgba(200,60,60,0.08);
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  white-space: nowrap;
+  pointer-events: none;
+}
+.card-memo .memo-header {
+  font-size: 10px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  color: #999;
+  border-bottom: 1px solid #D5D0C4;
+  padding-bottom: 8px;
+  margin-bottom: 16px;
+}
+.card-memo .memo-line {
+  font-size: 14px;
+  color: #444;
+  margin: 8px 0;
+  line-height: 1.6;
+}
+.card-memo .redacted {
+  background: #1A1A1A;
+  color: #1A1A1A;
+  padding: 1px 4px;
+  user-select: none;
+}
+.card-memo .revealed {
+  color: #C0392B;
+  font-weight: 700;
+  font-size: 28px;
+  display: block;
+  margin: 16px 0;
+}
+.card-memo .memo-stamp {
+  position: absolute;
+  bottom: 16px; right: 16px;
+  border: 3px solid rgba(200,60,60,0.3);
+  color: rgba(200,60,60,0.4);
+  padding: 6px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  transform: rotate(-8deg);
+  letter-spacing: 0.1em;
+}
+
+/* ─── 4. INVOICE ─── */
+.card-invoice {
+  width: 400px; height: 400px;
+  background: #fff;
+  border: 1px solid #E0DDD6;
+  padding: 28px;
+  position: relative;
+  box-shadow: 2px 3px 12px rgba(0,0,0,0.06);
+}
+.card-invoice .inv-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #1A1A1A;
+  padding-bottom: 12px;
+}
+.card-invoice .inv-company {
+  font-family: 'DM Serif Display', serif;
+  font-size: 18px;
+  color: #1A1A1A;
+}
+.card-invoice .inv-company-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #999;
+  margin-top: 2px;
+}
+.card-invoice .inv-number {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: #999;
+  text-align: right;
+}
+.card-invoice .inv-to {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  color: #999;
+  margin-bottom: 16px;
+}
+.card-invoice table {
+  width: 100%;
+  border-collapse: collapse;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+}
+.card-invoice th {
+  text-align: left;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #999;
+  border-bottom: 1px solid #E5E5E5;
+  padding: 6px 0;
+}
+.card-invoice th:last-child { text-align: right; }
+.card-invoice td {
+  padding: 8px 0;
+  color: #444;
+  border-bottom: 1px solid #F0F0F0;
+}
+.card-invoice td:last-child {
+  text-align: right;
+  font-weight: 600;
+}
+.card-invoice .inv-total {
+  text-align: right;
+  font-family: 'DM Serif Display', serif;
+  font-size: 28px;
+  color: #1A1A1A;
+  margin-top: 12px;
+}
+.card-invoice .inv-note {
+  font-family: 'Newsreader', serif;
+  font-size: 11px;
+  color: #C0392B;
+  font-style: italic;
+  position: absolute;
+  bottom: 20px; left: 28px; right: 28px;
+}
+
+/* ─── 5. SCOREBOARD ─── */
+.card-score {
+  width: 400px; height: 400px;
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 2px 3px 20px rgba(0,0,0,0.3);
+}
+.card-score .score-header {
+  background: #C0392B;
+  padding: 10px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #fff;
+  text-align: center;
+}
+.card-score .score-body {
+  flex: 1;
+  display: flex;
+}
+.card-score .score-side {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.card-score .score-side.war { background: #1A1A1A; }
+.card-score .score-side.peace { background: #0A0A0A; }
+.card-score .score-divider {
+  width: 2px;
+  background: #333;
+}
+.card-score .score-emoji { font-size: 36px; margin-bottom: 8px; }
+.card-score .score-team {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: #666;
+  margin-bottom: 12px;
+}
+.card-score .score-number {
+  font-family: 'DM Serif Display', serif;
+  font-size: 36px;
+  color: #fff;
+  margin-bottom: 4px;
+}
+.card-score .score-label {
+  font-family: 'Newsreader', serif;
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+  line-height: 1.4;
+}
+.card-score .score-footer {
+  background: #0A0A0A;
+  padding: 10px 16px;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px;
+  color: #555;
+  text-align: center;
+  letter-spacing: 0.1em;
+}
+
+/* ─── 6. MAR-A-LAGO BILL ─── */
+.card-maralago {
+  width: 380px;
+  background: linear-gradient(135deg, #FFFEF5 0%, #FBF8ED 100%);
+  border: 3px solid #C9A84C;
+  border-radius: 4px;
+  padding: 32px 28px;
+  position: relative;
+  box-shadow: 2px 3px 16px rgba(0,0,0,0.1);
+}
+.card-maralago::after {
+  content: '';
+  position: absolute;
+  top: 8px; left: 8px; right: 8px; bottom: 8px;
+  border: 1px solid #E8D998;
+  border-radius: 2px;
+  pointer-events: none;
+}
+.card-maralago .mal-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+.card-maralago .mal-name {
+  font-family: 'DM Serif Display', serif;
+  font-size: 20px;
+  color: #8B7332;
+  letter-spacing: 0.05em;
+}
+.card-maralago .mal-sub {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: #C9A84C;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+.card-maralago .mal-sep {
+  border-top: 1px solid #E8D998;
+  margin: 12px 0;
+}
+.card-maralago .mal-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'Newsreader', serif;
+  font-size: 14px;
+  color: #555;
+  margin: 8px 0;
+}
+.card-maralago .mal-row .qty {
+  color: #999;
+  font-size: 12px;
+  margin-right: 8px;
+}
+.card-maralago .mal-total-row {
+  display: flex;
+  justify-content: space-between;
+  font-family: 'DM Serif Display', serif;
+  font-size: 22px;
+  color: #8B7332;
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 2px solid #C9A84C;
+}
+.card-maralago .mal-tip {
+  text-align: center;
+  font-family: 'Newsreader', serif;
+  font-style: italic;
+  font-size: 12px;
+  color: #C0392B;
+  margin-top: 16px;
+  line-height: 1.5;
+}
+.card-maralago .mal-footer {
+  text-align: center;
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 8px;
+  color: #C9A84C;
+  margin-top: 16px;
+  letter-spacing: 0.15em;
+}
+</style>
+</head>
+<body>
+
+<h1>Card Format Ideas</h1>
+<p class="subtitle">Visual variety concepts for This Day in Missiles</p>
+
+<div class="row">
+
+<!-- 1. CURRENT -->
+<div class="card-wrapper">
+<span class="card-label">Current Format</span>
+<div class="card-current">
+  <div class="war-tag">🚀 1 TOMAHAWK MISSILE</div>
+  <div class="war-cost">$2.2M</div>
+  <div class="kicker">gone in one shot</div>
+  <div class="divider-text">OR, HEAR ME OUT</div>
+  <div class="dom-count">33,846<span class="highlight"></span></div>
+  <div class="dom-label">children fully vaccinated</div>
+</div>
+</div>
+
+<!-- 2. RECEIPT -->
+<div class="card-wrapper">
+<span class="card-label">Receipt Format</span>
+<div class="card-receipt">
+  <div class="store-name">U.S. DEPARTMENT OF DEFENSE</div>
+  <div class="store-sub">Washington, DC 20301 · (703) 571-3343</div>
+  <div class="line-sep"></div>
+  <div class="item-row"><span>Tomahawk Missile x850</span><span class="dots"></span><span>$1.87B</span></div>
+  <div class="item-row"><span>THAAD Interceptor x92</span><span class="dots"></span><span>$1.17B</span></div>
+  <div class="item-row"><span>PAC-3 Interceptor x402</span><span class="dots"></span><span>$1.69B</span></div>
+  <div class="item-row"><span>Carrier Strike Group (6 days)</span><span class="dots"></span><span>$39.0M</span></div>
+  <div class="item-row"><span>B-2 Sorties (est.)</span><span class="dots"></span><span>$4.5M</span></div>
+  <div class="line-sep"></div>
+  <div class="total-row"><span>SUBTOTAL</span><span>$4.77B</span></div>
+  <div class="item-row"><span>Veteran healthcare</span><span class="dots"></span><span>$0.00</span></div>
+  <div class="item-row"><span>Tip (for the children)</span><span class="dots"></span><span>$0.00</span></div>
+  <div class="line-sep"></div>
+  <div class="total-row"><span>TOTAL</span><span>$4.77B</span></div>
+  <div class="instead">INSTEAD OF</div>
+  <div class="alt-text">73,384 teacher salaries for one year</div>
+  <div class="receipt-footer">THANK YOU FOR YOUR TAX DOLLARS</div>
+</div>
+</div>
+
+</div>
+
+<div class="row">
+
+<!-- 3. REDACTED MEMO -->
+<div class="card-wrapper">
+<span class="card-label">Redacted Memo</span>
+<div class="card-memo">
+  <div class="memo-header">Department of Defense · Internal Memorandum</div>
+  <div class="memo-line">TO: <span class="redacted">████████</span></div>
+  <div class="memo-line">RE: Operation Epic Fury — Cost Summary</div>
+  <div class="memo-line">The total expenditure for the first <span class="redacted">██</span> days of operations in <span class="redacted">████</span> amounts to:</div>
+  <div class="revealed">$11.3 Billion</div>
+  <div class="memo-line">This is equivalent to the <span style="text-decoration: underline;">entire annual budget</span> of the CDC disease prevention program, which was <span class="redacted">███████</span> in the same fiscal quarter.</div>
+  <div class="memo-line" style="margin-top: 16px; font-size: 12px; color: #999;">Recommend <span class="redacted">████████</span> briefing be delayed until after <span class="redacted">██████</span>.</div>
+  <div class="memo-stamp">DECLASSIFIED</div>
+</div>
+</div>
+
+<!-- 4. INVOICE -->
+<div class="card-wrapper">
+<span class="card-label">Contractor Invoice</span>
+<div class="card-invoice">
+  <div class="inv-header">
+    <div>
+      <div class="inv-company">Raytheon Technologies</div>
+      <div class="inv-company-sub">Defense & Aerospace Division</div>
+    </div>
+    <div class="inv-number">INV-2026-EF-0001<br>Date: Mar 28, 2026</div>
+  </div>
+  <div class="inv-to">BILL TO: United States Treasury / Taxpayers of America</div>
+  <table>
+    <tr><th>Item</th><th>Qty</th><th>Amount</th></tr>
+    <tr><td>Tomahawk Block V</td><td>850</td><td>$1.87B</td></tr>
+    <tr><td>THAAD Interceptor</td><td>92</td><td>$1.17B</td></tr>
+    <tr><td>PAC-3 MSE</td><td>402</td><td>$1.69B</td></tr>
+    <tr><td>SM-3 Block IIA</td><td>48</td><td>$1.34B</td></tr>
+  </table>
+  <div class="inv-total">Total: $6.07B</div>
+  <div class="inv-note">Note: This invoice exceeds the combined annual budgets of Head Start, WIC, and Meals on Wheels. Payment due: immediately. Returns: not accepted.</div>
+</div>
+</div>
+
+</div>
+
+<div class="row">
+
+<!-- 5. SCOREBOARD -->
+<div class="card-wrapper">
+<span class="card-label">Scoreboard / Ticker</span>
+<div class="card-score">
+  <div class="score-header">🔴 Live · Operation Epic Fury · Day 6</div>
+  <div class="score-body">
+    <div class="score-side war">
+      <div class="score-emoji">💣</div>
+      <div class="score-team">Military Spending</div>
+      <div class="score-number">$1.88B</div>
+      <div class="score-label">per day on<br>bombing Iran</div>
+    </div>
+    <div class="score-divider"></div>
+    <div class="score-side peace">
+      <div class="score-emoji">🧒</div>
+      <div class="score-team">Head Start</div>
+      <div class="score-number">$0</div>
+      <div class="score-label">per day for<br>preschool (cut)</div>
+    </div>
+  </div>
+  <div class="score-footer">thisdayinmissiles.com · all figures from public sources</div>
+</div>
+</div>
+
+<!-- 6. MAR-A-LAGO BILL -->
+<div class="card-wrapper">
+<span class="card-label">Mar-a-Lago Restaurant Bill</span>
+<div class="card-maralago">
+  <div class="mal-header">
+    <div class="mal-name">Mar-a-Lago</div>
+    <div class="mal-sub">Palm Beach · Private Dining Room</div>
+  </div>
+  <div class="mal-sep"></div>
+  <div class="mal-row"><span><span class="qty">850×</span> Tomahawk (house special)</span><span>$1.87B</span></div>
+  <div class="mal-row"><span><span class="qty">92×</span> THAAD (chef's pick)</span><span>$1.17B</span></div>
+  <div class="mal-row"><span><span class="qty">402×</span> PAC-3 (à la carte)</span><span>$1.69B</span></div>
+  <div class="mal-row"><span><span class="qty">1×</span> Carrier Group (6-day rental)</span><span>$39M</span></div>
+  <div class="mal-sep"></div>
+  <div class="mal-total-row"><span>Total</span><span>$4.77B</span></div>
+  <div class="mal-row" style="margin-top: 8px;"><span>Tip (for FEMA, veterans, schools)</span><span style="color: #C0392B;">$0.00</span></div>
+  <div class="mal-tip">"Beautiful missiles. The most beautiful missiles you've ever seen. Everyone says so."</div>
+  <div class="mal-footer">thisdayinmissiles.com</div>
+</div>
+</div>
+
+</div>
+
+</body>
+</html>

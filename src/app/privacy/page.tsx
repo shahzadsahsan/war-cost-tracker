@@ -34,7 +34,7 @@ export default function PrivacyPage() {
           gap: 16,
         }}>
           <p>
-            <strong>This Day in Missiles</strong> does not collect, store, or transmit any personal data.
+            <strong>Miss-ile-Lago</strong> (missilelago.com) does not collect, store, or transmit any personal data.
           </p>
           <p>
             We do not use cookies, analytics trackers, advertising pixels, or third-party scripts

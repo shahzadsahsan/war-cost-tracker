@@ -2,6 +2,7 @@
 
 import { useRef, useCallback, useState, useEffect } from 'react';
 import type { Card, CardFormat, CardStyle } from '@/lib/cards';
+import { useCardDims } from '@/lib/cardDims';
 
 // ── Native share with pre-composed captions ──────────────────
 function buildCaption(card: Card): string {
@@ -49,6 +50,56 @@ function formatCount(n: number | string): string {
   if (n >= 1_000_000)     return `${(n / 1_000_000).toFixed(1)}M`;
   if (n >= 1_000)         return n.toLocaleString();
   return n.toString();
+}
+
+// ── Shared card-image share flow ──────────────────────────────
+// On mobile: opens native share sheet (Instagram Stories, Save to Photos,
+// Messages, Mail all in one sheet).
+// On desktop: opens PNG in new tab so user can right-click → Save As, or
+// long-press on tablets to save.
+async function shareCardImage(
+  node: HTMLElement,
+  card: Card,
+) {
+  const html2canvas = (await import('html2canvas-pro')).default;
+  const canvas = await html2canvas(node, {
+    backgroundColor: '#FFFFFF',
+    scale: 4,
+    useCORS: true,
+    logging: false,
+  });
+  const slug = card.id.slice(0, 20);
+  const filename = `missilelago-${slug}.jpg`;
+  const blob: Blob | null = await new Promise(res =>
+    canvas.toBlob(res, 'image/jpeg', 0.92),
+  );
+  if (!blob) throw new Error('Failed to encode image');
+
+  const file = new File([blob], filename, { type: 'image/jpeg' });
+  const url = `${window.location.origin}/card/${card.id}`;
+  const text = buildCaption(card);
+
+  // Primary: native share sheet (iOS/Android — surfaces IG Stories, Photos, Messages)
+  if (typeof navigator.canShare === 'function' && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ files: [file], title: 'Miss-ile-Lago', text, url });
+      return;
+    } catch {
+      /* user cancelled — fall through */
+    }
+  }
+
+  // Fallback: open image in new tab (mobile Safari: long-press to save; desktop: right-click)
+  const blobUrl = URL.createObjectURL(blob);
+  const win = window.open(blobUrl, '_blank', 'noopener,noreferrer');
+  if (!win) {
+    // Popup blocked — trigger download
+    const link = document.createElement('a');
+    link.download = filename;
+    link.href = blobUrl;
+    link.click();
+  }
+  setTimeout(() => URL.revokeObjectURL(blobUrl), 60_000);
 }
 
 function formatDollars(n: number): string {
@@ -99,6 +150,7 @@ interface CardProps {
 }
 
 export function ComparisonCard({ card, format, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -122,30 +174,18 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const scale = 4;
-      const canvas = await html2canvas(cardRef.current, {
-        backgroundColor: '#FFFFFF',
-        scale,
-        useCORS: true,
-        logging: false,
-      });
-      const link = document.createElement('a');
-      const slug = card.id.slice(0, 20);
-      link.download = `missilelago-${slug}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
+      await shareCardImage(cardRef.current, card);
     } catch (e) {
       console.error(e);
     } finally {
       setCopying(false);
     }
-  }, [card.id]);
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   // Card dimensions — rectangular for better mobile fill
-  const cardStyle = { width: 400, height: 520 };
+  const cardStyle = { width: w, height: h };
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
@@ -167,13 +207,17 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
           overflow: 'hidden',
         }}
       >
+        {/* ── CONTENT CLUSTER — grouped so only the gap-to-footer flexes ── */}
+        <div style={{ display: 'flex', flexDirection: 'column', gap: 14 }}>
+
         {/* ── Top label: weapon name ── */}
         <div>
           <div style={{
             display: 'flex',
             justifyContent: 'space-between',
             alignItems: 'baseline',
-            marginBottom: 22,
+            marginBottom: 18,
+            gap: 8,
           }}>
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
@@ -182,6 +226,8 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
               color: '#1A1A1A',
+              flex: 1,
+              minWidth: 0,
             }}>
               {card.warLabel.toUpperCase()}
             </p>
@@ -190,18 +236,19 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
               fontSize: 12,
               color: '#8c8c8c',
               fontWeight: 500,
+              flexShrink: 0,
             }}>
               {index + 1}/{total}
             </p>
           </div>
 
           {/* ── War cost — BIG and bold ── */}
-          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8 }}>
+          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 8, padding: '0 4px' }}>
             <div style={{
               position: 'absolute',
               bottom: '10%',
-              left: '-2%',
-              right: '-2%',
+              left: '-4%',
+              right: '-4%',
               height: '40%',
               background: accent.war,
               borderRadius: 8,
@@ -253,12 +300,12 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
 
         {/* ── Domestic side — BIG number, the hero ── */}
         <div>
-          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 6 }}>
+          <div style={{ position: 'relative', display: 'inline-block', marginBottom: 6, padding: '0 4px' }}>
             <div style={{
               position: 'absolute',
               bottom: '10%',
-              left: '-2%',
-              right: '-2%',
+              left: '-4%',
+              right: '-4%',
               height: '40%',
               background: accent.domestic,
               borderRadius: 8,
@@ -286,27 +333,38 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
           </p>
         </div>
 
+        </div>
+        {/* ── END CONTENT CLUSTER ── */}
+
         {/* ── Footer: sources + branding ── */}
-        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', borderTop: '1px solid #f0f0f0', paddingTop: 12, marginTop: 8 }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', gap: 12, borderTop: '1px solid #f0f0f0', paddingTop: 10, marginTop: 8 }}>
           <p
             onClick={onSourcesClick}
             style={{
               fontFamily: "'IBM Plex Mono', monospace",
-              fontSize: 11,
+              fontSize: 10,
+              lineHeight: 1.35,
               color: onSourcesClick ? '#777' : '#999',
               cursor: onSourcesClick ? 'pointer' : 'default',
               textDecoration: onSourcesClick ? 'underline' : 'none',
               textDecorationColor: '#CCC',
               textUnderlineOffset: '3px',
+              flex: 1,
+              minWidth: 0,
+              display: '-webkit-box',
+              WebkitLineClamp: 2,
+              WebkitBoxOrient: 'vertical',
+              overflow: 'hidden',
             }}
           >
             {card.sources.slice(0, 2).map(s => s.label).join(' · ')}
           </p>
           <p style={{
             fontFamily: "'IBM Plex Mono', monospace",
-            fontSize: 11,
+            fontSize: 10,
             color: '#999',
-            letterSpacing: '0.1em',
+            letterSpacing: '0.08em',
+            flexShrink: 0,
           }}>
             missilelago.com
           </p>
@@ -314,7 +372,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
       </div>
 
       {/* Action buttons — outside the card so they don't appear in screenshot */}
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button
           onClick={downloadCard}
           disabled={copying}
@@ -333,7 +391,7 @@ export function ComparisonCard({ card, format, index, total, onSourcesClick }: C
             transition: 'background 0.2s',
           }}
         >
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button
           onClick={shareLink}
@@ -368,6 +426,7 @@ interface PeekCardProps {
 }
 
 export function PeekCard({ item, side, onClick, label }: PeekCardProps) {
+  const { w, h } = useCardDims();
   const rotate = side === 'left' ? -6 : 6;
   const translateX = side === 'left' ? '-40%' : '40%';
 
@@ -506,12 +565,13 @@ interface CTACardProps {
 }
 
 export function CTACard({ index, total, directoryUrl }: CTACardProps) {
+  const { w, h } = useCardDims();
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div
         style={{
-          width: 400,
-          height: 520,
+          width: w,
+          height: h,
           background: '#FAFAF8',
           borderRadius: 28,
           fontFamily: "'Newsreader', Georgia, serif",
@@ -658,7 +718,7 @@ export function CTACard({ index, total, directoryUrl }: CTACardProps) {
         style={{
           display: 'block',
           width: '100%',
-          maxWidth: 400,
+          maxWidth: w,
           fontFamily: "'IBM Plex Mono', monospace",
           fontSize: 10,
           letterSpacing: '0.15em',
@@ -692,6 +752,7 @@ const SCOREBOARD_HEADERS = [
 ];
 
 export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -702,15 +763,13 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -721,7 +780,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#FFFFFF',
         borderRadius: 28,
         overflow: 'hidden',
@@ -860,7 +919,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
       </div>
 
       {/* Buttons */}
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -868,7 +927,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -885,6 +944,7 @@ export function ScoreboardCard({ card, index, total, onSourcesClick }: CardProps
 
 // ── Receipt Card — "Department of War" ──────────────────────────
 export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -893,15 +953,13 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FEFEF8', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -910,7 +968,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, minHeight: 520,
+        width: w, minHeight: h,
         background: '#FEFEF8',
         border: '2px dashed #CCC',
         padding: '28px 24px',
@@ -1001,7 +1059,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
       </div>
 
       {/* Buttons */}
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1009,7 +1067,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1026,6 +1084,7 @@ export function ReceiptCard({ card, index, total, onSourcesClick }: CardProps) {
 
 // ── Invoice Card — [REDACTED] defense contractor ────────────────
 export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1034,22 +1093,20 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#fff',
         border: '1px solid #E0DDD6',
         padding: 24,
@@ -1136,7 +1193,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
       </div>
 
       {/* Buttons */}
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1144,7 +1201,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1161,6 +1218,7 @@ export function InvoiceCard({ card, index, total, onSourcesClick }: CardProps) {
 
 // ── Miss-ile-Lago Restaurant Bill ───────────────────────────────
 export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1169,22 +1227,20 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFEF5', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, minHeight: 520,
+        width: w, minHeight: h,
         background: 'linear-gradient(135deg, #FFFEF5 0%, #FBF8ED 100%)',
         border: '3px solid #C9A84C',
         borderRadius: 4,
@@ -1301,7 +1357,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
       </div>
 
       {/* Buttons */}
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1309,7 +1365,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1326,6 +1382,7 @@ export function MarALagoCard({ card, index, total, onSourcesClick }: CardProps) 
 
 // ── Quote Card — shareable sentence, no numbers ────────────────
 export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1334,22 +1391,20 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#FFFFFF',
         borderRadius: 28,
         display: 'flex',
@@ -1420,7 +1475,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
       </div>
 
       {/* Buttons */}
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1428,7 +1483,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1445,6 +1500,7 @@ export function QuoteCard({ card, index, total, onSourcesClick }: CardProps) {
 
 // ── Notification Card — fake phone lock screen ─────────────────
 export function NotificationCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1453,15 +1509,13 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#0a0a0a', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -1492,7 +1546,7 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: 'linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%)',
         borderRadius: 28,
         padding: '24px 20px',
@@ -1582,7 +1636,7 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
         }}>Parody. Not a real notification.</p>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1590,7 +1644,7 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1608,6 +1662,7 @@ export function NotificationCard({ card, index, total, onSourcesClick }: CardPro
 
 // ── Countdown Card — animated live ticker ────────────────────────
 export function CountdownCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1631,15 +1686,13 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#0a0a0a', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -1669,7 +1722,7 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#0a0a0a',
         borderRadius: 28,
         display: 'flex',
@@ -1755,7 +1808,7 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
         }}>missilelago.com</p>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1763,7 +1816,7 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1781,6 +1834,7 @@ export function CountdownCard({ card, index, total, onSourcesClick }: CardProps)
 
 // ── Amazon Listing Card — parody product page ─────────────────────
 export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1789,15 +1843,13 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -1808,7 +1860,7 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#fff',
         borderRadius: 28,
         overflow: 'hidden',
@@ -1895,7 +1947,7 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -1903,7 +1955,7 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
         }}>
-          {copying ? 'Generating...' : '\u2193 Download'}
+          {copying ? 'Generating...' : 'Save \u2197 share'}
         </button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
@@ -1921,6 +1973,7 @@ export function AmazonCard({ card, index, total, onSourcesClick }: CardProps) {
 
 // ── Waffle Chart Card — 10x10 grid visualization ──────────────────
 export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -1929,15 +1982,13 @@ export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -1956,7 +2007,7 @@ export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, minHeight: 520,
+        width: w, minHeight: h,
         background: '#FFFFFF',
         borderRadius: 28,
         padding: '22px 24px 18px',
@@ -2056,14 +2107,14 @@ export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: mono, fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
-        }}>{copying ? 'Generating...' : '\u2193 Download'}</button>
+        }}>{copying ? 'Generating...' : 'Save \u2197 share'}</button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: mono, fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -2078,6 +2129,7 @@ export function WaffleCard({ card, index, total, onSourcesClick }: CardProps) {
 
 // ── Timeline Card — dual-lane vertical timeline ───────────────────
 export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -2086,15 +2138,13 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -2103,7 +2153,7 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#FFFFFF',
         borderRadius: 28,
         padding: '20px 16px 16px',
@@ -2216,14 +2266,14 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
-        }}>{copying ? 'Generating...' : '\u2193 Download'}</button>
+        }}>{copying ? 'Generating...' : 'Save \u2197 share'}</button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -2238,6 +2288,7 @@ export function TimelineCard({ card, index, total, onSourcesClick }: CardProps) 
 
 // ── Stacked Bar Card — what one cost buys across categories ───────
 export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -2246,15 +2297,13 @@ export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -2264,7 +2313,7 @@ export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#FFFFFF',
         borderRadius: 28,
         padding: '24px 28px 20px',
@@ -2356,14 +2405,14 @@ export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
-        }}>{copying ? 'Generating...' : '\u2193 Download'}</button>
+        }}>{copying ? 'Generating...' : 'Save \u2197 share'}</button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -2378,6 +2427,7 @@ export function StackedCard({ card, index, total, onSourcesClick }: CardProps) {
 
 // ── Before/After Card — visual degradation ────────────────────────
 export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProps) {
+  const { w, h } = useCardDims();
   const cardRef = useRef<HTMLDivElement>(null);
   const [copying, setCopying] = useState(false);
   const [copied, setCopied] = useState(false);
@@ -2386,15 +2436,13 @@ export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProp
     if (!cardRef.current) return;
     setCopying(true);
     try {
-      const html2canvas = (await import('html2canvas-pro')).default;
-      const canvas = await html2canvas(cardRef.current, { backgroundColor: '#FFFFFF', scale: 4, useCORS: true, logging: false });
-      const link = document.createElement('a');
-      link.download = `missilelago-${card.id.slice(0, 20)}.jpg`;
-      link.href = canvas.toDataURL('image/jpeg', 0.92);
-      link.click();
-    } catch (e) { console.error(e); }
-    finally { setCopying(false); }
-  }, [card.id]);
+      await shareCardImage(cardRef.current, card);
+    } catch (e) {
+      console.error(e);
+    } finally {
+      setCopying(false);
+    }
+  }, [card]);
 
   const shareLink = useCallback(() => nativeShare(card, setCopied), [card]);
 
@@ -2404,7 +2452,7 @@ export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProp
   return (
     <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 12 }}>
       <div ref={cardRef} style={{
-        width: 400, height: 520,
+        width: w, height: h,
         background: '#FFFFFF',
         borderRadius: 28,
         overflow: 'hidden',
@@ -2512,14 +2560,14 @@ export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProp
         </div>
       </div>
 
-      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: 400 }}>
+      <div style={{ display: 'flex', gap: 8, width: '100%', maxWidth: w }}>
         <button onClick={downloadCard} disabled={copying} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
           background: copying ? '#CCC' : '#1A1A1A', color: '#FFFFFF',
           border: 'none', borderRadius: 8, padding: '10px 16px',
           cursor: copying ? 'wait' : 'pointer',
-        }}>{copying ? 'Generating...' : '\u2193 Download'}</button>
+        }}>{copying ? 'Generating...' : 'Save \u2197 share'}</button>
         <button onClick={shareLink} style={{
           flex: 1, fontFamily: "'IBM Plex Mono', monospace", fontSize: 10,
           letterSpacing: '0.15em', textTransform: 'uppercase',
@@ -2534,6 +2582,7 @@ export function BeforeAfterCard({ card, index, total, onSourcesClick }: CardProp
 
 // ── Card Router — renders the right component based on cardStyle ─
 export function StyledCard(props: CardProps) {
+  const { w, h } = useCardDims();
   switch (props.card.cardStyle) {
     case 'scoreboard':    return <ScoreboardCard {...props} />;
     case 'receipt':       return <ReceiptCard {...props} />;

@@ -2,17 +2,19 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "This Day in Missiles",
-  description: "1 Tomahawk missile = 33,000 childhood vaccines. What America chose not to fund.",
+  metadataBase: new URL("https://www.missilelago.com"),
+  title: "Miss-ile-Lago",
+  description: "What your missiles could have bought.",
   openGraph: {
-    title: "This Day in Missiles",
-    description: "1 Tomahawk missile = 33,000 childhood vaccines. What America chose not to fund.",
+    title: "Miss-ile-Lago",
+    description: "What your missiles could have bought.",
     type: "website",
+    siteName: "Miss-ile-Lago",
   },
   twitter: {
     card: "summary_large_image",
-    title: "This Day in Missiles",
-    description: "1 Tomahawk missile = 33,000 childhood vaccines.",
+    title: "Miss-ile-Lago",
+    description: "What your missiles could have bought.",
   },
 };
 

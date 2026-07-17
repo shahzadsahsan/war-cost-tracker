@@ -35,13 +35,13 @@ export async function generateMetadata(
   const description = `${card.warLabel} costs ${cost}. That's ${count} ${card.domesticLabel}. See the math.`;
 
   return {
-    title: `${title} | This Day in Missiles`,
+    title: `${title} | Miss-ile-Lago`,
     description,
     openGraph: {
       title,
       description,
       type: 'article',
-      siteName: 'This Day in Missiles',
+      siteName: 'Miss-ile-Lago',
     },
     twitter: {
       card: 'summary_large_image',

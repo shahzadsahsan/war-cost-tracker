@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>New Card Format Mockups</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,wght@0,400;0,600;0,700;1,400&family=Space+Mono:wght@400;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #1a1a1a;
+    color: #fff;
+    font-family: 'IBM Plex Mono', monospace;
+    padding: 40px;
+  }
+
+  h1 {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    margin-bottom: 12px;
+    color: #fff;
+  }
+  .subtitle { color: #888; font-size: 13px; margin-bottom: 48px; }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 270px);
+    gap: 40px;
+    justify-content: center;
+  }
+
+  .mockup-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .mockup-label {
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #666;
+  }
+  .mockup-name {
+    font-family: 'DM Serif Display', serif;
+    font-size: 18px;
+    color: #ddd;
+  }
+
+  /* Each card: 270x480 (story ratio 9:16 scaled) */
+  .story-card {
+    width: 270px;
+    height: 480px;
+    border-radius: 20px;
+    overflow: hidden;
+    position: relative;
+    box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+  }
+
+  /* ── 1. NOTIFICATION CARD ── */
+  .notif-card {
+    background: linear-gradient(180deg, #0a0a0a 0%, #1a1a2e 100%);
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+  }
+  .notif-time {
+    text-align: center;
+    font-family: 'DM Serif Display', serif;
+    font-size: 48px;
+    color: #fff;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .notif-date {
+    text-align: center;
+    font-size: 12px;
+    color: #666;
+    margin-bottom: 16px;
+  }
+  .notif-bubble {
+    background: rgba(255,255,255,0.12);
+    backdrop-filter: blur(20px);
+    border-radius: 14px;
+    padding: 12px 14px;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+  .notif-icon {
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .notif-icon.dod { background: #2d2d3a; }
+  .notif-icon.school { background: #3a2d2d; }
+  .notif-icon.treasury { background: #2d3a2d; }
+  .notif-text { flex: 1; }
+  .notif-app {
+    font-size: 10px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.5);
+    letter-spacing: 0.05em;
+    margin-bottom: 3px;
+  }
+  .notif-msg {
+    font-family: 'Newsreader', serif;
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    line-height: 1.4;
+  }
+  .notif-msg strong {
+    color: #fff;
+  }
+  .notif-ago {
+    font-size: 9px;
+    color: rgba(255,255,255,0.3);
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+  .notif-footer {
+    text-align: center;
+    font-size: 9px;
+    color: rgba(255,255,255,0.2);
+    letter-spacing: 0.15em;
+    margin-top: auto;
+    padding-top: 12px;
+  }
+
+  /* ── 2. AMAZON LISTING ── */
+  .amazon-card {
+    background: #fff;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+  }
+  .amazon-header {
+    background: #131921;
+    padding: 8px 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .amazon-search {
+    flex: 1;
+    background: #fff;
+    border-radius: 4px;
+    padding: 6px 10px;
+    font-size: 11px;
+    color: #555;
+  }
+  .amazon-img {
+    background: #f7f7f7;
+    height: 140px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 56px;
+    border-bottom: 1px solid #eee;
+  }
+  .amazon-body { padding: 12px 14px; flex: 1; display: flex; flex-direction: column; }
+  .amazon-title {
+    font-size: 14px;
+    color: #0f1111;
+    line-height: 1.3;
+    margin-bottom: 6px;
+  }
+  .amazon-stars { font-size: 12px; color: #c45500; margin-bottom: 4px; }
+  .amazon-price-label { font-size: 10px; color: #565959; }
+  .amazon-price {
+    font-size: 28px;
+    color: #0f1111;
+    font-weight: 400;
+    margin-bottom: 2px;
+  }
+  .amazon-price .cents { font-size: 14px; vertical-align: super; }
+  .amazon-prime {
+    font-size: 10px;
+    color: #007185;
+    font-weight: 700;
+    margin-bottom: 10px;
+  }
+  .amazon-freq {
+    border-top: 1px solid #eee;
+    padding-top: 10px;
+    margin-top: auto;
+  }
+  .amazon-freq-title {
+    font-size: 10px;
+    font-weight: 700;
+    color: #0f1111;
+    margin-bottom: 6px;
+  }
+  .amazon-freq-item {
+    font-size: 10px;
+    color: #007185;
+    margin-bottom: 3px;
+    line-height: 1.4;
+  }
+  .amazon-footer {
+    background: #f0f2f2;
+    padding: 8px 14px;
+    font-size: 8px;
+    color: #999;
+    text-align: center;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── 3. VENMO CARD ── */
+  .venmo-card {
+    background: #fff;
+    display: flex;
+    flex-direction: column;
+  }
+  .venmo-header {
+    background: #008CFF;
+    padding: 12px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .venmo-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 700;
+    font-size: 16px;
+    color: #fff;
+    letter-spacing: -0.02em;
+  }
+  .venmo-request {
+    padding: 20px 16px;
+    text-align: center;
+    border-bottom: 1px solid #f0f0f0;
+  }
+  .venmo-avatar {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background: #1a1a2e;
+    margin: 0 auto 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+  }
+  .venmo-req-label {
+    font-size: 12px;
+    color: #777;
+    margin-bottom: 4px;
+  }
+  .venmo-req-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2d2d2d;
+    margin-bottom: 6px;
+  }
+  .venmo-req-amount {
+    font-family: 'DM Serif Display', serif;
+    font-size: 42px;
+    color: #2d2d2d;
+    letter-spacing: -0.02em;
+    margin-bottom: 4px;
+  }
+  .venmo-req-note {
+    font-size: 13px;
+    color: #999;
+    font-style: italic;
+    margin-bottom: 12px;
+  }
+  .venmo-buttons { display: flex; gap: 8px; justify-content: center; }
+  .venmo-btn {
+    padding: 8px 24px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    border: none;
+  }
+  .venmo-btn.pay { background: #008CFF; color: #fff; }
+  .venmo-btn.decline { background: #f5f5f5; color: #999; }
+  .venmo-feed {
+    flex: 1;
+    padding: 12px 16px;
+  }
+  .venmo-feed-title {
+    font-size: 9px;
+    color: #bbb;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .venmo-feed-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 6px 0;
+    border-bottom: 1px solid #f8f8f8;
+  }
+  .venmo-feed-dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: #f0f0f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  .venmo-feed-text {
+    font-size: 11px;
+    color: #555;
+    line-height: 1.3;
+    flex: 1;
+  }
+  .venmo-feed-text strong { color: #2d2d2d; }
+  .venmo-feed-amt {
+    font-size: 11px;
+    color: #4ecdc4;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+  .venmo-foot {
+    padding: 8px;
+    text-align: center;
+    font-size: 8px;
+    color: #ccc;
+    letter-spacing: 0.15em;
+  }
+
+  /* ── 4. COUNTDOWN CARD ── */
+  .countdown-card {
+    background: #0a0a0a;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 24px 16px;
+    gap: 0;
+  }
+  .countdown-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .countdown-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    color: #ff4444;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 40px rgba(255,68,68,0.3);
+  }
+  .countdown-unit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.15em;
+    margin-bottom: 28px;
+  }
+  .countdown-divider {
+    width: 40px;
+    height: 1px;
+    background: #333;
+    margin: 4px 0 28px;
+  }
+  .countdown-alt-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: #555;
+    margin-bottom: 8px;
+  }
+  .countdown-alt-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 52px;
+    color: #4ecdc4;
+    letter-spacing: -0.03em;
+    line-height: 1;
+    margin-bottom: 4px;
+    text-shadow: 0 0 40px rgba(78,205,196,0.3);
+  }
+  .countdown-alt-unit {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #444;
+    letter-spacing: 0.08em;
+    margin-bottom: 8px;
+  }
+  .countdown-footer {
+    margin-top: auto;
+    font-size: 8px;
+    color: #333;
+    letter-spacing: 0.15em;
+  }
+  .countdown-blink {
+    display: inline-block;
+    width: 6px;
+    height: 6px;
+    background: #ff4444;
+    border-radius: 50%;
+    margin-right: 6px;
+    box-shadow: 0 0 8px rgba(255,68,68,0.6);
+  }
+  .countdown-live {
+    font-size: 9px;
+    color: #ff4444;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    margin-bottom: 20px;
+  }
+
+  /* ── 5. REDACTION CARD ── */
+  .redact-card {
+    background: #FEFEF8;
+    padding: 20px 16px;
+    display: flex;
+    flex-direction: column;
+    font-family: 'Courier New', monospace;
+  }
+  .redact-stamp {
+    color: #c0392b;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.15em;
+    border: 2px solid #c0392b;
+    padding: 4px 10px;
+    display: inline-block;
+    transform: rotate(-3deg);
+    margin-bottom: 16px;
+    align-self: flex-start;
+  }
+  .redact-header {
+    font-size: 10px;
+    color: #999;
+    margin-bottom: 4px;
+    letter-spacing: 0.08em;
+  }
+  .redact-subject {
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 16px;
+    line-height: 1.5;
+  }
+  .redact-body {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    line-height: 1.7;
+    font-size: 12px;
+    color: #555;
+  }
+  .redact-line {
+    line-height: 1.8;
+  }
+  .blk {
+    background: #1a1a1a;
+    color: #1a1a1a;
+    padding: 1px 3px;
+    border-radius: 1px;
+    user-select: none;
+    font-size: 12px;
+  }
+  .reveal {
+    color: #c0392b;
+    font-weight: 700;
+    font-size: 13px;
+  }
+  .reveal-big {
+    font-family: 'DM Serif Display', serif;
+    font-size: 32px;
+    color: #1a1a1a;
+    display: block;
+    margin: 8px 0;
+    letter-spacing: -0.02em;
+  }
+  .redact-footer {
+    margin-top: auto;
+    padding-top: 12px;
+    border-top: 1px solid #e5e5e5;
+    display: flex;
+    justify-content: space-between;
+    font-size: 8px;
+    color: #bbb;
+    letter-spacing: 0.1em;
+  }
+
+  /* ── 6. SCALE CARD ── */
+  .scale-card {
+    background: #FAFAF8;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 16px;
+  }
+  .scale-header {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 9px;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #aaa;
+    margin-bottom: 12px;
+  }
+  .scale-big-block {
+    flex: 1;
+    background: rgba(255,68,68,0.12);
+    border: 1px solid rgba(255,68,68,0.25);
+    border-radius: 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 16px;
+    position: relative;
+  }
+  .scale-big-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: #c0392b;
+    margin-bottom: 8px;
+  }
+  .scale-big-number {
+    font-family: 'DM Serif Display', serif;
+    font-size: 44px;
+    color: #1a1a1a;
+    letter-spacing: -0.03em;
+    line-height: 1;
+  }
+  .scale-big-name {
+    font-family: 'Newsreader', serif;
+    font-size: 14px;
+    color: #888;
+    margin-top: 6px;
+  }
+  .scale-small-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 0 6px;
+  }
+  .scale-small-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #4ecdc4;
+    flex-shrink: 0;
+    box-shadow: 0 0 8px rgba(78,205,196,0.4);
+  }
+  .scale-small-text {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #888;
+  }
+  .scale-small-text strong {
+    color: #1a1a1a;
+    font-family: 'DM Serif Display', serif;
+    font-size: 14px;
+    letter-spacing: -0.01em;
+  }
+  .scale-ratio {
+    text-align: center;
+    padding: 8px 0;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10px;
+    color: #bbb;
+    letter-spacing: 0.1em;
+  }
+  .scale-footer {
+    font-size: 8px;
+    color: #ccc;
+    text-align: center;
+    letter-spacing: 0.15em;
+    padding-top: 4px;
+  }
+</style>
+</head>
+<body>
+
+<h1>New Card Formats — Story (9:16)</h1>
+<p class="subtitle">6 mockups for "This Day in Missiles" · April 2026</p>
+
+<div class="grid">
+
+  <!-- ── 1. NOTIFICATION ── -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Satire</div>
+    <div class="mockup-name">Notification</div>
+    <div class="story-card notif-card" id="card-notification">
+      <div class="notif-time">9:41</div>
+      <div class="notif-date">Tuesday, April 1</div>
+
+      <div class="notif-bubble">
+        <div class="notif-icon dod">🏛</div>
+        <div class="notif-text">
+          <div class="notif-app">DEPT. OF DEFENSE</div>
+          <div class="notif-msg">Deposited <strong>$2,200,000</strong> into Raytheon account ending in ••4501</div>
+        </div>
+        <div class="notif-ago">now</div>
+      </div>
+
+      <div class="notif-bubble">
+        <div class="notif-icon school">🍎</div>
+        <div class="notif-text">
+          <div class="notif-app">SCHOOL LUNCH PROGRAM</div>
+          <div class="notif-msg">Reminder: <strong>548,628 meals</strong> will not be served today due to funding</div>
+        </div>
+        <div class="notif-ago">2m</div>
+      </div>
+
+      <div class="notif-bubble">
+        <div class="notif-icon treasury">💸</div>
+        <div class="notif-text">
+          <div class="notif-app">U.S. TREASURY</div>
+          <div class="notif-msg">Your household's share: <strong>$87.42</strong></div>
+        </div>
+        <div class="notif-ago">5m</div>
+      </div>
+
+      <div style="flex:1"></div>
+
+      <div class="notif-bubble" style="background:rgba(255,255,255,0.06); text-align:center; justify-content:center;">
+        <div class="notif-msg" style="font-family:'IBM Plex Mono',monospace; font-size:10px; color:rgba(255,255,255,0.25); letter-spacing:0.12em;">
+          THAT WAS ONE MISSILE
+        </div>
+      </div>
+
+      <div class="notif-footer">thisdayinmissiles.com</div>
+    </div>
+  </div>
+
+  <!-- ── 2. AMAZON LISTING ── -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Satire</div>
+    <div class="mockup-name">Amazon Listing</div>
+    <div class="story-card amazon-card" id="card-amazon">
+      <div class="amazon-header">
+        <div style="font-size:14px; color:#fff; font-weight:700;">a]</div>
+        <div class="amazon-search">tomahawk cruise missile</div>
+        <div style="font-size:16px;">🛒</div>
+      </div>
+      <div class="amazon-img">🚀</div>
+      <div class="amazon-body">
+        <div class="amazon-title">Raytheon BGM-109 Tomahawk Land Attack Cruise Missile, Block V, Single Use</div>
+        <div class="amazon-stars">★★★★★ (1 rating)</div>
+        <div class="amazon-price-label">Price:</div>
+        <div class="amazon-price">$2,200,000<span class="cents">00</span></div>
+        <div class="amazon-prime">✓ prime — FREE Same-Day Delivery to Tehran</div>
+
+        <div style="background:#fdf0d5; border-radius:4px; padding:6px 8px; margin:8px 0; font-size:10px; color:#b12704;">
+          ⚡ 849 purchased in past 96 hours
+        </div>
+
+        <div style="font-size:10px; color:#555; margin:4px 0;">
+          <strong>About this item</strong><br>
+          · Mach 0.75 · 1,000-mile range · GPS/INS guided<br>
+          · Single use (by design) · Weighs 3,500 lbs
+        </div>
+
+        <div class="amazon-freq">
+          <div class="amazon-freq-title">Customers also considered</div>
+          <div class="amazon-freq-item">💉 33,846 childhood vaccines — $65 each</div>
+          <div class="amazon-freq-item">🍎 548,628 school lunches — $4.01 each</div>
+          <div class="amazon-freq-item">👩‍🏫 33 teacher salaries — $65K/yr</div>
+        </div>
+      </div>
+      <div class="amazon-footer">THISDAYINMISSILES.COM</div>
+    </div>
+  </div>
+
+  <!-- ── 3. VENMO ── -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Satire</div>
+    <div class="mockup-name">Venmo Request</div>
+    <div class="story-card venmo-card" id="card-venmo">
+      <div class="venmo-header">
+        <div class="venmo-logo">venmo</div>
+        <div style="font-size:10px; color:rgba(255,255,255,0.7);">Payment Request</div>
+      </div>
+
+      <div class="venmo-request">
+        <div class="venmo-avatar">🏛</div>
+        <div class="venmo-req-label">requested by</div>
+        <div class="venmo-req-name">U.S. Department of Defense</div>
+        <div class="venmo-req-amount">$87.42</div>
+        <div class="venmo-req-note">"for 1 tomahawk, sorry"</div>
+        <div class="venmo-buttons">
+          <button class="venmo-btn pay">Pay</button>
+          <button class="venmo-btn decline">Decline</button>
+        </div>
+      </div>
+
+      <div class="venmo-feed">
+        <div class="venmo-feed-title">What your friends paid for instead</div>
+
+        <div class="venmo-feed-item">
+          <div class="venmo-feed-dot">💉</div>
+          <div class="venmo-feed-text"><strong>CDC</strong> paid for 33,846 childhood vaccines</div>
+          <div class="venmo-feed-amt">$2.2M</div>
+        </div>
+
+        <div class="venmo-feed-item">
+          <div class="venmo-feed-dot">🍎</div>
+          <div class="venmo-feed-text"><strong>USDA</strong> paid for 548,628 school lunches</div>
+          <div class="venmo-feed-amt">$2.2M</div>
+        </div>
+
+        <div class="venmo-feed-item">
+          <div class="venmo-feed-dot">🏠</div>
+          <div class="venmo-feed-text"><strong>HUD</strong> paid for 22 affordable homes</div>
+          <div class="venmo-feed-amt">$2.2M</div>
+        </div>
+
+        <div class="venmo-feed-item">
+          <div class="venmo-feed-dot">👩‍🏫</div>
+          <div class="venmo-feed-text"><strong>Dept of Ed</strong> paid 33 teacher salaries</div>
+          <div class="venmo-feed-amt">$2.2M</div>
+        </div>
+      </div>
+
+      <div class="venmo-foot">THISDAYINMISSILES.COM</div>
+    </div>
+  </div>
+
+  <!-- ── 4. COUNTDOWN ── -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Gut-punch</div>
+    <div class="mockup-name">Countdown / Ticker</div>
+    <div class="story-card countdown-card" id="card-countdown">
+
+      <div class="countdown-live">
+        <span class="countdown-blink"></span> LIVE
+      </div>
+
+      <div class="countdown-label">Spent on Operation Epic Fury</div>
+      <div class="countdown-number">$44.8B</div>
+      <div class="countdown-unit">AND COUNTING</div>
+
+      <div class="countdown-divider"></div>
+
+      <div class="countdown-alt-label">That same money could be</div>
+      <div class="countdown-alt-number">689,230</div>
+      <div class="countdown-alt-unit">teacher salaries for one year</div>
+
+      <div style="height:20px"></div>
+
+      <div class="countdown-alt-number" style="font-size:36px; color: rgba(78,205,196,0.6);">89.6B</div>
+      <div class="countdown-alt-unit">meals for people in food crisis</div>
+
+      <div style="height:20px"></div>
+
+      <div class="countdown-alt-number" style="font-size:36px; color: rgba(78,205,196,0.4);">448,000</div>
+      <div class="countdown-alt-unit">affordable homes built</div>
+
+      <div class="countdown-footer">thisdayinmissiles.com</div>
+    </div>
+  </div>
+
+  <!-- ── 5. REDACTION ── -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Gut-punch</div>
+    <div class="mockup-name">Redaction</div>
+    <div class="story-card redact-card" id="card-redaction">
+      <div class="redact-stamp">CLASSIFIED</div>
+
+      <div class="redact-header">MEMORANDUM FOR THE SECRETARY OF DEFENSE</div>
+      <div class="redact-subject">
+        RE: Operation Epic Fury — <span class="blk">Cost Assessment and</span> Domestic Impact <span class="blk">Analysis Report</span>
+      </div>
+
+      <div class="redact-body">
+        <div class="redact-line">
+          <span class="blk">The Joint Chiefs have</span> authorized the continued deployment of <span class="blk">BGM-109</span> Tomahawk cruise missiles at a unit cost of
+        </div>
+
+        <div class="reveal-big">$2,200,000</div>
+
+        <div class="redact-line">
+          <span class="blk">per sortie. Cumulative</span> expenditure through <span class="blk">Day 32</span> totals <span class="reveal">$44.8 billion</span> <span class="blk">drawn from general</span> appropriations.
+        </div>
+
+        <div class="redact-line" style="margin-top: 8px;">
+          <span class="blk">Domestic impact assessment</span> indicates equivalent funding <span class="blk">would have supported</span>
+        </div>
+
+        <div class="reveal-big" style="font-size:28px; color:#c0392b;">33,846</div>
+
+        <div class="redact-line">
+          <span class="reveal">children fully vaccinated</span> <span class="blk">through the Vaccines</span> for Children program at <span class="reveal">$65 per child</span>. <span class="blk">This finding has been</span> suppressed from <span class="blk">the public briefing.</span>
+        </div>
+
+        <div class="redact-line" style="margin-top: 8px;">
+          <span class="blk">Classification authority</span>: <span class="blk">██████████████</span>
+        </div>
+      </div>
+
+      <div class="redact-footer">
+        <span>thisdayinmissiles.com</span>
+        <span>DECLASSIFIED</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── 6. SCALE ── -->
+  <div class="mockup-wrapper">
+    <div class="mockup-label">Gut-punch</div>
+    <div class="mockup-name">Scale / Proportion</div>
+    <div class="story-card scale-card" id="card-scale">
+      <div class="scale-header">Same money. To scale.</div>
+
+      <div class="scale-big-block">
+        <div class="scale-big-label">1 Tomahawk Missile</div>
+        <div class="scale-big-number">$2.2M</div>
+        <div class="scale-big-name">single use, by design</div>
+      </div>
+
+      <div class="scale-small-row">
+        <div class="scale-small-dot"></div>
+        <div class="scale-small-text">
+          1 school lunch: <strong>$4.01</strong>
+        </div>
+      </div>
+
+      <div class="scale-ratio">
+        ratio: 548,628 : 1
+      </div>
+
+      <div style="display:flex; gap:6px; flex-wrap:wrap; padding: 0 0 8px;">
+        <!-- tiny dots representing lunches — just a visual hint -->
+        <div style="display:flex; gap:2px; flex-wrap:wrap; max-height:40px; overflow:hidden; opacity:0.4;">
+          <!-- repeat tiny 3px teal dots -->
+          <script>
+            // We'll do this with CSS instead
+          </script>
+        </div>
+      </div>
+
+      <!-- Visual dot field -->
+      <div style="background: rgba(78,205,196,0.08); border-radius:8px; padding:8px; flex:1; display:flex; flex-wrap:wrap; gap:1px; align-content:flex-start; overflow:hidden;">
+        <!-- Each dot = ~1000 lunches. 548 dots. -->
+        <!-- Just show a dense field of tiny dots -->
+        <div style="font-family:'IBM Plex Mono',monospace; font-size:8px; color:#aaa; letter-spacing:0.1em; text-align:center; width:100%; padding:4px 0 2px;">
+          EACH DOT = 1,000 SCHOOL LUNCHES
+        </div>
+        <!-- Generate dots with pure CSS repeating background -->
+        <div style="width:100%; flex:1; min-height:60px; background-image: radial-gradient(circle, rgba(78,205,196,0.5) 1px, transparent 1px); background-size: 6px 6px;">
+        </div>
+      </div>
+
+      <div class="scale-footer" style="padding-top:8px;">thisdayinmissiles.com</div>
+    </div>
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -46,11 +46,11 @@ export interface Card {
 }
 
 // ─── Weapon Unit Costs ──────────────────────────────────────
-const TOMAHAWK     = 2_200_000;
-const THAAD        = 12_700_000;
+const TOMAHAWK     = 2_500_000;   // FY26 procurement (was 2.2M FY24); replacement cost ~$3.6M per CSIS
+const THAAD        = 12_770_000;  // DoD FY26 P-1 (was 12.7M)
 const SM3_IIA      = 27_900_000;
-const PATRIOT_PAC3 = 4_200_000;
-const B2_HR        = 150_000;
+const PATRIOT_PAC3 = 5_000_000;   // Lockheed/Army Sep 2025 $9.8B/1,970 contract (was 4.2M)
+const B2_HR        = 150_741;     // CenterSquare FY25 analysis (was 150K)
 const CARRIER_DAY  = 6_500_000;
 const F15EX        = 94_000_000;
 
@@ -810,6 +810,168 @@ export const ALL_CARDS: Card[] = [
   // ════════════════════════════════════════════════════════════════
 
   // REMOVED: beforeafter-pepfar — no war comparison built in
+
+  // ════════════════════════════════════════════════════════════════
+  // ── VETERANS — cross-aisle resonance ──────────────────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'va-backlog-vs-tomahawks',
+    category: 'campaign',
+    warEmoji: '🚀',
+    warLabel: '100 Tomahawks Fired',
+    warCost: TOMAHAWK * 100,
+    warDetail: `${(100 * TOMAHAWK / 1_000_000).toLocaleString()} million, one afternoon`,
+    domesticEmoji: '🎖️',
+    domesticLabel: 'VA disability claim backlogs that could have been cleared',
+    domesticCount: 'all of it',
+    domesticDetail: '1.1M claims currently in backlog; estimated $150M to fully staff VBA for one year',
+    sources: [
+      { label: 'DoD FY26 P-1', url: DOD_PROCUREMENT },
+      { label: 'VA Office of Inspector General', url: 'https://www.vaoig.gov/' },
+    ],
+  },
+
+  {
+    id: 'vet-homeless-vs-day-of-war',
+    category: 'campaign',
+    warEmoji: '🏕️',
+    warLabel: '1 Day of Epic Fury',
+    warCost: EPIC_FURY_PER_DAY,
+    kicker: 'a Tuesday',
+    domesticEmoji: '🏠',
+    domesticLabel: 'homeless veterans housed for a full year',
+    domesticCount: n(EPIC_FURY_PER_DAY / HOMELESS_YR),
+    domesticCostPer: HOMELESS_YR,
+    domesticDetail: 'HUD counts ~35,000 homeless vets on a given night. One day of war houses them all for 3+ years.',
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'National Alliance to End Homelessness', url: 'https://endhomelessness.org/homelessness-in-america/who-experiences-homelessness/veterans/' },
+    ],
+  },
+
+  {
+    id: 'vet-suicide-prevention-vs-patriot',
+    category: 'campaign',
+    warEmoji: '🛡️',
+    warLabel: '80 Patriot PAC-3 Interceptors',
+    warCost: PATRIOT_PAC3 * 80,
+    warDetail: 'roughly one day of air defense over Gulf states',
+    kicker: '17 veterans a day die by suicide — $400M/year is the VA\'s entire prevention budget',
+    domesticEmoji: '📞',
+    domesticLabel: 'the VA veteran-suicide-prevention budget, funded for a year',
+    domesticCount: 'the whole thing',
+    domesticDetail: 'VA Office of Mental Health & Suicide Prevention FY25 budget: ~$400M. 80 Patriots = $400M.',
+    sources: [
+      { label: 'Lockheed/Army Sep 2025 PAC-3 Contract', url: 'https://news.lockheedmartin.com/2025-09-03-us-army-awards-lockheed-martin-9-8-b-contract-to-bolster-missile-defense-with-pac-3-mse' },
+      { label: 'VA Suicide Prevention', url: 'https://www.mentalhealth.va.gov/suicide_prevention/' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── DISASTER / CLIMATE — red-state flood, fire, hurricane ─────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'fema-iowa-floods',
+    category: 'doge',
+    warEmoji: '💥',
+    warLabel: '1 Day of Epic Fury',
+    warCost: EPIC_FURY_PER_DAY,
+    domesticEmoji: '🌊',
+    domesticLabel: 'full federal disaster relief for Iowa floods (2024 season)',
+    domesticCount: 'covered',
+    domesticDetail: 'Iowa requested ~$950M in federal disaster aid for 2024 flooding — a single day of Epic Fury covers it nearly 2x.',
+    dogeNote: 'FEMA has withheld $10.9B from 45 states.',
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'Iowa HSEMD', url: 'https://homelandsecurity.iowa.gov/' },
+      { label: 'E&E News FEMA Cancellations 2025', url: 'https://www.eenews.net/' },
+    ],
+  },
+
+  {
+    id: 'fema-hurricane-helene',
+    category: 'doge',
+    warEmoji: '🌀',
+    warLabel: '6 Days of Epic Fury',
+    warCost: EPIC_FURY_PER_DAY * 6,
+    domesticEmoji: '🏚️',
+    domesticLabel: 'Hurricane Helene recovery for the Carolinas',
+    domesticCount: 'twice over',
+    domesticDetail: 'Helene recovery estimated at $5-6B in federal aid. Six days of Epic Fury: $11.3B.',
+    dogeNote: 'FEMA withheld disaster reimbursements from NC, SC among 45 states.',
+    sources: [
+      { label: 'CSIS Epic Fury Cost Estimate 2026', url: CSIS_EPIC_FURY },
+      { label: 'FEMA Disaster Declarations', url: 'https://www.fema.gov/disasters' },
+      { label: 'E&E News', url: 'https://www.eenews.net/' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── RURAL HOSPITALS — Medicaid cut lands hardest rurally ──────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'rural-hospitals-vs-epic-fury',
+    category: 'doge',
+    warEmoji: '🏥',
+    warLabel: 'Operation Epic Fury (40 days)',
+    warCost: 25_000_000_000,
+    warDetail: '~$625M per day, for 40 days',
+    domesticEmoji: '⛑️',
+    domesticLabel: 'rural hospitals that could have been kept open',
+    domesticCount: 'a decade of them',
+    domesticDetail: '193 rural hospitals have closed or converted since 2005. Average rescue cost ~$8-15M per hospital. $25B = every rural hospital in America funded for years.',
+    dogeNote: 'Medicaid cut ($911B/10yr) hits rural hospitals hardest — 40% of rural hospital revenue is Medicaid.',
+    sources: [
+      { label: 'AEI Epic Fury Costs Apr 2026', url: 'https://www.aei.org/foreign-and-defense-policy/epic-fury-costs-as-of-the-april-8-cease-fire/' },
+      { label: 'UNC Sheps Center — Rural Hospital Closures', url: 'https://www.shepscenter.unc.edu/programs-projects/rural-health/rural-hospital-closures/' },
+      { label: 'KFF Medicaid + Rural Health', url: 'https://www.kff.org/medicaid/' },
+    ],
+  },
+
+  {
+    id: 'chip-vs-tomahawks-midwest',
+    category: 'doge',
+    warEmoji: '🚀',
+    warLabel: '200 Tomahawks',
+    warCost: TOMAHAWK * 200,
+    warDetail: 'roughly 4 days of launches',
+    domesticEmoji: '👶',
+    domesticLabel: 'children covered by CHIP in Iowa, Nebraska, and the Dakotas combined — for a year',
+    domesticCount: n((TOMAHAWK * 200) / CHIP_CHILD_YR),
+    domesticCostPer: CHIP_CHILD_YR,
+    domesticDetail: 'CHIP covers ~60K kids across those four states at $1,700/child/year.',
+    sources: [
+      { label: 'DoD FY26 P-1', url: DOD_PROCUREMENT },
+      { label: 'CMS CHIP State Enrollment FY2024', url: 'https://www.medicaid.gov/chip/' },
+    ],
+  },
+
+  // ════════════════════════════════════════════════════════════════
+  // ── WHO PROFITS — one quiet, non-crusading card ───────────────
+  // ════════════════════════════════════════════════════════════════
+
+  {
+    id: 'who-profits',
+    category: 'campaign',
+    warEmoji: '📈',
+    warLabel: 'Defense Contractor Gains (Feb 28 – Apr 17)',
+    warCost: 0,
+    warDetail: 'Raytheon, Lockheed Martin, Northrop Grumman, Boeing',
+    kicker: 'Every weapon fired is a reorder.',
+    domesticEmoji: '💼',
+    domesticLabel: 'in government contracts awarded since war began',
+    domesticCount: '$19.4B+',
+    domesticDetail: 'Tomahawk production ($206M FY26), THAAD interceptors ($840M FY26), PAC-3 MSE ($4.76B Apr 2026), SM-3 sustainment ($11.7B through 2029). Contracts accelerated directly in response to Epic Fury expenditure.',
+    sources: [
+      { label: 'Lockheed $4.76B PAC-3 Contract Apr 2026', url: 'https://news.lockheedmartin.com/' },
+      { label: 'Raytheon SM-3 Sustainment IDIQ', url: 'https://www.armyrecognition.com/news/navy-news/2026/u-s-scales-sm-3-interceptor-support-to-11-7b-as-aegis-missile-defense-expands-through-2029' },
+      { label: 'Lockheed THAAD Production', url: 'https://thehill.com/policy/defense/5713637-lockheed-martin-quadruples-thaad/' },
+      { label: 'DoD FY26 P-1', url: DOD_PROCUREMENT },
+    ],
+  },
 
 ];
 

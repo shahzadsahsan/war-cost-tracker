@@ -4,6 +4,7 @@ import { useState, useCallback, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ALL_CARDS, type Card, type CardFormat } from '@/lib/cards';
 import { ComparisonCard, CTACard, PeekCard, StyledCard } from '@/components/Card';
+import { useCardDims } from '@/lib/cardDims';
 
 const DIRECTORY_URL = 'https://www.congress.gov/members/find-your-member';
 const CTA_INTERVAL = 5;
@@ -77,6 +78,7 @@ export default function Home() {
   const stageRef = useRef<HTMLDivElement>(null);
   const [cardScale, setCardScale] = useState(1);
   const [isMobile, setIsMobile] = useState(false);
+  const { w: cardW, h: cardH } = useCardDims();
 
   // Running cost counter
   useEffect(() => {
@@ -99,16 +101,16 @@ export default function Home() {
       setIsMobile(mobile);
       // On mobile, peek cards are hidden — don't subtract 120px for them
       // Cards are now 400x520 (rectangular)
-      const availH = stageH - (mobile ? 8 : 32);
-      const availW = stageW - (mobile ? 16 : 120);
-      const scaleH = availH / 520;
-      const scaleW = availW / 400;
+      const availH = stageH - (mobile ? 4 : 32);
+      const availW = stageW - (mobile ? 8 : 120);
+      const scaleH = availH / cardH;
+      const scaleW = availW / cardW;
       setCardScale(Math.min(1.4, scaleH, scaleW));
     };
     recalc();
     window.addEventListener('resize', recalc);
     return () => window.removeEventListener('resize', recalc);
-  }, []);
+  }, [cardW, cardH]);
 
   const total = deck.length;
   const item = deck[index];
@@ -194,28 +196,28 @@ export default function Home() {
 
   return (
     <div className="page-root">
-      {/* ── Header — compact on mobile ─────────────── */}
+      {/* ── Header — Miss-ile-Lago branding ─────────────── */}
       <header className="site-header">
         <div>
           <h1 style={{
             fontFamily: "'DM Serif Display', Georgia, serif",
-            fontSize: isMobile ? 14 : 17,
-            color: '#1A1A1A',
-            letterSpacing: '-0.01em',
+            fontSize: isMobile ? 16 : 20,
+            color: '#8B7332',
+            letterSpacing: '0.08em',
             lineHeight: 1,
           }}>
-            This Day in Missiles
+            Miss-ile-Lago
           </h1>
           {!isMobile && (
             <p style={{
               fontFamily: "'IBM Plex Mono', monospace",
               fontSize: 9,
-              color: '#999',
+              color: '#C9A84C',
               letterSpacing: '0.2em',
               textTransform: 'uppercase',
               marginTop: 3,
             }}>
-              What America chose not to fund
+              What your missiles could have bought
             </p>
           )}
         </div>
@@ -223,7 +225,7 @@ export default function Home() {
           <span style={{
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 10,
-            color: '#999',
+            color: '#C9A84C',
           }}>
             {index + 1}/{total}
           </span>
@@ -236,7 +238,7 @@ export default function Home() {
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        padding: isMobile ? '4px 8px' : '16px 16px',
+        padding: isMobile ? '2px 4px' : '16px 16px',
         position: 'relative',
         overflowX: 'clip',
         overflowY: 'visible',
@@ -274,88 +276,145 @@ export default function Home() {
             }}>
               {item.type === 'hero' ? (
                 <div style={{
-                  width: 400, height: 520,
-                  background: '#FFFFFF',
+                  width: cardW, height: cardH,
+                  background: 'linear-gradient(180deg, #FFFEF5 0%, #FBF8ED 100%)',
                   borderRadius: 28,
-                  padding: '32px 36px',
+                  padding: '28px 32px',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'center',
                   alignItems: 'center',
                   textAlign: 'center',
-                  boxShadow: '0 20px 50px rgba(0,0,0,0.1)',
-                  gap: 6,
+                  boxShadow: '0 20px 50px rgba(139,115,50,0.15), 0 0 0 3px #C9A84C',
+                  gap: 0,
+                  position: 'relative',
+                  overflow: 'hidden',
                 }}>
+                  {/* Inner border */}
+                  <div style={{
+                    position: 'absolute', inset: 8,
+                    border: '1px solid #E8D998',
+                    borderRadius: 20,
+                    pointerEvents: 'none',
+                  }} />
+
+                  {/* Decorative top rule */}
+                  <div style={{
+                    width: 60, height: 2,
+                    background: '#B8952E',
+                    marginBottom: 12,
+                  }} />
+
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 13, fontWeight: 600,
-                    letterSpacing: '0.18em', textTransform: 'uppercase',
-                    color: '#555',
+                    fontSize: 10, fontWeight: 600,
+                    letterSpacing: '0.35em', textTransform: 'uppercase',
+                    color: '#7A6520',
+                  }}>
+                    Palm Beach · Est. 2026
+                  </p>
+
+                  <h2 style={{
+                    fontFamily: "'DM Serif Display', Georgia, serif",
+                    fontSize: 44, color: '#3D2E00',
+                    letterSpacing: '0.08em', lineHeight: 1,
+                    marginTop: 8, marginBottom: 4,
+                    textShadow: '0 1px 2px rgba(201,168,76,0.4)',
+                  }}>
+                    Miss-ile-Lago
+                  </h2>
+
+                  {/* Decorative divider */}
+                  <div style={{
+                    display: 'flex', alignItems: 'center', gap: 10,
+                    margin: '8px 0 14px',
+                    width: '80%',
+                  }}>
+                    <div style={{ flex: 1, height: 1, background: '#B8952E' }} />
+                    <span style={{ color: '#B8952E', fontSize: 12 }}>&#10022;</span>
+                    <div style={{ flex: 1, height: 1, background: '#B8952E' }} />
+                  </div>
+
+                  <p style={{
+                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: 8, fontWeight: 600,
+                    letterSpacing: '0.2em', textTransform: 'uppercase',
+                    color: '#7A6520',
+                    marginBottom: 10,
+                  }}>
+                    What your missiles could have bought
+                  </p>
+
+                  <p style={{
+                    fontFamily: "'IBM Plex Mono', monospace",
+                    fontSize: 10, fontWeight: 600,
+                    letterSpacing: '0.2em', textTransform: 'uppercase',
+                    color: '#5A4A15',
+                    marginBottom: 2,
                   }}>
                     Since February 28, 2026
                   </p>
+
                   <p style={{
                     fontFamily: "'DM Serif Display', Georgia, serif",
-                    fontSize: 64, color: '#0f0f0f', fontWeight: 700,
-                    letterSpacing: '-0.04em', lineHeight: 1,
-                    marginTop: 4,
+                    fontSize: 58, color: '#2A1F00', fontWeight: 700,
+                    letterSpacing: '-0.02em', lineHeight: 1,
+                    marginTop: 2,
                   }}>
                     {formatBillions(totalCost)}
                   </p>
-                  <p style={{
-                    fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 12, color: '#777',
-                    letterSpacing: '0.06em',
-                  }}>
-                    range: {formatBillions(costLow)} – {formatBillions(costHigh)}
-                  </p>
+
                   <p style={{
                     fontFamily: "'DM Serif Display', Georgia, serif",
-                    fontSize: 24, color: '#333', fontWeight: 500,
-                    marginBottom: 16,
+                    fontSize: 18, color: '#4A3A0F',
+                    letterSpacing: '0.02em',
+                    marginBottom: 10,
                   }}>
                     spent bombing Iran
                   </p>
+
                   <div style={{
-                    background: '#F5F2EB', borderRadius: 12,
-                    padding: '16px 24px', width: '100%',
-                    marginBottom: 12,
+                    background: 'rgba(201,168,76,0.08)', borderRadius: 12,
+                    border: '1px solid #E8D998',
+                    padding: '12px 20px', width: '100%',
+                    marginBottom: 8,
                   }}>
                     <p style={{
                       fontFamily: "'IBM Plex Mono', monospace",
-                      fontSize: 12, fontWeight: 700,
-                      letterSpacing: '0.15em', textTransform: 'uppercase',
-                      color: '#666', marginBottom: 6,
+                      fontSize: 9, fontWeight: 700,
+                      letterSpacing: '0.2em', textTransform: 'uppercase',
+                      color: '#7A6520', marginBottom: 4,
                     }}>
-                      Your household's tab
+                      Your household&rsquo;s tab
                     </p>
                     <p style={{
                       fontFamily: "'DM Serif Display', Georgia, serif",
-                      fontSize: 48, color: '#0f0f0f', fontWeight: 700,
+                      fontSize: 42, color: '#2A1F00', fontWeight: 700,
                       letterSpacing: '-0.02em', lineHeight: 1,
                     }}>
                       {formatHousehold(perHousehold)}
                     </p>
                     <p style={{
                       fontFamily: "'Newsreader', Georgia, serif",
-                      fontSize: 16, color: '#777', fontStyle: 'italic',
+                      fontSize: 14, color: '#6B5A1E', fontStyle: 'italic',
                     }}>
                       and counting
                     </p>
                   </div>
+
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 10, color: '#888',
+                    fontSize: 9, color: '#8B7332',
                     lineHeight: 1.5,
                   }}>
-                    Pentagon $11.3B/6 days · CSIS $3.7B/100hrs · midpoint estimate
+                    Pentagon $11.3B/6 days · CSIS $3.7B/100hrs
                   </p>
                   <p style={{
                     fontFamily: "'IBM Plex Mono', monospace",
-                    fontSize: 11, color: '#999',
-                    letterSpacing: '0.1em',
+                    fontSize: 10, color: '#8B7332',
+                    letterSpacing: '0.15em',
                   }}>
-                    thisdayinmissiles.com
+                    missilelago.com
                   </p>
                 </div>
               ) : item.type === 'card' ? (
@@ -398,7 +457,7 @@ export default function Home() {
       {!isMobile && (
         <div style={{
           padding: '14px 24px',
-          borderTop: '1px solid rgba(0,0,0,0.06)',
+          borderTop: '1px solid #E8D998',
           position: 'relative',
           zIndex: 2,
         }}>
@@ -420,7 +479,7 @@ export default function Home() {
       {/* ── Footer nav — minimal on mobile ───────────── */}
       <footer style={{
         padding: isMobile ? '6px 12px 4px' : '10px 24px 8px',
-        borderTop: '1px solid rgba(0,0,0,0.06)',
+        borderTop: '1px solid #E8D998',
         display: 'flex',
         alignItems: 'center',
         justifyContent: isMobile ? 'center' : 'space-between',
@@ -436,7 +495,7 @@ export default function Home() {
               {[0,1,2,3,4].map(i => (
                 <div key={i} style={{
                   width: 6, height: 6, borderRadius: '50%',
-                  background: '#b8b3a5',
+                  background: '#E8D998',
                 }} />
               ))}
             </div>
@@ -451,14 +510,14 @@ export default function Home() {
                 setShowSources(false);
               }}
               style={{
-                flex: 1, height: 6, background: '#e3dfd3', borderRadius: 3,
+                flex: 1, height: 6, background: '#F0E8C8', borderRadius: 3,
                 cursor: 'pointer', position: 'relative', overflow: 'hidden',
               }}
             >
               <div style={{
                 width: `${((index + 1) / total) * 100}%`,
                 height: '100%',
-                background: '#a39e91',
+                background: '#C9A84C',
                 borderRadius: 3,
                 transition: 'width 0.3s ease',
                 position: 'relative',
@@ -466,7 +525,7 @@ export default function Home() {
                 <div style={{
                   position: 'absolute', right: -6, top: '50%', transform: 'translateY(-50%)',
                   width: 12, height: 12, borderRadius: '50%',
-                  background: '#a39e91', boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
+                  background: '#C9A84C', boxShadow: '0 1px 3px rgba(0,0,0,0.15)',
                 }} />
               </div>
             </div>
@@ -491,9 +550,9 @@ export default function Home() {
               fontSize: isMobile ? 9 : 10,
               letterSpacing: '0.15em',
               textTransform: 'uppercase',
-              color: '#999',
+              color: '#8B7332',
               background: 'transparent',
-              border: '1px solid rgba(0,0,0,0.08)',
+              border: '1px solid #E8D998',
               borderRadius: 6,
               padding: isMobile ? '3px 8px' : '4px 10px',
               cursor: 'pointer',
@@ -507,7 +566,7 @@ export default function Home() {
               fontSize: 8,
               color: '#BBB',
             }}>
-              thisdayinmissiles.com
+              missilelago.com
             </span>
           )}
         </div>
@@ -530,15 +589,58 @@ export default function Home() {
             color: '#BBB',
             letterSpacing: '0.1em',
           }}>
-            All figures are from public sources and represent opportunity-cost comparisons, not budget proposals.
+            Direct U.S. military spending only. Does not include veterans&rsquo; long-term care, Iranian losses, Israeli costs, or speculative economic impact.
           </span>
           <span style={{
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 8,
             color: '#CCC',
+          }}>·</span>
+          <a href="/methodology" style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+            textDecoration: 'underline',
+            textDecorationColor: '#DDD',
+            textUnderlineOffset: '2px',
           }}>
-            ·
-          </span>
+            Methodology
+          </a>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+          }}>·</span>
+          <a href="/sources" style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+            textDecoration: 'underline',
+            textDecorationColor: '#DDD',
+            textUnderlineOffset: '2px',
+          }}>
+            Sources
+          </a>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+          }}>·</span>
+          <a href="/your-share" style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#BBB',
+            textDecoration: 'underline',
+            textDecorationColor: '#DDD',
+            textUnderlineOffset: '2px',
+          }}>
+            Your share
+          </a>
+          <span style={{
+            fontFamily: "'IBM Plex Mono', monospace",
+            fontSize: 8,
+            color: '#CCC',
+          }}>·</span>
           <a href="/privacy" style={{
             fontFamily: "'IBM Plex Mono', monospace",
             fontSize: 8,
@@ -561,7 +663,7 @@ export default function Home() {
             fontSize: 8,
             color: '#BBB',
           }}>
-            thisdayinmissiles.com
+            missilelago.com
           </span>
           <span style={{
             fontFamily: "'IBM Plex Mono', monospace",

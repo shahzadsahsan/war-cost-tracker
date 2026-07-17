@@ -81,7 +81,7 @@ function ReceiptCard() {
         </p>
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end' }}>
           <p style={{ fontSize: 8, color: '#BBB' }}>src: DoD · BLS 2024</p>
-          <p style={{ fontSize: 8, color: '#BBB', letterSpacing: '0.1em' }}>thisDayInMissiles</p>
+          <p style={{ fontSize: 8, color: '#BBB', letterSpacing: '0.1em' }}>missilelago</p>
         </div>
       </div>
     </div>
@@ -217,7 +217,7 @@ function HighlightCard() {
           color: '#CCC',
           letterSpacing: '0.1em',
         }}>
-          thisDayInMissiles
+          missilelago
         </p>
       </div>
     </div>
